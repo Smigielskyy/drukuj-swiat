@@ -768,6 +768,10 @@ posts, and claims you can't support.
 > - Image rules in `docs/image-guidelines.md`.
 > - Default OG image: approved and set site-wide (`SITE.ogImage`,
 >   `public/og/drukujswiat-og-default.png`); the SEO check verifies it.
+>
+> **Phase B, C7 (built, not live):** `/kontakt/` with a PHP form –
+> see `docs/contact-form.md` for the home.pl setup and the privacy
+> information still needed.
 
 ### 🔴 Critical – before launch
 

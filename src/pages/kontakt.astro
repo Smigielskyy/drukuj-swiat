@@ -1,0 +1,90 @@
+---
+/**
+ * Contact page: invitation, contact details and the contact form.
+ * Only confirmed details are shown (src/data/site.ts): e-mail and service
+ * area; a phone number appears automatically once SITE.contact.phone is set.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import ContactForm from '@/components/forms/ContactForm.astro';
+import { INDEXABLE } from '@/config/indexing';
+import { CONTACT_FORM } from '@/data/contact';
+import { PAGES } from '@/data/pages';
+import { SITE } from '@/data/site';
+import { bindShortWords as t } from '@/lib/typography';
+
+// The form collects personal data: it must not go live without the privacy
+// information (GDPR art. 13). See docs/contact-form.md.
+if (INDEXABLE && CONTACT_FORM.privacyNotice === null) {
+  throw new Error(
+    'The contact form has no privacy notice (CONTACT_FORM.privacyNotice in src/data/contact.ts). ' +
+      'Add it, and publish /polityka-prywatnosci/, before a production build.',
+  );
+}
+
+const { email, phone, serviceArea } = SITE.contact;
+const detailClass = 'border-t border-line py-6';
+---
+
+<BaseLayout
+  title="Kontakt i wycena – druk ścienny"
+  description="Opisz swój pomysł na ścianę i zapytaj o wycenę. DrukujŚwiat – druk ścienny w Warszawie i w całym województwie mazowieckim."
+  breadcrumbs={[PAGES.contact]}
+>
+  <section aria-labelledby="kontakt-tytul" class="pt-10 pb-(--spacing-section) sm:pt-14 lg:pt-16">
+    <Container class="grid gap-14 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <p class="eyebrow flex items-center gap-3">
+          <PrintMarks />
+          Kontakt
+        </p>
+        <h1 id="kontakt-tytul" class="mt-6 text-3xl font-medium tracking-tighter lg:mt-8">
+          Porozmawiajmy o&nbsp;Twojej ścianie.
+        </h1>
+        <p class="mt-6 max-w-md text-lg text-ink-soft lg:mt-8">
+          {t('Napisz, co chcesz zobaczyć na ścianie i gdzie. Wystarczy kilka zdań – możesz zapytać o wycenę, technikę albo możliwości dla Twojego wnętrza. Szczegóły ustalimy w dalszej rozmowie.')}
+        </p>
+
+        <dl class="mt-12 border-b border-line lg:mt-16">
+          {
+            email && (
+              <div class={detailClass}>
+                <dt class="eyebrow">E-mail</dt>
+                <dd class="mt-2">
+                  <a href={`mailto:${email}`} class="link text-xl font-medium tracking-tight break-all sm:break-normal">
+                    {email}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+          {
+            phone && (
+              <div class={detailClass}>
+                <dt class="eyebrow">Telefon</dt>
+                <dd class="mt-2">
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} class="link text-xl font-medium tracking-tight">
+                    {phone}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+          {
+            serviceArea && (
+              <div class={detailClass}>
+                <dt class="eyebrow">Obszar działania</dt>
+                <dd class="mt-2 text-lg text-balance">{serviceArea}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7">
+        <ContactForm />
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

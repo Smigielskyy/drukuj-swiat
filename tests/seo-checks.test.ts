@@ -50,7 +50,7 @@ test('parsePage reads metadata, links and ids, decoding entities', () => {
     <meta property="og:image" content="https://drukujswiat.pl/og/a.png">
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <meta name="twitter:image" content="https://drukujswiat.pl/og/a.png"></head>
-    <body><a class="x" href="/dla-firm/">A</a><a href="#tresc">B</a><main id="tresc" data-id="nie"></main></body></html>`;
+    <body><a class="x" href="/dla-firm/">A</a><a href="#tresc">B</a><form method="post" action="/api/kontakt.php"></form><main id="tresc" data-id="nie"></main></body></html>`;
   const info = parsePage(html, '/');
   assert.equal(info.title, 'Druk & ściana | DrukujŚwiat');
   assert.equal(info.description, 'Opis "cytat"');
@@ -61,7 +61,7 @@ test('parsePage reads metadata, links and ids, decoding entities', () => {
   assert.equal(info.ogImageWidth, '1200');
   assert.equal(info.ogImageHeight, '630');
   assert.equal(info.twitterImage, 'https://drukujswiat.pl/og/a.png');
-  assert.deepEqual(info.links, ['/dla-firm/', '#tresc']);
+  assert.deepEqual(info.links, ['/dla-firm/', '#tresc', '/api/kontakt.php']);
   assert.deepEqual(info.ids, ['tresc']);
   assert.equal(decodeEntities('&#8211;&#x2013;'), '––');
 });

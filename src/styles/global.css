@@ -43,6 +43,13 @@
   --color-print-y: #ffe600;
   --color-print-k: #252525;
 
+  /*
+   * Form errors only (always with text and an icon, never colour alone).
+   * 6.57:1 on surface, 6.03:1 on canvas. The CMYK magenta is not used for
+   * errors: at 4.25:1 it fails AA for small text.
+   */
+  --color-error: #b42318;
+
   /* Typography: a single neutral grotesk; hierarchy from size and weight. */
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 

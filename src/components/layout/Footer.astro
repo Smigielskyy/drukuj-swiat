@@ -1,7 +1,8 @@
 ---
 /**
- * Site footer. Contact details come only from src/data/site.ts; anything not
- * yet supplied renders as a visible placeholder. No company registration
+ * Site footer. Contact details come only from src/data/site.ts. No phone
+ * number is shown while none is set; other details not yet supplied render
+ * as a visible placeholder. No company registration
  * data is shown (see the business context note in site.ts). Social links
  * appear only when real profiles are added.
  */
@@ -50,17 +51,15 @@ const legalLinkClass = `${linkClass} -my-3.5 inline-block py-3.5`;
     <section aria-labelledby="stopka-kontakt" class="lg:col-span-3 lg:col-start-10">
       <h2 id="stopka-kontakt" class="eyebrow mb-4">Kontakt</h2>
       <address class="space-y-2.5 not-italic">
-        <p>
-          {
-            contact.phone ? (
+        {
+          contact.phone && (
+            <p>
               <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} class={linkClass}>
                 {contact.phone}
               </a>
-            ) : (
-              <Placeholder label="telefon" />
-            )
-          }
-        </p>
+            </p>
+          )
+        }
         <p>
           {
             contact.email ? (

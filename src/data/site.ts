@@ -8,9 +8,13 @@
  * and required disclosures will be added later, based on the actual
  * business status.
  *
- * Contact values not yet supplied are `null`: they render as a clearly
- * marked placeholder and are never emitted in structured data. Do not fill
- * them with guessed or example data.
+ * Contact values not yet supplied are `null`: they are not shown, or render
+ * as a clearly marked placeholder, and are never emitted in structured data.
+ * Do not fill them with guessed or example data.
+ *
+ * Confirmed (Phase B): activity run privately as unregistered activity
+ * (działalność nierejestrowana) under the brand name only; public e-mail
+ * kontakt@drukujswiat.pl; no public phone for now.
  */
 
 export interface SocialProfile {
@@ -24,6 +28,10 @@ export interface SiteInfo {
   tagline: string;
   url: string;
   contact: {
+    /**
+     * Public phone number. null = no public phone: nothing is shown (footer,
+     * contact page). Adding a number here shows it in both places.
+     */
     phone: string | null;
     email: string | null;
     /** Area served, e.g. a city or region. */
@@ -43,7 +51,7 @@ export const SITE: SiteInfo = {
   url: 'https://drukujswiat.pl',
   contact: {
     phone: null,
-    email: null,
+    email: 'kontakt@drukujswiat.pl',
     serviceArea: 'Warszawa i całe województwo mazowieckie',
   },
   social: [],

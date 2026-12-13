@@ -29,7 +29,7 @@ export interface PageInfo {
   ogImageWidth: string | null;
   ogImageHeight: string | null;
   twitterImage: string | null;
-  /** Raw href values of <a> elements. */
+  /** Raw href values of <a> elements and action values of <form> elements. */
   links: string[];
   /** All id attributes, for same-page #fragment links. */
   ids: string[];
@@ -92,7 +92,10 @@ export function parsePage(html: string, path: string): PageInfo {
     ogImageWidth: meta('property', 'og:image:width'),
     ogImageHeight: meta('property', 'og:image:height'),
     twitterImage: meta('name', 'twitter:image'),
-    links: [...html.matchAll(/<a\s[^>]*>/gi)].flatMap(([tag]) => attr(tag, 'href') ?? []),
+    links: [
+      ...[...html.matchAll(/<a\s[^>]*>/gi)].flatMap(([tag]) => attr(tag, 'href') ?? []),
+      ...[...html.matchAll(/<form\s[^>]*>/gi)].flatMap(([tag]) => attr(tag, 'action') ?? []),
+    ],
     ids: [...html.matchAll(/\sid="([^"]+)"/gi)].flatMap((match) => match[1] ?? []),
   };
 }
