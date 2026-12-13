@@ -1,0 +1,46 @@
+---
+/**
+ * Pricing – no prices are published yet. Explains that every wall is quoted
+ * individually and which factors influence the quote, then asks for a quote.
+ */
+import { ArrowRight } from '@lucide/astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import { CONTACT_LINK } from '@/data/navigation';
+
+const factors = [
+  { title: 'Wielkość grafiki', text: 'Powierzchnia nadruku na ścianie, w metrach kwadratowych.' },
+  { title: 'Projekt', text: 'Dopasowanie gotowego pliku albo przygotowanie grafiki od podstaw.' },
+  { title: 'Ściana', text: 'Rodzaj i stan powierzchni oraz ewentualne przygotowanie przed drukiem.' },
+  { title: 'Dojazd', text: 'Miejsce, w którym ma powstać realizacja.' },
+];
+import { bindShortWords as t } from '@/lib/typography';
+---
+
+<Section tone="surface" aria-labelledby="pricing-title">
+  <Container class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5" data-reveal>
+      <p class="eyebrow mb-5">Cena</p>
+      <h2 id="pricing-title" class="text-3xl">Wycena indywidualna</h2>
+      <p class="mt-6 max-w-md text-lg text-ink-soft">
+        {t('Każda ściana i każdy projekt są inne, dlatego cenę ustalamy po poznaniu szczegółów. Na wycenę wpływają przede wszystkim:')}
+      </p>
+      <Button href={CONTACT_LINK.href} class="mt-10">
+        Poproś o wycenę
+        <ArrowRight aria-hidden="true" class="size-4" />
+      </Button>
+    </div>
+
+    <dl class="grid gap-x-8 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:self-end" data-reveal>
+      {
+        factors.map((factor) => (
+          <div class="border-t border-line py-6">
+            <dt class="font-medium">{factor.title}</dt>
+            <dd class="mt-2 text-ink-soft">{t(factor.text)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Container>
+</Section>

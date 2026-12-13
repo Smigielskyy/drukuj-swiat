@@ -28,6 +28,15 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
+  /*
+   * Process colours (CMYK). Reserved for the printer's colour-bar motif
+   * (PrintMarks.astro) – a reference to printing, never general UI colour.
+   */
+  --color-print-c: #00aeef;
+  --color-print-m: #ec008c;
+  --color-print-y: #ffe600;
+  --color-print-k: #252525;
+
   /* Typography: a single neutral grotesk; hierarchy from size and weight. */
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
@@ -46,7 +55,10 @@
   --text-2xl--line-height: 1.12;
   --text-3xl: clamp(2.5rem, 1.9rem + 2.7vw, 4.75rem);
   --text-3xl--line-height: 1.04;
+  --text-4xl: clamp(3rem, 1.6rem + 6.2vw, 8rem);
+  --text-4xl--line-height: 0.96;
 
+  --tracking-tighter: -0.035em;
   --tracking-tight: -0.022em;
   --tracking-snug: -0.012em;
   --tracking-label: 0.08em;
@@ -106,6 +118,11 @@
     border-radius: var(--radius-sm);
   }
 
+  /* On charcoal sections the focus ring switches to off-white. */
+  .tone-dark :focus-visible {
+    outline-color: var(--color-canvas);
+  }
+
   /* Photographs are shown exactly as captured: never filtered or blended. */
   img {
     filter: none;
@@ -128,6 +145,28 @@
 }
 
 @layer components {
+  /*
+   * Divider rule
+   *  - Structural dividers (header, footer edge) span the full viewport width.
+   *  - Content dividers align with the content edges. `.rule-top` draws a
+   *    top hairline inset by the container gutter; use it on a Container.
+   */
+  .rule-top {
+    position: relative;
+  }
+
+  .rule-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: var(--spacing-gutter);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .tone-dark .rule-top::before {
+    border-color: color-mix(in srgb, var(--color-canvas) 18%, transparent);
+  }
+
   /* Small uppercase label used above headings. */
   .eyebrow {
     font-size: var(--text-xs);
@@ -149,5 +188,26 @@
 
   .link:hover {
     text-decoration-color: currentColor;
+  }
+
+  /*
+   * Subtle reveal while scrolling – pure CSS (scroll-driven animations).
+   * Browsers without support, and reduced-motion users, simply see the content.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-reveal] {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
   }
 }

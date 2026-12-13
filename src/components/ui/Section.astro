@@ -1,0 +1,34 @@
+---
+/**
+ * Page section: background tone and vertical rhythm.
+ *  - canvas:  warm off-white page background (default)
+ *  - surface: white – quiet, clean sections
+ *  - ink:     charcoal – bold, high-contrast sections (adds `tone-dark`,
+ *             which switches focus rings and content dividers to light)
+ * Content inside is expected to use <Container>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'section'> & {
+  tone?: 'canvas' | 'surface' | 'ink';
+  spacing?: 'default' | 'compact' | 'none';
+};
+
+const { tone = 'canvas', spacing = 'default', class: className, ...rest } = Astro.props;
+
+const toneClass = {
+  canvas: 'bg-canvas text-ink',
+  surface: 'bg-surface text-ink',
+  ink: 'tone-dark bg-ink text-canvas',
+}[tone];
+
+const spacingClass = {
+  default: 'py-(--spacing-section)',
+  compact: 'py-[calc(var(--spacing-section)*0.6)]',
+  none: '',
+}[spacing];
+---
+
+<section class:list={[toneClass, spacingClass, className]} {...rest}>
+  <slot />
+</section>

@@ -1,0 +1,43 @@
+---
+/** What the service is – an editorial statement and three key principles. */
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+
+const principles = [
+  {
+    title: 'Bezpośrednio na ścianie',
+    text: 'Grafika powstaje na samej powierzchni ściany – bez tapet, fototapet i folii samoprzylepnych.',
+  },
+  {
+    title: 'Dopasowane do miejsca',
+    text: 'Rozmiar, kadr i kompozycję ustalamy pod konkretną ścianę i charakter wnętrza.',
+  },
+  {
+    title: 'Twój pomysł albo nasz projekt',
+    text: 'Możesz przynieść gotową grafikę lub zdjęcie, albo przygotować projekt razem z nami.',
+  },
+];
+import { bindShortWords as t } from '@/lib/typography';
+---
+
+<Section tone="surface" aria-labelledby="intro-title">
+  <Container>
+    <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+      <h2 id="intro-title" class="eyebrow lg:col-span-3 lg:pt-3">Czym się zajmujemy</h2>
+      <p class="text-xl font-medium tracking-tight text-balance sm:text-2xl lg:col-span-9">
+        {t('Ściana to największa powierzchnia w każdym wnętrzu. Zamieniamy ją w obraz – od subtelnego motywu po mural na całą wysokość pomieszczenia.')}
+      </p>
+    </div>
+
+    <ul class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-24 lg:grid-cols-12" data-reveal>
+      {
+        principles.map((item, index) => (
+          <li class:list={['border-t border-ink pt-6 lg:col-span-3', index === 0 && 'lg:col-start-4']}>
+            <h3 class="text-lg font-medium tracking-snug">{t(item.title)}</h3>
+            <p class="mt-3 text-ink-soft">{t(item.text)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</Section>

@@ -1,0 +1,43 @@
+---
+/** Closing call to action on a charcoal band. */
+import { ArrowRight } from '@lucide/astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  primary: { href: string; label: string };
+  secondary?: { href: string; label: string };
+}
+
+const { title, text, primary, secondary } = Astro.props;
+import { bindShortWords as t } from '@/lib/typography';
+---
+
+<Section tone="ink" aria-labelledby="cta-title">
+  <Container>
+    <div data-reveal>
+      <PrintMarks tone="dark" class="mb-10" />
+      <h2 id="cta-title" class="max-w-5xl text-4xl font-medium tracking-tighter">{t(title)}</h2>
+      <div class="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <p class="max-w-md text-lg text-canvas/75 lg:col-span-5">{t(text)}</p>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-6 lg:col-start-7 lg:justify-end">
+          <Button href={primary.href} tone="dark">
+            {primary.label}
+            <ArrowRight aria-hidden="true" class="size-4" />
+          </Button>
+          {
+            secondary && (
+              <Button href={secondary.href} variant="quiet" tone="dark">
+                {secondary.label}
+              </Button>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </Container>
+</Section>

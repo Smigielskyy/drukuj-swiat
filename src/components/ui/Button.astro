@@ -10,28 +10,38 @@ import type { HTMLAttributes } from 'astro/types';
 
 type Variant = 'primary' | 'secondary' | 'quiet';
 type Size = 'md' | 'sm';
+type Tone = 'light' | 'dark';
 
 type Props = {
   variant?: Variant;
   /** `sm` is a compact size for dense contexts such as the header. */
   size?: Size;
+  /** `dark` adapts the colours for charcoal sections. */
+  tone?: Tone;
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   class?: string;
 } & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'class' | 'href' | 'disabled'>;
 
-const { variant = 'primary', size = 'md', href, type = 'button', disabled = false, class: className, ...rest } = Astro.props;
+const { variant = 'primary', size = 'md', tone = 'light', href, type = 'button', disabled = false, class: className, ...rest } = Astro.props;
 
 const base =
   'group inline-flex items-center justify-center gap-2.5 text-sm font-medium tracking-snug ' +
   'transition-[background-color,color,border-color,text-decoration-color] duration-200 ease-out-soft ' +
   'disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
 
-const variants: Record<Variant, string> = {
-  primary: 'rounded-sm border border-ink bg-ink text-canvas hover:bg-canvas hover:text-ink',
-  secondary: 'rounded-sm border border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas',
-  quiet: 'px-0 text-ink underline decoration-stone decoration-1 underline-offset-[0.4em] hover:decoration-ink',
+const variants: Record<Tone, Record<Variant, string>> = {
+  light: {
+    primary: 'rounded-sm border border-ink bg-ink text-canvas hover:bg-canvas hover:text-ink',
+    secondary: 'rounded-sm border border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas',
+    quiet: 'px-0 text-ink underline decoration-stone decoration-1 underline-offset-[0.4em] hover:decoration-ink',
+  },
+  dark: {
+    primary: 'rounded-sm border border-canvas bg-canvas text-ink hover:bg-transparent hover:text-canvas',
+    secondary: 'rounded-sm border border-canvas/70 bg-transparent text-canvas hover:border-canvas hover:bg-canvas hover:text-ink',
+    quiet: 'px-0 text-canvas underline decoration-canvas/50 decoration-1 underline-offset-[0.4em] hover:decoration-canvas',
+  },
 };
 
 const sizes: Record<Size, string> = {
@@ -39,7 +49,7 @@ const sizes: Record<Size, string> = {
   sm: variant === 'quiet' ? 'min-h-10' : 'min-h-10 px-4',
 };
 
-const classes = [base, variants[variant], sizes[size], className];
+const classes = [base, variants[tone][variant], sizes[size], className];
 ---
 
 {

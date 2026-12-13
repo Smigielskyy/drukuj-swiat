@@ -49,7 +49,7 @@ const typeScale = [
   { token: 'text-sm', cls: 'text-sm text-ink-soft', sample: 'Tekst pomocniczy, podpisy i metadane.' },
 ];
 
-const section = 'border-t border-line py-(--spacing-section)';
+const section = 'rule-top py-(--spacing-section)';
 ---
 
 <BaseLayout
@@ -130,13 +130,13 @@ const section = 'border-t border-line py-(--spacing-section)';
 
     <!-- Photo presentation -->
     <Container as="section" id="zdjecia" class={section}>
-      <SectionHeading eyebrow="04" title="Photo presentation – decision needed">
+      <SectionHeading eyebrow="04" title="Photo presentation – Option A approved">
         <p>
-          The same mixed-ratio test images in three modes. <strong class="font-medium text-ink">Natural</strong> and <strong class="font-medium text-ink">mat</strong> never crop; <strong class="font-medium text-ink">cover</strong> crops gently for uniform tiles (used only for cards/thumbnails, with a focal point).
+          <strong class="font-medium text-ink">Approved: Option A (mat)</strong> for portfolio thumbnails – every photograph is shown uncropped inside a consistent 4:5 white frame. Options B and C are kept for reference: B (cover) is not used for portfolio photos; C (natural) is used for full-size images on project pages.
         </p>
       </SectionHeading>
 
-      <h3 class="mt-14 mb-5 text-sm font-medium">A · Mat (passe-partout) – uniform 4:5 tiles, zero cropping</h3>
+      <h3 class="mt-14 mb-5 text-sm font-medium">A · Mat (passe-partout) – APPROVED for portfolio thumbnails: uncropped, 4:5 white frame</h3>
       <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
         {
           [t1, t4, t3, t5].map((img, i) => (
@@ -147,7 +147,7 @@ const section = 'border-t border-line py-(--spacing-section)';
         }
       </ul>
 
-      <h3 class="mt-14 mb-5 text-sm font-medium">B · Cover – uniform 4:5 tiles, gentle crop with focal point</h3>
+      <h3 class="mt-14 mb-5 text-sm font-medium">B · Cover – not used for portfolio photos (reference only)</h3>
       <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
         {
           [t1, t4, t3, t5].map((img, i) => (

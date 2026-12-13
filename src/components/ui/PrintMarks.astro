@@ -1,0 +1,19 @@
+---
+/**
+ * Printer's colour bar – four process-colour squares (C, M, Y, K).
+ * The only place CMYK colours are used: a quiet reference to printing,
+ * not decoration. Purely presentational (aria-hidden).
+ */
+interface Props {
+  /** `dark`: outlines the black (K) square so it stays visible on charcoal. */
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { tone = 'light', class: className } = Astro.props;
+const swatches = ['bg-print-c', 'bg-print-m', 'bg-print-y', tone === 'dark' ? 'bg-print-k ring-1 ring-canvas/60 ring-inset' : 'bg-print-k'];
+---
+
+<span class:list={['inline-flex gap-1', className]} aria-hidden="true">
+  {swatches.map((swatch) => <span class:list={['size-2.5', swatch]} />)}
+</span>

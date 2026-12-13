@@ -18,8 +18,11 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   fit?: 'natural' | 'mat' | 'cover';
-  /** CSS aspect-ratio for `mat` and `cover`, e.g. "4 / 5". */
-  ratio?: string;
+  /**
+   * CSS aspect-ratio for `mat` and `cover`, e.g. "4 / 5". Pass `null` to set
+   * the ratio with responsive classes instead (e.g. "aspect-4/5 lg:aspect-21/9").
+   */
+  ratio?: string | null;
   /** Focal point for `cover`, as CSS object-position. */
   position?: string;
   sizes?: string;
@@ -67,7 +70,7 @@ const pictureProps = {
   ) : (
     <div
       class:list={['overflow-hidden', fit === 'mat' ? 'bg-surface p-[6%]' : 'bg-mist', className]}
-      style={`aspect-ratio: ${ratio}`}
+      style={ratio ? `aspect-ratio: ${ratio}` : undefined}
     >
       <Picture
         {...pictureProps}

@@ -32,16 +32,19 @@ const iconButton =
 </button>
 
 <dialog id="menu-mobilne" class="mobile-menu" aria-label="Menu" data-menu>
-  <div class="flex min-h-full flex-col px-(--spacing-gutter)">
-    <div class="flex h-16 shrink-0 items-center justify-between border-b border-line">
-      <Wordmark />
-      <button type="button" class={iconButton} data-menu-close autofocus>
-        <X aria-hidden="true" class="size-6" stroke-width={1.5} />
-        <span class="sr-only">Zamknij menu</span>
-      </button>
+  <div class="flex min-h-full flex-col">
+    <!-- Structural divider: spans the full width, like the page header. -->
+    <div class="shrink-0 border-b border-line">
+      <div class="flex h-16 items-center justify-between px-(--spacing-gutter)">
+        <Wordmark />
+        <button type="button" class={iconButton} data-menu-close autofocus>
+          <X aria-hidden="true" class="size-6" stroke-width={1.5} />
+          <span class="sr-only">Zamknij menu</span>
+        </button>
+      </div>
     </div>
 
-    <nav aria-label="Menu mobilne" class="py-6">
+    <nav aria-label="Menu mobilne" class="px-(--spacing-gutter) py-6">
       <ul>
         {
           MAIN_NAV.map((item) => {
@@ -51,10 +54,7 @@ const iconButton =
                 <a
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  class:list={[
-                    'flex items-center justify-between py-4 text-xl tracking-tight',
-                    active ? 'text-ink' : 'text-ink-soft hover:text-ink',
-                  ]}
+                  class="flex items-center justify-between py-4 text-xl tracking-tight text-ink"
                   data-menu-link
                 >
                   {item.label}
@@ -67,7 +67,7 @@ const iconButton =
       </ul>
     </nav>
 
-    <div class="mt-auto pb-8">
+    <div class="mt-auto px-(--spacing-gutter) pb-8">
       <Button href={CONTACT_LINK.href} class="w-full" data-menu-link>
         {CONTACT_LINK.label}
       </Button>

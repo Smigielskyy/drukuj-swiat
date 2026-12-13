@@ -1,14 +1,74 @@
 ---
 /**
- * Temporary placeholder – verifies the layout shell only.
- * Replaced by the real home page in Stage 3.
+ * Homepage. Conceptual (AI) imagery is captioned as visualisation; real
+ * projects live only in the portfolio (later stage).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Container from '@/components/ui/Container.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import HomeHero from '@/components/sections/home/HomeHero.astro';
+import HomeIntro from '@/components/sections/home/HomeIntro.astro';
+import AudienceFeature from '@/components/sections/AudienceFeature.astro';
+import ServicesIndex from '@/components/sections/ServicesIndex.astro';
+import PortfolioInvite from '@/components/sections/home/PortfolioInvite.astro';
+import PricingNote from '@/components/sections/PricingNote.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import businessImage from '@/assets/images/concepts/business-concept.jpg';
+import homeImage from '@/assets/images/concepts/home-concept.jpg';
+import { CONTACT_LINK } from '@/data/navigation';
+import { SITE } from '@/data/site';
+import { websiteSchema } from '@/lib/schema';
 ---
 
-<BaseLayout description="Strona w budowie.">
-  <Container class="grid min-h-[60dvh] place-items-center py-(--spacing-section)">
-    <h1 class="text-lg text-ink-soft">Strona w budowie.</h1>
-  </Container>
+<BaseLayout
+  description="DrukujŚwiat drukuje murale, grafiki i logo bezpośrednio na ścianach – w domach, biurach i lokalach usługowych. Poproś o indywidualną wycenę."
+>
+  <JsonLd data={websiteSchema(SITE.name, SITE.url, 'pl-PL')} />
+
+  <HomeHero />
+  <HomeIntro />
+
+  <AudienceFeature
+    id="dla-firm"
+    tone="ink"
+    eyebrow="Dla firm"
+    title="Marka, którą widać na ścianie."
+    lead="Logo w recepcji, grafika w sali spotkań, mural w lokalu – wnętrze, które mówi o firmie, zanim ktokolwiek zacznie mówić."
+    uses={[
+      'Logo i identyfikacja wizualna w recepcji i biurze',
+      'Grafiki w salach spotkań, korytarzach i strefach pracy',
+      'Aranżacje sklepów, kawiarni, restauracji i salonów',
+      'Projekty dopasowane do kolorystyki i charakteru marki',
+    ]}
+    link={{ href: '/dla-firm/', label: 'Druk na ścianach dla firm' }}
+    image={businessImage}
+    imageAlt="Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie."
+  />
+
+  <AudienceFeature
+    id="dla-domu"
+    reverse
+    eyebrow="Dla domu"
+    title="Wnętrze z własnym obrazem."
+    lead="Salon, sypialnia, pokój dziecka czy przedpokój – jedna ściana potrafi zmienić charakter całego mieszkania."
+    uses={[
+      'Murale i duże kompozycje w salonie',
+      'Kolorowe ilustracje w pokojach dziecięcych',
+      'Motywy roślinne, abstrakcje i grafiki do sypialni',
+      'Własne zdjęcie lub projekt – w wybranej skali',
+    ]}
+    link={{ href: '/dla-domu/', label: 'Druk na ścianach w domu' }}
+    image={homeImage}
+    imageAlt="Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry."
+  />
+
+  <ServicesIndex />
+  <PortfolioInvite />
+  <PricingNote />
+
+  <CtaBand
+    title="Masz ścianę, która czeka na obraz?"
+    text="Opisz pomysł, wymiary i miejsce – przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    secondary={{ href: '/uslugi/', label: 'Zobacz usługi' }}
+  />
 </BaseLayout>

@@ -31,3 +31,17 @@ export function breadcrumbListSchema(items: readonly BreadcrumbItem[], siteUrl: 
 export function serializeJsonLd(data: JsonLdObject | JsonLdObject[]): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+/**
+ * WebSite schema for the homepage. Intentionally not Organization /
+ * LocalBusiness: no registered business details exist yet.
+ */
+export function websiteSchema(name: string, url: string, language: string): JsonLdObject {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name,
+    url,
+    inLanguage: language,
+  };
+}

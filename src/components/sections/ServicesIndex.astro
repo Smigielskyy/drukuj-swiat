@@ -1,0 +1,42 @@
+---
+/**
+ * Services overview as a numbered editorial index (not a card grid).
+ * The introduction stays in view while the list scrolls on large screens.
+ */
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import { SERVICES } from '@/data/services';
+import { bindShortWords as t } from '@/lib/typography';
+---
+
+<Section tone="surface" aria-labelledby="services-title">
+  <Container class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32">
+        <p class="eyebrow mb-5">Usługi</p>
+        <h2 id="services-title" class="text-2xl">Co możemy wydrukować na ścianie</h2>
+        <p class="mt-5 text-ink-soft">
+          {t('Od jednego motywu po całą aranżację wnętrza. Każdy projekt przygotowujemy pod konkretne miejsce.')}
+        </p>
+        <Button href="/uslugi/" variant="quiet" class="mt-6">Wszystkie usługi</Button>
+      </div>
+    </div>
+
+    <ol class="border-b border-line lg:col-span-7 lg:col-start-6">
+      {
+        SERVICES.map((service, index) => (
+          <li class="grid gap-3 border-t border-line py-8 sm:grid-cols-[4rem_1fr] sm:gap-6 lg:py-10" data-reveal>
+            <span class="text-sm text-ink-soft tabular-nums" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-xl">{t(service.title)}</h3>
+              <p class="mt-3 max-w-xl text-ink-soft">{t(service.description)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</Section>
