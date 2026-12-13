@@ -1,4 +1,4 @@
-# Conceptual images – specification (homepage and service page)
+# Conceptual images – specification (homepage, service and business pages)
 
 The homepage uses **three conceptual (AI-generated) images**. They illustrate
 what direct-to-wall printing can look like. They are **not** DrukujŚwiat
@@ -136,3 +136,54 @@ saffron and pink circles, cobalt and terracotta waves – ending cleanly at
 the door frame and leaving a tidy unprinted margin around a white light
 switch, soft side daylight, editorial interior photography, no people, no
 text."*
+
+---
+
+# Business page `/dla-firm/` – images
+
+`src/pages/dla-firm.astro` uses **two new placeholders** and reuses
+`business-concept.jpg` (§2) next to the "Identyfikacja wizualna" section.
+Their source is `design/concepts/business-placeholders.html`. Replace each
+file at the same path, with the same name, and update the `alt` text in the
+page if needed.
+
+These images show **possible uses**, not DrukujŚwiat clients or projects. Show
+**no readable logos, brand names or text**: use abstract, logo-like marks
+only. As on the service page, show no printer and nothing that suggests
+unconfirmed capabilities (exteriors, glass, extreme heights).
+
+## 6. Business hero – `src/assets/images/concepts/business-hero-concept.jpg`
+
+| | |
+|---|---|
+| Size | **2400 × 1500 px** recommended (16:10), minimum **2280 × 1425 px**. JPG, sRGB |
+| Why | Shown at container width: up to 1136 px on desktop (≈2270 px at 2×) |
+| Crops used | 4:3 (mobile), 16:9 (from 640 px), 21:9 (from 1024 px). The 21:9 crop keeps only the **central 69 % of the height** and the 4:3 crop the **central 83 % of the width**: keep the wall graphic and table inside both |
+| Subject | Premium meeting room or open-plan office. The back wall carries a large brand-style supergraphic: an abstract circular mark and sweeping bands of colour. Table and chairs for scale. No people. |
+| Alt (current) | Wizualizacja: sala spotkań z drewnianym stołem i dwoma krzesłami, za nimi ściana z dużą grafiką w stylu identyfikacji marki – okrągły znak i szerokie fale w kolorach morskim, koralowym i żółtym. |
+
+Prompt idea: *"Photorealistic interior photograph, premium modern meeting
+room, light oak table and charcoal chairs, polished concrete floor, black
+pendant lamps; the whole back wall covered with a bold brand supergraphic
+printed directly on the wall – an abstract black circular emblem and wide
+sweeping bands of deep teal, coral and saffron yellow; no letters, no
+readable logo, soft daylight, eye-level wide shot, editorial architecture
+photography, no people."*
+
+## 7. Business venue – `src/assets/images/concepts/business-venue-concept.jpg`
+
+| | |
+|---|---|
+| Size | **2000 × 2500 px** recommended (4:5 portrait), minimum **1800 × 2250 px**. JPG, sRGB |
+| Why | Shown up to 552 px wide on desktop (1104 px at 2×) and at full container width on tablets (up to ~1440 px at 2×) |
+| Crops used | 4:5 at all sizes |
+| Subject | A café or restaurant: a colourful mural on the wall behind the counter, with pendant lamps and a few cups or a plant to show it is a working venue. No people, no menu text. |
+| Alt (current) | Wizualizacja: kawiarnia z ciemnym kontuarem, nad nim ściana z dużym muralem – liście, żółte i koralowe koło oraz fale w odcieniach morskim i granatowym. |
+
+Prompt idea: *"Photorealistic interior photograph, portrait orientation,
+cosy contemporary café, dark counter with a light stone top, two cups and a
+small plant, black pendant lamps; the wall behind covered with a large
+colourful mural printed directly on the wall – big green leaves, a coral sun,
+a saffron circle and waves of teal and navy on a warm peach background; no
+text, no menu boards, no logos, warm daylight, editorial interior
+photography, no people."*

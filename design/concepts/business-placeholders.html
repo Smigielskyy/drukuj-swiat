@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Source of the two PLACEHOLDER images on /dla-firm/.
+  Flat illustrations, deliberately labelled "PLACEHOLDER", to be replaced by
+  proper visualisations (see docs/homepage-images.md, section "Dla firm").
+  No readable text, logos or brand names. Render: ?img=hero (2400x1500) or
+  ?img=venue (1800x2250), then screenshot #art as JPG.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff}
+  #art{position:relative;overflow:hidden}
+  .tag{position:absolute;left:50%;transform:translateX(-50%);background:rgba(37,37,37,.82);color:#fff;
+       font:500 44px/1 'Instrument Sans',system-ui,sans-serif;padding:18px 34px;border-radius:8px;white-space:nowrap}
+  svg{display:block}
+</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+const which = new URLSearchParams(location.search).get('img') || 'hero';
+const art = document.getElementById('art');
+
+/* Meeting room: a brand-style supergraphic across the back wall. */
+const hero = `
+<svg width="2400" height="1500" viewBox="0 0 2400 1500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9e6e0"/><stop offset=".5" stop-color="#f3f1ec"/><stop offset="1" stop-color="#e4e0d9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a9792"/><stop offset="1" stop-color="#7c7974"/>
+    </linearGradient>
+    <clipPath id="wallClip"><rect x="0" y="0" width="2400" height="1120"/></clipPath>
+  </defs>
+  <rect width="2400" height="1500" fill="url(#wall)"/>
+  <g clip-path="url(#wallClip)">
+    <!-- supergraphic: sweeping bands and a large circular brand-like mark -->
+    <path d="M-100 1120 C300 760 700 640 1100 700 C1400 745 1600 560 1760 300 L1980 300 C1820 620 1560 860 1180 860 C820 860 500 960 260 1120Z" fill="#1f6f78"/>
+    <path d="M260 1120 C500 960 820 900 1180 900 C1560 900 1860 660 2040 300 L2200 300 C2020 740 1660 1000 1240 1030 C900 1050 700 1080 620 1120Z" fill="#e8674a"/>
+    <path d="M620 1120 C760 1090 1000 1080 1260 1068 C1700 1040 2080 760 2260 300 L2500 300 L2500 1120Z" fill="#f2b33d"/>
+    <circle cx="700" cy="400" r="210" fill="none" stroke="#252525" stroke-width="44"/>
+    <circle cx="700" cy="400" r="96" fill="#252525"/>
+    <rect x="980" y="330" width="420" height="34" fill="#252525"/>
+    <rect x="980" y="420" width="300" height="34" fill="#252525"/>
+  </g>
+  <rect y="1110" width="2400" height="14" fill="#f6f4f0"/>
+  <rect y="1124" width="2400" height="376" fill="url(#floor)"/>
+  <!-- pendant lamps -->
+  <line x1="1000" y1="0" x2="1000" y2="250" stroke="#252525" stroke-width="5"/>
+  <path d="M940 290 Q1000 220 1060 290Z" fill="#252525"/>
+  <line x1="1400" y1="0" x2="1400" y2="250" stroke="#252525" stroke-width="5"/>
+  <path d="M1340 290 Q1400 220 1460 290Z" fill="#252525"/>
+  <!-- meeting table and chairs -->
+  <rect x="760" y="1060" width="880" height="34" rx="6" fill="#c8a47a"/>
+  <rect x="800" y="1094" width="26" height="200" fill="#5a4a3a"/>
+  <rect x="1574" y="1094" width="26" height="200" fill="#5a4a3a"/>
+  <g fill="#2e2e2e">
+    <rect x="640" y="1000" width="110" height="150" rx="14"/><rect x="660" y="1150" width="14" height="140"/><rect x="716" y="1150" width="14" height="140"/>
+    <rect x="1650" y="1000" width="110" height="150" rx="14"/><rect x="1670" y="1150" width="14" height="140"/><rect x="1726" y="1150" width="14" height="140"/>
+  </g>
+  <ellipse cx="1200" cy="1300" rx="560" ry="26" fill="#5f5c58" opacity=".45"/>
+</svg>`;
+
+/* Café: a mural behind the counter. */
+const venue = `
+<svg width="1800" height="2250" viewBox="0 0 1800 2250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1ece3"/><stop offset="1" stop-color="#e6dfd3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1800" height="2250" fill="url(#w)"/>
+  <!-- mural -->
+  <rect x="120" y="260" width="1560" height="1140" fill="#f6d9c4"/>
+  <circle cx="1240" cy="640" r="260" fill="#e8674a"/>
+  <path d="M120 1400 L120 980 C360 820 600 860 820 980 C1040 1100 1300 1040 1680 860 L1680 1400Z" fill="#1f6f78"/>
+  <path d="M120 1400 L120 1160 C420 1060 700 1140 940 1240 C1180 1340 1420 1300 1680 1180 L1680 1400Z" fill="#2f4f8f"/>
+  <path d="M380 1000 C340 760 420 560 600 440 C560 640 560 820 600 1000Z" fill="#2e7a5c"/>
+  <path d="M600 1000 C620 800 740 660 900 600 C820 760 790 880 790 1000Z" fill="#3f9471"/>
+  <circle cx="430" cy="480" r="80" fill="#f2b33d"/>
+  <path d="M200 380 C500 300 800 330 1000 420" fill="none" stroke="#252525" stroke-width="12"/>
+  <!-- pendant lamps -->
+  <g fill="#252525"><rect x="447" y="0" width="6" height="170"/><path d="M380 230 Q450 140 520 230Z"/>
+  <rect x="1347" y="0" width="6" height="170"/><path d="M1280 230 Q1350 140 1420 230Z"/></g>
+  <!-- counter -->
+  <rect x="60" y="1480" width="1680" height="40" fill="#f7f4ef"/>
+  <rect x="80" y="1520" width="1640" height="560" fill="#3a3a3a"/>
+  <g fill="#4a4a4a"><rect x="80" y="1600" width="1640" height="10"/><rect x="80" y="1700" width="1640" height="10"/><rect x="80" y="1800" width="1640" height="10"/></g>
+  <!-- cups and a plant on the counter -->
+  <g fill="#fbfaf8"><rect x="1120" y="1420" width="70" height="60" rx="8"/><rect x="1210" y="1420" width="70" height="60" rx="8"/></g>
+  <rect x="280" y="1380" width="90" height="100" fill="#b86b48"/>
+  <path d="M325 1380 C260 1260 250 1200 270 1140 C320 1210 330 1290 325 1380Z M325 1380 C380 1260 400 1210 390 1150 C350 1220 330 1300 325 1380Z" fill="#2e7a5c"/>
+  <rect y="2080" width="1800" height="170" fill="#b59c7c"/>
+</svg>`;
+
+if (which === 'hero') {
+  art.style.cssText = 'width:2400px;height:1500px';
+  art.innerHTML = hero + '<div class="tag" style="top:1170px">PLACEHOLDER · business-hero-concept.jpg · do podmiany na wizualizację</div>';
+} else {
+  art.style.cssText = 'width:1800px;height:2250px';
+  art.innerHTML = venue + '<div class="tag" style="top:1640px">PLACEHOLDER · business-venue-concept.jpg · do podmiany</div>';
+}
+</script>
+</body>
+</html>

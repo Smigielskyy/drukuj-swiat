@@ -778,6 +778,12 @@ posts, and claims you can't support.
 > (no FAQ schema), BreadcrumbList only. Technical claims (UV/ink, surfaces,
 > sizes, white ink, durability, preparation, lead times) are left out until
 > confirmed; images are labelled placeholders (`docs/homepage-images.md` §4–5).
+>
+> **Phase B (built, not live):** `/dla-firm/` – title "Druk ścienny dla firm –
+> logo i branding wnętrz | DrukujŚwiat" (the proposed "…w biurze" title was
+> 61 characters with the brand). Possible uses only; colour matching,
+> after-hours work and invoicing are left open until confirmed. Images are
+> labelled placeholders (`docs/homepage-images.md` §6–7).
 
 ### 🔴 Critical – before launch
 
