@@ -14,6 +14,13 @@ if (!defined('DRUKUJSWIAT_CONTACT')) {
 }
 
 return [
+    // Master switch. false = the endpoint accepts nothing (503 "disabled") and
+    // the page shows the "write to us directly" message with the e-mail address.
+    // Set to true only once the privacy notice under the form and
+    // /polityka-prywatnosci/ are published (docs/contact-form.md, section 4),
+    // or temporarily for the server test (section 3).
+    'enabled' => false,
+
     // Where enquiries are delivered.
     'recipient' => 'kontakt@drukujswiat.pl',
 

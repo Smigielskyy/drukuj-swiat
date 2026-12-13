@@ -17,6 +17,7 @@ import Section from '@/components/ui/Section.astro';
 import PrintMarks from '@/components/ui/PrintMarks.astro';
 import Gallery, { type GalleryItem } from '@/components/portfolio/Gallery.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
 import { bindShortWords as t } from '@/lib/typography';
@@ -58,6 +59,14 @@ const items: GalleryItem[] = photos.map((photo) => ({
 const oneRow = items.length <= 3;
 const oneRowSizes = `(min-width: 1280px) ${Math.round(1136 / items.length)}px, (min-width: 640px) calc((100vw - 5rem) / ${items.length}), calc((100vw - 2.5rem) / ${items.length})`;
 
+// "Inne realizacje": the first four other projects (portfolio order) whose
+// thumbnail is a portrait frame, so they fill one ProjectStrip row.
+const others = (await getCollection('projects', (entry) => entry.id !== project.id))
+  .filter((entry) => entry.data.photos[0]?.thumbnail.frame === 'portrait')
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4)
+  .map((entry) => entry.id);
+
 // Social image: a real project photo (allowed for project pages, docs/image-guidelines.md).
 const [cover] = photos;
 const og = cover
@@ -96,9 +105,21 @@ const og = cover
     </Container>
   </Section>
 
+  {
+    others.length === 4 && (
+      <ProjectStrip
+        id="inne-realizacje"
+        tone="surface"
+        title="Inne realizacje"
+        projects={others}
+        moreLink={false}
+      />
+    )
+  }
+
   <CtaBand
     title="Masz ścianę, która czeka na grafikę?"
-    text="Napisz, gdzie jest ściana i co chcesz na niej zobaczyć. Dołącz zdjęcie ściany i przybliżone wymiary – przygotujemy indywidualną wycenę."
+    text="Napisz, gdzie jest ściana i co chcesz na niej zobaczyć. Pomogą przybliżone wymiary i zdjęcie ściany – przygotujemy indywidualną wycenę."
     primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
     secondary={{ href: PAGES.services.href, label: 'Jak działa druk ścienny' }}
   />

@@ -64,7 +64,7 @@ const legalLinkClass = `${linkClass} -my-3.5 inline-block py-3.5`;
         <p>
           {
             contact.email ? (
-              <a href={`mailto:${contact.email}`} class={linkClass}>
+              <a href={`mailto:${contact.email}`} class={`${linkClass} -my-1 inline-block py-1 break-all sm:break-normal`}>
                 {contact.email}
               </a>
             ) : (

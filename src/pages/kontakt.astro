@@ -10,16 +10,16 @@ import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ContactForm from '@/components/forms/ContactForm.astro';
 import { INDEXABLE } from '@/config/indexing';
 import { CONTACT_FORM } from '@/data/contact';
-import { PAGES } from '@/data/pages';
+import { PAGES, isPublished } from '@/data/pages';
 import { SITE } from '@/data/site';
 import { bindShortWords as t } from '@/lib/typography';
 
 // The form collects personal data: it must not go live without the privacy
 // information (GDPR art. 13). See docs/contact-form.md.
-if (INDEXABLE && CONTACT_FORM.privacyNotice === null) {
+if (INDEXABLE && (CONTACT_FORM.privacyNotice === null || !isPublished(PAGES.privacy))) {
   throw new Error(
-    'The contact form has no privacy notice (CONTACT_FORM.privacyNotice in src/data/contact.ts). ' +
-      'Add it, and publish /polityka-prywatnosci/, before a production build.',
+    'The contact form needs its privacy notice (CONTACT_FORM.privacyNotice in src/data/contact.ts) ' +
+      'and a published /polityka-prywatnosci/ (remove it from UNPUBLISHED in src/data/pages.ts) before a production build.',
   );
 }
 
@@ -77,13 +77,29 @@ const detailClass = 'border-t border-line py-6';
                 <dt class="eyebrow">Obszar działania</dt>
                 <dd class="mt-2 text-lg text-balance">{serviceArea}</dd>
                 <dd class="mt-2">
-                  <a href={PAGES.area.href} class="link text-sm font-medium">
+                  <a href={PAGES.area.href} class="link inline-block py-1 text-sm font-medium">
                     Obszar działania – szczegóły
                   </a>
                 </dd>
               </div>
             )
           }
+          {
+            email && (
+              <div class={detailClass}>
+                <dt class="eyebrow">Zdjęcie ściany</dt>
+                <dd class="mt-2 max-w-md text-ink-soft text-pretty">
+                  {t('Formularz przyjmuje sam tekst. Jeśli masz zdjęcie ściany albo własny projekt, wyślij je e-mailem – to bardzo pomaga w wycenie.')}
+                </dd>
+              </div>
+            )
+          }
+          <div class={detailClass}>
+            <dt class="eyebrow">Co dalej</dt>
+            <dd class="mt-2 max-w-md text-ink-soft text-pretty">
+              {t('Odpowiemy e-mailem. Jeśli będzie trzeba, dopytamy o ścianę i miejsce, a potem przygotujemy indywidualną wycenę.')}
+            </dd>
+          </div>
         </dl>
       </div>
 

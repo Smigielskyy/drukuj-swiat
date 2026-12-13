@@ -383,6 +383,16 @@ final class ContactRateLimiter
     }
 }
 
+/**
+ * The form accepts messages only when switched on in the config. The
+ * DRUKUJSWIAT_CONTACT_ENABLED=1 environment variable exists for the local
+ * end-to-end test; it is not set on the hosting.
+ */
+function contact_enabled(array $config): bool
+{
+    return ($config['enabled'] ?? false) === true || getenv('DRUKUJSWIAT_CONTACT_ENABLED') === '1';
+}
+
 function contact_storage_dir(array $config): string
 {
     $configured = $config['storage_dir'] ?? null;
@@ -414,6 +424,9 @@ function contact_handle(array $request, array $config, callable $send, ?ContactR
 
     if ($request['method'] !== 'POST') {
         return $respond(405, 'method_not_allowed', [], ['Allow' => 'POST']);
+    }
+    if (!contact_enabled($config)) {
+        return $respond(503, 'disabled');
     }
     if ($request['content_length'] > CONTACT_MAX_BODY_BYTES) {
         return $respond(413, 'too_large');

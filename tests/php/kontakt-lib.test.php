@@ -9,7 +9,9 @@ declare(strict_types=1);
 const DRUKUJSWIAT_CONTACT = true;
 require __DIR__ . '/lib.php';
 require __DIR__ . '/../../public/api/kontakt-lib.php';
-$config = require __DIR__ . '/../../public/api/kontakt-config.php';
+$shipped = require __DIR__ . '/../../public/api/kontakt-config.php';
+check_same(false, $shipped['enabled'], 'the form ships switched off');
+$config = ['enabled' => true] + $shipped;
 
 /** RFC 2047: whitespace between adjacent encoded words is not part of the text. */
 function decode_header_value(string $value): string
@@ -105,6 +107,11 @@ $json = static fn (array $response): array => json_decode($response['body'], tru
 
 $r = contact_handle($request([], ['method' => 'GET']), $config, $send, $limiter, $now);
 check_same([405, 'POST', 'method_not_allowed'], [$r['status'], $r['headers']['Allow'] ?? null, $json($r)['result'] ?? null], 'GET → 405');
+$r = contact_handle($request($good), $shipped, $send, $limiter, $now);
+check_same([503, 'disabled'], [$r['status'], $json($r)['result'] ?? null], 'switched off → 503 disabled, nothing sent');
+$r = contact_handle($request($good, ['accept' => null]), $shipped, $send, $limiter, $now);
+check_same('/kontakt/#blad-wysylki', $r['headers']['Location'] ?? null, 'switched off, no JavaScript → redirect to the "write directly" message');
+check_same(0, count($sent), 'switched off → nothing sent');
 $r = contact_handle($request($good, ['content_length' => 70000]), $config, $send, $limiter, $now);
 check_same(413, $r['status'], 'oversized body → 413');
 $r = contact_handle($request($good, ['origin' => 'https://evil.example']), $config, $send, $limiter, $now);

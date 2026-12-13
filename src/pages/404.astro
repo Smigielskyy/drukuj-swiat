@@ -5,6 +5,9 @@ import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import { ArrowLeft } from '@lucide/astro';
 import { PAGES } from '@/data/pages';
+import { CONTACT_LINK, FOOTER_EXTRA_NAV, MAIN_NAV } from '@/data/navigation';
+
+const links = [...MAIN_NAV, ...FOOTER_EXTRA_NAV, CONTACT_LINK];
 ---
 
 <BaseLayout
@@ -25,5 +28,19 @@ import { PAGES } from '@/data/pages';
       </Button>
       <Button href={PAGES.portfolio.href} variant="quiet">Zobacz realizacje</Button>
     </div>
+    <nav aria-labelledby="nf-strony" class="mt-16 border-t border-line pt-8 lg:mt-20">
+      <h2 id="nf-strony" class="eyebrow">Strony serwisu</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-1">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class="link inline-block py-2 text-sm font-medium">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </Container>
 </BaseLayout>

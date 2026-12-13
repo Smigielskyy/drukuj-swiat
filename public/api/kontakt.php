@@ -8,6 +8,7 @@
  *   429 {"ok":false,"result":"rate_limited"}   (+ Retry-After)
  *   400 bad_request · 403 forbidden · 405 method_not_allowed · 413 too_large
  *   500 send_failed · server_error
+ *   503 disabled   (the form is switched off in kontakt-config.php)
  * A plain form post (no JavaScript) gets a 303 redirect to /kontakt/#<result>.
  *
  * Errors are never shown to the visitor (display_errors off); details go to

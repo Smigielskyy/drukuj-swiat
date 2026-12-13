@@ -80,6 +80,12 @@ Do these in the home.pl panel before the form is used for real:
 
 ## 3. Test on the server (required before relying on the form)
 
+The form ships **switched off**: `'enabled' => false` in
+`api/kontakt-config.php`. In that state the endpoint answers `503 disabled`
+and the page tells visitors to write to the e-mail address directly. For the
+test below, set it to `true` on the server, and set it back to `false` afterwards
+until the privacy information (§4) is published.
+
 Local tests replace `mail()` with a recorder. They prove what would be
 handed to the mail server, **not that home.pl delivers it**. After uploading:
 
@@ -135,9 +141,11 @@ What happens with it:
   - typically two or three sentences naming the controller and the purpose,
     linking to the full policy.
 - The **full privacy policy** is published at `/polityka-prywatnosci/`
-  (already in the page registry and linked from the form and footer).
+  (already in the page registry and linked from the form; the footer link
+  appears automatically once the page is removed from `UNPUBLISHED` in `src/data/pages.ts`).
 - Until both exist, the page shows a visible "[do uzupełnienia …]"
   placeholder, and an approved production build **stops with an error**.
+- Then switch the endpoint on: `'enabled' => true` in `api/kontakt-config.php`.
 - No consent checkbox is used: consent is not the legal basis here, and a
   checkbox would not replace the information obligation.
 

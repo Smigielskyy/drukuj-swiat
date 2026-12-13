@@ -31,7 +31,7 @@ $command = [
     '-d', 'expose_php=1',              // worst case: the script must hide X-Powered-By
     '-S', $host, '-t', $root,
 ];
-$env = ['FAKE_SENDMAIL_DIR' => $captures, 'DRUKUJSWIAT_CONTACT_STORAGE' => $storage, 'PATH' => getenv('PATH')];
+$env = ['DRUKUJSWIAT_CONTACT_ENABLED' => '1', 'FAKE_SENDMAIL_DIR' => $captures, 'DRUKUJSWIAT_CONTACT_STORAGE' => $storage, 'PATH' => getenv('PATH')];
 $server = proc_open($command, [0 => ['pipe', 'r'], 1 => ['file', $tmp . '/server.log', 'a'], 2 => ['file', $tmp . '/server.log', 'a']], $pipes, null, $env);
 register_shutdown_function(static function () use ($server, $tmp): void {
     proc_terminate($server);
