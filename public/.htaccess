@@ -1,0 +1,18 @@
+# DrukujŚwiat – Apache settings for home.pl.
+#
+# The site is static HTML plus one PHP endpoint (api/kontakt.php); it needs
+# almost no server configuration. This file only sets the custom 404 page.
+# See docs/deployment-home-pl.md.
+#
+# If the site answers "500 Internal Server Error" right after uploading this
+# file, the hosting does not allow this directive: delete .htaccess on the
+# server (the site works without it; only the custom 404 page is lost).
+
+ErrorDocument 404 /404.html
+
+# Optional, after checking in the home.pl panel that HTTPS works:
+# home.pl offers "Wymuś SSL/HTTPS" in the panel – prefer that switch. Only if
+# it is not available, uncomment the three lines below.
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

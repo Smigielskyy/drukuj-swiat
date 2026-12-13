@@ -28,6 +28,6 @@ export const SERVICES: readonly Service[] = [
   {
     title: 'Projekty na indywidualne zamówienie',
     description:
-      'Twój własny projekt, zdjęcie lub pomysł, który dopasujemy do konkretnej ściany i wnętrza.',
+      'Twoja własna grafika, zdjęcie lub logo – dopasowane do konkretnej ściany i wnętrza.',
   },
 ];

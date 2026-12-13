@@ -33,6 +33,7 @@ const CONTACT_RESULT_ANCHORS = [
     'validation' => 'blad-formularza',
     'bad_request' => 'blad-formularza',
     'rate_limited' => 'zbyt-wiele-wiadomosci',
+    'disabled' => 'formularz-nieaktywny',
 ];
 
 /* ------------------------------------------------------------------------ */

@@ -34,6 +34,10 @@ export const CONTACT_RESULTS = {
   rateLimited: 'Z tego połączenia wysłano niedawno kilka wiadomości. Spróbuj ponownie później albo napisz bezpośrednio na',
   failed: 'Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę albo napisz bezpośrednio na',
   sending: 'Wysyłanie wiadomości…',
+  /** The endpoint is switched off on the server (kontakt-config.php, 'enabled' => false). */
+  disabled:
+    'Formularz kontaktowy nie jest jeszcze aktywny i wiadomość nie została wysłana. Napisz do nas bezpośrednio na',
+  disabledKeep: 'Wpisana treść została w formularzu – możesz ją skopiować do e-maila.',
 } as const;
 
 export const CONTACT_EMAIL = SITE.contact.email;

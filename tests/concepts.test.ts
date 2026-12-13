@@ -26,6 +26,13 @@ test('concepts: alt texts are unique and say they are visualisations', () => {
   for (const alt of alts) assert.ok(alt.startsWith('Wizualizacja: '), alt);
 });
 
+test('concepts: every slot has a status; labelled placeholders are marked', () => {
+  const statuses = [...source.matchAll(/^\s+status: '(\w+)',$/gm)].map((m) => m[1]);
+  assert.equal(statuses.length, files.length);
+  for (const status of statuses) assert.ok(['placeholder', 'preview', 'final'].includes(status ?? ''), status);
+  assert.match(source, /if \(INDEXABLE && placeholders\.length > 0\)/, 'production guard present');
+});
+
 test('concepts: pages use the registry, not direct concept imports', () => {
   for (const page of ['pages/index.astro', 'pages/druk-scienny.astro', 'pages/dla-firm.astro', 'pages/dla-domu.astro', 'components/sections/home/HomeHero.astro']) {
     const text = readFileSync(new URL(`../src/${page}`, import.meta.url), 'utf8');

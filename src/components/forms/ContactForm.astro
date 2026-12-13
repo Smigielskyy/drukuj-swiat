@@ -41,6 +41,9 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
   <p id="blad-wysylki" class="contact-result mt-6 text-sm text-error" tabindex="-1">
     {t(CONTACT_RESULTS.failed)} <Fragment set:html={mailLink} />.
   </p>
+  <p id="formularz-nieaktywny" class="contact-result mt-6 text-sm text-error" tabindex="-1">
+    {t(CONTACT_RESULTS.disabled)} <Fragment set:html={mailLink} />.
+  </p>
   <p id="zbyt-wiele-wiadomosci" class="contact-result mt-6 text-sm text-error" tabindex="-1">
     {t(CONTACT_RESULTS.rateLimited)} <Fragment set:html={mailLink} />.
   </p>
@@ -232,7 +235,7 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
       }
     }
 
-    function showAlert(text: string, email: boolean): void {
+    function showAlert(text: string, email: boolean, after = ''): void {
       alert!.replaceChildren(text);
       if (email) {
         const address = form.dataset['email'] ?? '';
@@ -242,6 +245,7 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
         link.textContent = address;
         alert!.append(' ', link, '.');
       }
+      if (after) alert!.append(' ', after);
     }
 
     function setBusy(value: boolean): void {
@@ -307,6 +311,10 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
           const serverErrors: ContactErrors = {};
           for (const [field, code] of Object.entries(data.fields)) if (isField(field)) serverErrors[field] = code as ContactErrorCode;
           showErrors(serverErrors);
+          return;
+        }
+        if (data?.result === 'disabled') {
+          showAlert(CONTACT_RESULTS.disabled, true, CONTACT_RESULTS.disabledKeep);
           return;
         }
         showAlert(data?.result === 'rate_limited' ? CONTACT_RESULTS.rateLimited : CONTACT_RESULTS.failed, true);

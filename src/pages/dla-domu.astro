@@ -46,7 +46,7 @@ const rooms = [
   },
   {
     title: 'Pokój dziecięcy',
-    text: 'Ilustracja, krajobraz albo ulubione motywy dziecka – zaplanowane razem z Tobą.',
+    text: 'Ilustracja, krajobraz albo ulubione motywy dziecka – w rozmiarze dopasowanym do ściany.',
   },
   {
     title: 'Przedpokój i korytarz',
@@ -64,19 +64,19 @@ const rooms = [
 
 const kidsIdeas = [
   'Krajobrazy, niebo, góry i las',
-  'Zwierzęta, rośliny i bajkowe postaci',
+  'Zwierzęta, rośliny i fantastyczne stworzenia',
   'Mapy, alfabet i motywy do odkrywania',
   'Imię dziecka jako element kompozycji',
 ];
 
 const routes = [
   {
-    title: 'Masz gotowy projekt',
+    title: 'Masz gotową grafikę',
     text: 'Przekaż plik – grafikę, ilustrację albo zdjęcie. Sprawdzimy, czy nadaje się do druku w wybranym rozmiarze, i dopasujemy go do ściany.',
   },
   {
-    title: 'Masz pomysł, ale nie projekt',
-    text: 'Opisz, co chcesz zobaczyć – nastrój, kolory, motyw. Przygotujemy projekt razem z Tobą.',
+    title: 'Masz pomysł, ale nie grafikę',
+    text: 'Opisz, co chcesz zobaczyć – nastrój, kolory, motyw – i prześlij kilka inspiracji. Odpowiemy, jakie są możliwości w Twoim przypadku.',
   },
   {
     title: 'Chcesz własne zdjęcie',
@@ -88,7 +88,7 @@ const steps = [
   { title: 'Napisz do nas', text: 'Który pokój, jaka ściana, co chcesz na niej zobaczyć. Pomogą wymiary i zdjęcie ściany.' },
   { title: 'Rozmowa', text: 'Dopytujemy o styl, kolory i motyw – i o to, jak korzystasz z pomieszczenia.' },
   { title: 'Ocena i wycena', text: 'Sprawdzamy, czy ściana i projekt nadają się do druku, i przygotowujemy wycenę.' },
-  { title: 'Projekt', text: 'Przed drukiem akceptujesz ostateczny wygląd, rozmiar i położenie grafiki.' },
+  { title: 'Akceptacja', text: 'Przed drukiem akceptujesz ostateczny wygląd, rozmiar i położenie grafiki.' },
   { title: 'Druk u Ciebie', text: 'Grafika powstaje na miejscu, bezpośrednio na ścianie. Termin ustalamy wspólnie.' },
 ];
 
@@ -99,9 +99,9 @@ const faqItems: (FaqItem | null)[] = [
       'Tak. Przed wyceną sprawdzimy, czy zdjęcie ma wystarczającą jakość do druku w rozmiarze, który planujesz. Jeśli nie – powiemy o tym i zaproponujemy inne rozwiązanie, np. mniejszy format.',
   },
   {
-    question: 'Nie mam projektu. Czy pomożecie go przygotować?',
+    question: 'Nie mam gotowej grafiki. Co wtedy?',
     answer:
-      'Tak. Wystarczy opis pomysłu, kilka inspiracji albo zdjęcie pokoju. Projekt przygotujemy razem z Tobą i dopasujemy go do konkretnej ściany.',
+      'Najczęściej drukujemy grafiki i zdjęcia przygotowane przez klientów. Jeśli nie masz gotowego pliku, opisz pomysł i prześlij kilka inspiracji – odpowiemy, jakie są możliwości w Twoim przypadku.',
   },
   {
     question: 'Czy mogę zamówić grafikę do pokoju dziecka?',
@@ -187,7 +187,7 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
         <div class="lg:col-span-9">
           <h2 id="styl-tytul" class="text-2xl">{t('Ściana, która mówi coś o Tobie')}</h2>
           <p class="mt-6 max-w-2xl text-xl font-medium tracking-tight text-balance">
-            {t('Grafika na ścianę nie musi pochodzić z katalogu. Motyw, kolory i rozmiar dobieramy do Twojego wnętrza – i do tego, co lubisz.')}
+            {t('Grafika na ścianę nie musi pochodzić z katalogu. Motyw wybierasz Ty – rozmiar i położenie dopasujemy do Twojego wnętrza.')}
           </p>
         </div>
       </div>
@@ -279,7 +279,7 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
           <h2 id="projekt-tytul" class="text-3xl">{t('Mural, ilustracja albo Twoje zdjęcie')}</h2>
         </div>
         <p class="max-w-md text-lg text-canvas/75 lg:col-span-4 lg:col-start-9">
-          {t('Murale, grafiki dekoracyjne, ilustracje, wzory i fotografie. Możesz zacząć z jednego z trzech miejsc:')}
+          {t('Murale, grafiki dekoracyjne, ilustracje, wzory i fotografie. Możesz zacząć na trzy sposoby:')}
         </p>
       </div>
 

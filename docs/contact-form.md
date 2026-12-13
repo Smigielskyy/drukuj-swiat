@@ -82,7 +82,10 @@ Do these in the home.pl panel before the form is used for real:
 
 The form ships **switched off**: `'enabled' => false` in
 `api/kontakt-config.php`. In that state the endpoint answers `503 disabled`
-and the page tells visitors to write to the e-mail address directly. For the
+and the page tells visitors that the form is not active yet and that the
+message was not sent, with a link to the e-mail address; the typed text stays
+in the form so it can be copied (without JavaScript: redirect to
+`/kontakt/#formularz-nieaktywny`, same message). For the
 test below, set it to `true` on the server, and set it back to `false` afterwards
 until the privacy information (§4) is published.
 
@@ -141,8 +144,9 @@ What happens with it:
   - typically two or three sentences naming the controller and the purpose,
     linking to the full policy.
 - The **full privacy policy** is published at `/polityka-prywatnosci/`
-  (already in the page registry and linked from the form; the footer link
-  appears automatically once the page is removed from `UNPUBLISHED` in `src/data/pages.ts`).
+  (already in the page registry; the page file itself does not exist yet).
+  The links under the form and in the footer appear automatically once the
+  page is removed from `UNPUBLISHED` in `src/data/pages.ts`.
 - Until both exist, the page shows a visible "[do uzupełnienia …]"
   placeholder, and an approved production build **stops with an error**.
 - Then switch the endpoint on: `'enabled' => true` in `api/kontakt-config.php`.

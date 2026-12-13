@@ -4,12 +4,20 @@
  * Deliberately conspicuous (dashed outline) so it cannot be mistaken for
  * real content and is easy to find before launch.
  */
+import { INDEXABLE } from '@/config/indexing';
+
 interface Props {
   /** What is missing, e.g. "telefon". */
   label: string;
 }
 
 const { label } = Astro.props;
+
+// A marker for missing information must never reach the public site: an
+// approved production build (src/config/indexing.ts) stops here.
+if (INDEXABLE) {
+  throw new Error(`Missing information "${label}" is still shown as a placeholder (Placeholder.astro).`);
+}
 ---
 
 <span

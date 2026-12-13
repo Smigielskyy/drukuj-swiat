@@ -13,6 +13,8 @@ the slot sizes and crops listed there remain valid. General rules:
 | Home hero, phones | `hero-concept-mobile.jpg` | – | Optional, not supplied (phones show the centre crop of the hero). |
 | Remaining eight | see §1 | placeholders | Waiting for final images |
 
+Each slot's `status` in `src/data/concepts.ts` (`placeholder` / `preview` / `final`) is the switch: an approved production build stops with an error while any slot is still `placeholder`, so a placeholder image cannot reach the live site.
+
 ## 1. Inventory
 
 **Real portfolio photographs – keep, never edit, never mixed with concepts**
@@ -208,7 +210,8 @@ frame has a fixed aspect ratio, so a new file never changes the layout.
 2. Save it as JPG (sRGB, quality 90–95, not upscaled by us) **at the existing path**
    in `src/assets/images/concepts/`, under the same file name.
 3. In `src/data/concepts.ts`, rewrite the slot's `alt` (starting with "Wizualizacja:"),
-   set `position` if the subject is off-centre, and set `temporary: false`.
+   set `position` if the subject is off-centre, and set `status: 'final'`
+   (an approved production build refuses to run while any slot is `'placeholder'`).
 4. `npm run build` (type check, SEO check) and `npm test`.
 5. Check each page where the slot appears (§1) at 375, 768, 1440 and 2560 px:
    crop, sharpness and the caption „Wizualizacja koncepcyjna…”.
