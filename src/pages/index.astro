@@ -15,6 +15,7 @@ import CtaBand from '@/components/sections/CtaBand.astro';
 import businessImage from '@/assets/images/concepts/business-concept.jpg';
 import homeImage from '@/assets/images/concepts/home-concept.jpg';
 import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
 import { SITE } from '@/data/site';
 import { websiteSchema } from '@/lib/schema';
 ---
@@ -40,7 +41,7 @@ import { websiteSchema } from '@/lib/schema';
       'Aranżacje sklepów, kawiarni, restauracji i salonów',
       'Projekty dopasowane do kolorystyki i charakteru marki',
     ]}
-    link={{ href: '/dla-firm/', label: 'Druk na ścianach dla firm' }}
+    link={{ href: PAGES.business.href, label: 'Druk na ścianach dla firm' }}
     image={businessImage}
     imageAlt="Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie."
   />
@@ -57,7 +58,7 @@ import { websiteSchema } from '@/lib/schema';
       'Motywy roślinne, abstrakcje i grafiki do sypialni',
       'Własne zdjęcie lub projekt – w wybranej skali',
     ]}
-    link={{ href: '/dla-domu/', label: 'Druk na ścianach w domu' }}
+    link={{ href: PAGES.residential.href, label: 'Druk na ścianach w domu' }}
     image={homeImage}
     imageAlt="Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry."
   />
@@ -70,6 +71,6 @@ import { websiteSchema } from '@/lib/schema';
     title="Masz ścianę, która czeka na obraz?"
     text="Opisz pomysł, wymiary i miejsce – przygotujemy indywidualną wycenę."
     primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
-    secondary={{ href: '/uslugi/', label: 'Zobacz usługi' }}
+    secondary={{ href: PAGES.services.href, label: 'Zobacz usługi' }}
   />
 </BaseLayout>

@@ -15,6 +15,7 @@ import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import heroImage from '@/assets/images/concepts/hero-concept.jpg';
 import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
 import { bindShortWords as t } from '@/lib/typography';
 ---
 
@@ -38,7 +39,7 @@ import { bindShortWords as t } from '@/lib/typography';
             Poproś o wycenę
             <ArrowRight aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Button>
-          <Button href="/realizacje/" variant="quiet">Zobacz realizacje</Button>
+          <Button href={PAGES.portfolio.href} variant="quiet">Zobacz realizacje</Button>
         </div>
       </div>
     </div>

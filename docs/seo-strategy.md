@@ -758,6 +758,16 @@ posts, and claims you can't support.
 
 ## 8. Prioritised action list
 
+> **Implementation status (Phase A, done):**
+> - C5: homepage title, description and H1 fixed.
+> - §6.2: indexing switch in `src/config/indexing.ts`.
+> - `/uslugi/` → `/druk-scienny/`, via the page registry `src/data/pages.ts`.
+> - I8: automated checks – `npm test` (unit tests) and the post-build
+>   `scripts/check-seo.ts`, which runs as part of `npm run build`.
+> - Service area set in `src/data/site.ts`.
+> - Image rules in `docs/image-guidelines.md`.
+> - Default OG image: draft for approval in `design/og/` (not used by the site yet).
+
 ### 🔴 Critical – before launch
 
 | # | Action | Owner | Depends on |

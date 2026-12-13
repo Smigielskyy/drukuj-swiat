@@ -7,6 +7,7 @@ import Container from '@/components/ui/Container.astro';
 import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import { SERVICES } from '@/data/services';
+import { PAGES } from '@/data/pages';
 import { bindShortWords as t } from '@/lib/typography';
 ---
 
@@ -19,7 +20,7 @@ import { bindShortWords as t } from '@/lib/typography';
         <p class="mt-5 text-ink-soft">
           {t('Od jednego motywu po całą aranżację wnętrza. Każdy projekt przygotowujemy pod konkretne miejsce.')}
         </p>
-        <Button href="/uslugi/" variant="quiet" class="mt-6">Wszystkie usługi</Button>
+        <Button href={PAGES.services.href} variant="quiet" class="mt-6">Wszystkie usługi</Button>
       </div>
     </div>
 

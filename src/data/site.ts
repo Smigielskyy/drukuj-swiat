@@ -39,7 +39,7 @@ export const SITE: SiteInfo = {
   contact: {
     phone: null,
     email: null,
-    serviceArea: null,
+    serviceArea: 'Warszawa i całe województwo mazowieckie',
   },
   social: [],
 };

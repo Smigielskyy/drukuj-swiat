@@ -1,21 +1,14 @@
 /**
- * Site navigation. URLs follow the approved page structure; pages that are
- * not built yet will resolve to the 404 page until their stage is complete.
+ * Site navigation, built from the page registry (src/data/pages.ts).
+ * Pages that are not built yet resolve to the 404 page until their stage
+ * is complete; the SEO check lists them as planned pages.
  */
+import { PAGES, type PageLink } from '@/data/pages';
 
-export interface NavLink {
-  label: string;
-  href: string;
-}
+export type NavLink = PageLink;
 
-export const MAIN_NAV: readonly NavLink[] = [
-  { label: 'Usługi', href: '/uslugi/' },
-  { label: 'Dla firm', href: '/dla-firm/' },
-  { label: 'Dla domu', href: '/dla-domu/' },
-  { label: 'Realizacje', href: '/realizacje/' },
-  { label: 'O nas', href: '/o-nas/' },
-];
+export const MAIN_NAV: readonly NavLink[] = [PAGES.services, PAGES.business, PAGES.residential, PAGES.portfolio, PAGES.about];
 
-export const CONTACT_LINK: NavLink = { label: 'Kontakt', href: '/kontakt/' };
+export const CONTACT_LINK: NavLink = PAGES.contact;
 
-export const LEGAL_NAV: readonly NavLink[] = [{ label: 'Polityka prywatności', href: '/polityka-prywatnosci/' }];
+export const LEGAL_NAV: readonly NavLink[] = [PAGES.privacy];

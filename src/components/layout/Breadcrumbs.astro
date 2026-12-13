@@ -8,6 +8,7 @@ import { ChevronRight } from '@lucide/astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { breadcrumbListSchema, type BreadcrumbItem } from '@/lib/schema';
 import { SITE } from '@/data/site';
+import { PAGES } from '@/data/pages';
 
 interface Props {
   /** Trail after the homepage, ending with the current page. */
@@ -19,7 +20,7 @@ interface Props {
 }
 
 const { items, structuredData = true, label = 'Ścieżka nawigacji', class: className } = Astro.props;
-const trail: BreadcrumbItem[] = [{ label: 'Strona główna', href: '/' }, ...items];
+const trail: BreadcrumbItem[] = [PAGES.home, ...items];
 const lastIndex = trail.length - 1;
 ---
 

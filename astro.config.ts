@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import { DEFAULT_LOCALE, LOCALES } from './src/i18n/config';
 import { INDEXABLE } from './src/config/indexing';
+import { isRegisteredPath } from './src/data/pages';
 
 /**
  * Internal design-system page at /styleguide/.
@@ -33,14 +34,14 @@ export default defineConfig({
   // ready to upload to home.pl over FTP/SFTP. No Node.js server in production.
   output: 'static',
 
-  // Emit `/uslugi/index.html` so clean URLs work on Apache without rewrites.
+  // Emit `/druk-scienny/index.html` so clean URLs work on Apache without rewrites.
   build: {
     format: 'directory',
   },
   trailingSlash: 'always',
 
   // Polish now; English can be added later by extending LOCALES in src/i18n/config.ts.
-  // Default locale has no URL prefix (/uslugi/), future locales will be prefixed (/en/services/).
+  // Default locale has no URL prefix (/druk-scienny/), future locales will be prefixed (/en/...).
   i18n: {
     defaultLocale: DEFAULT_LOCALE,
     locales: [...LOCALES],
@@ -56,7 +57,8 @@ export default defineConfig({
     ...(INDEXABLE
       ? [
           sitemap({
-            filter: (page) => !page.includes('/styleguide'),
+            // Only pages from the registry (src/data/pages.ts) are listed.
+            filter: (page) => isRegisteredPath(new URL(page).pathname),
             i18n: {
               defaultLocale: DEFAULT_LOCALE,
               locales: { pl: 'pl-PL' },

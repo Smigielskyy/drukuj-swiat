@@ -1,4 +1,4 @@
-/** Ensures a pathname starts and ends with a slash: "uslugi" → "/uslugi/". */
+/** Ensures a pathname starts and ends with a slash: "dla-firm" → "/dla-firm/". */
 export function normalizePath(path: string): string {
   const clean = path.split(/[?#]/)[0] ?? '/';
   const withLeading = clean.startsWith('/') ? clean : `/${clean}`;

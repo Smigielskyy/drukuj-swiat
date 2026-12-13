@@ -11,6 +11,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Wordmark from '@/components/ui/Wordmark.astro';
 import Placeholder from '@/components/ui/Placeholder.astro';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import { PAGES } from '@/data/pages';
 import Photo from '@/components/ui/Photo.astro';
 import Gallery, { type GalleryItem } from '@/components/portfolio/Gallery.astro';
 import { ArrowRight, Phone } from '@lucide/astro';
@@ -197,9 +198,9 @@ const section = 'rule-top py-(--spacing-section)';
       structuredData={false}
       label="Przykładowa ścieżka nawigacji"
       items={[
-        { label: 'Realizacje', href: '/realizacje/' },
-        { label: 'Biuro', href: '/realizacje/kategoria/biuro/' },
-        { label: 'Przykładowy projekt', href: '/realizacje/przyklad/' },
+        PAGES.portfolio,
+        { label: 'Biuro', href: `${PAGES.portfolio.href}kategoria/biuro/` },
+        { label: 'Przykładowy projekt', href: `${PAGES.portfolio.href}przyklad/` },
       ]}
     />
     <h3 class="mt-12 mb-4 text-sm font-medium">Missing company information placeholder</h3>
