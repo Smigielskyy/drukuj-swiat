@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens are defined in Stage 1 (design foundation) once the visual
+ * direction is approved. Tailwind v4 reads them from the @theme block below.
+ */
+@theme {
+}
