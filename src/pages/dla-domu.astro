@@ -1,0 +1,350 @@
+---
+/**
+ * Residential landing page: how direct-to-wall printing can be used in homes
+ * and flats – living rooms, bedrooms, children's rooms, hallways.
+ *
+ * Everything here describes *possible* uses – there are no completed
+ * residential projects yet. No technical, safety, odour, cleaning or
+ * durability claims (also for children's rooms) and no lead times until
+ * DrukujŚwiat confirms them; suitability is assessed individually. Images are
+ * captioned placeholders (docs/homepage-images.md, section "Dla domu").
+ */
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import ConceptFigure from '@/components/ui/ConceptFigure.astro';
+import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import heroImage from '@/assets/images/concepts/home-hero-concept.jpg';
+import livingImage from '@/assets/images/concepts/home-concept.jpg';
+import kidsImage from '@/assets/images/concepts/home-kids-concept.jpg';
+import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
+import { SITE } from '@/data/site';
+import { bindShortWords as t } from '@/lib/typography';
+
+const { serviceArea } = SITE.contact;
+
+const styles = [
+  { title: 'Spokojnie i naturalnie', text: 'Miękkie kolory, motywy roślinne, linie i plamy barwne, które dopełniają wnętrze.' },
+  { title: 'Kolorowo i odważnie', text: 'Mural, który od razu przyciąga wzrok i staje się głównym bohaterem pokoju.' },
+  { title: 'Bardzo osobiście', text: 'Ulubione zdjęcie, ilustracja albo motyw, który coś dla Ciebie znaczy.' },
+];
+
+const rooms = [
+  {
+    title: 'Salon',
+    text: 'Mural za sofą albo duża kompozycja na ścianie, którą widać od wejścia – miejsce, w którym grafika ma najwięcej przestrzeni.',
+  },
+  {
+    title: 'Sypialnia',
+    text: 'Spokojny motyw za łóżkiem zamiast zagłówka czy obrazu – coś, na co miło patrzeć przed snem.',
+  },
+  {
+    title: 'Pokój dziecięcy',
+    text: 'Ilustracja, krajobraz albo ulubione motywy dziecka – zaplanowane razem z Tobą.',
+  },
+  {
+    title: 'Przedpokój i korytarz',
+    text: 'Wąskie, często pomijane ściany, które dzięki grafice stają się wizytówką mieszkania.',
+  },
+  {
+    title: 'Jadalnia i strefa dzienna',
+    text: 'Akcent nad stołem albo motyw, który łączy kilka stref otwartego wnętrza.',
+  },
+  {
+    title: 'Domowe biuro',
+    text: 'Ściana za biurkiem, którą widać podczas rozmów wideo – z charakterem, a nie przypadkowa.',
+  },
+];
+
+const kidsIdeas = [
+  'Krajobrazy, niebo, góry i las',
+  'Zwierzęta, rośliny i bajkowe postaci',
+  'Mapy, alfabet i motywy do odkrywania',
+  'Imię dziecka jako element kompozycji',
+];
+
+const routes = [
+  {
+    title: 'Masz gotowy projekt',
+    text: 'Przekaż plik – grafikę, ilustrację albo zdjęcie. Sprawdzimy, czy nadaje się do druku w wybranym rozmiarze, i dopasujemy go do ściany.',
+  },
+  {
+    title: 'Masz pomysł, ale nie projekt',
+    text: 'Opisz, co chcesz zobaczyć – nastrój, kolory, motyw. Przygotujemy projekt razem z Tobą.',
+  },
+  {
+    title: 'Chcesz własne zdjęcie',
+    text: 'Zdjęcie z podróży, krajobraz, portret rodzinny. Przed wyceną ocenimy, czy jego jakość wystarczy do druku w dużej skali.',
+  },
+];
+
+const steps = [
+  { title: 'Napisz do nas', text: 'Który pokój, jaka ściana, co chcesz na niej zobaczyć. Pomogą wymiary i zdjęcie ściany.' },
+  { title: 'Rozmowa', text: 'Dopytujemy o styl, kolory i motyw – i o to, jak korzystasz z pomieszczenia.' },
+  { title: 'Ocena i wycena', text: 'Sprawdzamy, czy ściana i projekt nadają się do druku, i przygotowujemy wycenę.' },
+  { title: 'Projekt', text: 'Przed drukiem akceptujesz ostateczny wygląd, rozmiar i położenie grafiki.' },
+  { title: 'Druk u Ciebie', text: 'Grafika powstaje na miejscu, bezpośrednio na ścianie. Termin ustalamy wspólnie.' },
+];
+
+const faqItems: (FaqItem | null)[] = [
+  {
+    question: 'Czy mogę wydrukować na ścianie własne zdjęcie?',
+    answer:
+      'Tak. Przed wyceną sprawdzimy, czy zdjęcie ma wystarczającą jakość do druku w rozmiarze, który planujesz. Jeśli nie – powiemy o tym i zaproponujemy inne rozwiązanie, np. mniejszy format.',
+  },
+  {
+    question: 'Nie mam projektu. Czy pomożecie go przygotować?',
+    answer:
+      'Tak. Wystarczy opis pomysłu, kilka inspiracji albo zdjęcie pokoju. Projekt przygotujemy razem z Tobą i dopasujemy go do konkretnej ściany.',
+  },
+  {
+    question: 'Czy mogę zamówić grafikę do pokoju dziecka?',
+    answer:
+      'Tak – motyw, kolory i położenie grafiki ustalamy razem z Tobą. Ścianę i projekt oceniamy indywidualnie. Jeśli masz pytania dotyczące pomieszczenia, w którym dziecko śpi lub się bawi, napisz o nich w zapytaniu.',
+  },
+  {
+    question: 'Czym druk na ścianie różni się od tapety lub naklejki?',
+    answer:
+      'Tapetę, fototapetę i naklejkę drukuje się na papierze lub folii, a potem przykleja do ściany. W druku ściennym obraz powstaje bezpośrednio na powierzchni ściany – bez kleju i bez dodatkowego podłoża.',
+  },
+  {
+    question: 'Czy na każdej ścianie w mieszkaniu można drukować?',
+    answer:
+      'Nie zakładamy tego z góry. Rodzaj, stan i dostępność ściany oceniamy indywidualnie, zanim przygotujemy wycenę. Najprościej zacząć od zdjęcia ściany.',
+  },
+  {
+    question: 'Jak przygotować mieszkanie do druku?',
+    answer:
+      'To zależy od ściany i pomieszczenia. Wszystko, co trzeba przygotować przed drukiem, omówimy z Tobą wcześniej – na etapie wyceny i ustalania terminu.',
+  },
+  {
+    question: 'Ile kosztuje druk ścienny do domu?',
+    answer:
+      'Cenę ustalamy indywidualnie. Zależy przede wszystkim od wielkości grafiki, projektu, rodzaju i stanu ściany oraz miejsca realizacji.',
+  },
+  serviceArea ? { question: 'Gdzie realizujecie zlecenia?', answer: `${serviceArea}.` } : null,
+];
+const faq = faqItems.filter((item): item is FaqItem => item !== null);
+---
+
+<BaseLayout
+  title="Druk na ścianie w domu i mieszkaniu"
+  description="Mural do salonu, ilustracja w pokoju dziecięcym, własne zdjęcie na ścianie. Druk ścienny do domu – Warszawa i całe Mazowsze."
+  breadcrumbs={[PAGES.residential]}
+>
+  <!-- 1. Hero -->
+  <section aria-labelledby="dom-tytul" class="pt-10 sm:pt-14 lg:pt-16">
+    <Container class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+      <div class="lg:col-span-6">
+        <p class="eyebrow flex items-center gap-3">
+          <PrintMarks />
+          Dla domu
+        </p>
+        <h1 id="dom-tytul" class="mt-6 text-3xl font-medium tracking-tighter lg:mt-8">
+          Druk na ścianie w&nbsp;domu – grafika, która jest tylko Twoja
+        </h1>
+        <p class="mt-6 max-w-md text-lg text-ink-soft lg:mt-8">
+          {t('Mural w salonie, ilustracja w pokoju dziecka, ulubione zdjęcie w przedpokoju – wydrukowane bezpośrednio na ścianie. W Warszawie i na całym Mazowszu.')}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href={CONTACT_LINK.href}>
+            Opisz swój pomysł
+            <ArrowRight aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Button>
+          <Button href="#pomieszczenia" variant="quiet">Pomysły na pokoje</Button>
+        </div>
+      </div>
+
+      <ConceptFigure
+        src={heroImage}
+        alt="Wizualizacja: sypialnia z łóżkiem i nocną lampką, na ścianie za łóżkiem ciepły mural z łukami w kolorach terakoty, musztardy i szałwii oraz zielonymi liśćmi."
+        frameClass="w-full aspect-4/3 sm:aspect-3/2 lg:aspect-4/3"
+        sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
+        widths={[480, 640, 960, 1328, 1600, 2000]}
+        priority
+        class="lg:col-span-6"
+      />
+    </Container>
+  </section>
+
+  <!-- 2. A wall in your style -->
+  <Section tone="surface" aria-labelledby="styl-tytul" class="mt-(--spacing-section)">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+        <p class="eyebrow lg:col-span-3 lg:pt-3">Twój styl</p>
+        <div class="lg:col-span-9">
+          <h2 id="styl-tytul" class="text-2xl">{t('Ściana, która mówi coś o Tobie')}</h2>
+          <p class="mt-6 max-w-2xl text-xl font-medium tracking-tight text-balance">
+            {t('Grafika na ścianę nie musi pochodzić z katalogu. Motyw, kolory i rozmiar dobieramy do Twojego wnętrza – i do tego, co lubisz.')}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-14 grid items-end gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-8">
+        <ConceptFigure
+          src={livingImage}
+          alt="Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry."
+          frameClass="aspect-4/5"
+          sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, calc(100vw - 2.5rem)"
+          widths={[480, 640, 960, 1280]}
+          class="lg:col-span-5 lg:col-start-2"
+        />
+        <ul class="lg:col-span-5 lg:col-start-8" data-reveal>
+          {
+            styles.map((style) => (
+              <li class="border-t border-ink py-6">
+                <h3 class="text-xl">{t(style.title)}</h3>
+                <p class="mt-2 text-ink-soft">{t(style.text)}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 3. Rooms -->
+  <Section id="pomieszczenia" aria-labelledby="pomieszczenia-tytul" class="scroll-mt-20">
+    <Container>
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow mb-5">Pomieszczenia</p>
+        <h2 id="pomieszczenia-tytul" class="text-3xl">{t('Gdzie w domu sprawdzi się grafika na ścianie')}</h2>
+      </div>
+
+      <ul class="mt-14 grid gap-x-16 md:grid-cols-2 lg:mt-20">
+        {
+          rooms.map((room, index) => (
+            <li class:list={['border-t border-line py-8 lg:py-10', index % 2 === 1 && 'md:translate-y-16']} data-reveal>
+              <span class="text-sm text-ink-soft tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-3 text-2xl">{t(room.title)}</h3>
+              <p class="mt-3 max-w-md text-ink-soft">{t(room.text)}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+
+  <!-- 4. Children's rooms -->
+  <Section tone="surface" aria-labelledby="dzieci-tytul">
+    <Container class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      <ConceptFigure
+        src={kidsImage}
+        alt="Wizualizacja: pokój dziecięcy z niskim łóżkiem i szafką, na ścianie pastelowy krajobraz – zielone wzgórza, choinki, żółte słońce, chmury i czerwony balon."
+        frameClass="aspect-4/5"
+        sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
+        widths={[480, 640, 800, 1120, 1440]}
+        class="lg:order-last lg:col-span-6 lg:col-start-7"
+      />
+
+      <div class="lg:col-span-5 lg:row-start-1" data-reveal>
+        <p class="eyebrow mb-5">Pokój dziecięcy</p>
+        <h2 id="dzieci-tytul" class="text-3xl">{t('Ściana do wymyślania historii')}</h2>
+        <p class="mt-6 text-lg text-ink-soft">
+          {t('Pokój dziecięcy to miejsce, w którym grafika na ścianie może opowiadać – o ulubionych zwierzętach, dalekich krajach albo własnym, wymyślonym świecie.')}
+        </p>
+
+        <h3 class="eyebrow mt-10">Przykładowe motywy</h3>
+        <ul class="mt-4">
+          {kidsIdeas.map((idea) => <li class="border-t border-line py-3">{t(idea)}</li>)}
+        </ul>
+
+        <p class="mt-8 text-ink-soft">
+          {t('Motyw, kolory i wysokość grafiki planujemy razem z Tobą – warto wybrać coś, co nie znudzi się po roku. To, czy ściana i projekt nadają się do druku, oceniamy indywidualnie.')}
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 5. Personalised designs -->
+  <Section tone="ink" aria-labelledby="projekt-tytul">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-5 text-canvas/70">Projekt</p>
+          <h2 id="projekt-tytul" class="text-3xl">{t('Mural, ilustracja albo Twoje zdjęcie')}</h2>
+        </div>
+        <p class="max-w-md text-lg text-canvas/75 lg:col-span-4 lg:col-start-9">
+          {t('Murale, grafiki dekoracyjne, ilustracje, wzory i fotografie. Możesz zacząć z jednego z trzech miejsc:')}
+        </p>
+      </div>
+
+      <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-20" data-reveal>
+        {
+          routes.map((route, index) => (
+            <li class="border-t border-canvas/25 pt-6">
+              <span class="text-sm text-canvas/60 tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-4 text-xl">{t(route.title)}</h3>
+              <p class="mt-3 text-canvas/75">{t(route.text)}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- 6. Process -->
+  <Section aria-labelledby="proces-tytul">
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal>
+        <p class="eyebrow lg:col-span-3 lg:pt-3">Krok po kroku</p>
+        <div class="lg:col-span-9">
+          <h2 id="proces-tytul" class="text-2xl">{t('Jak przebiega realizacja')}</h2>
+          <p class="mt-5 max-w-xl text-ink-soft">
+            {t('Szczegóły i terminy ustalamy indywidualnie. Więcej o samej technice przeczytasz na stronie')}{' '}
+            <a href={PAGES.services.href} class="link text-ink">druk ścienny</a>.
+          </p>
+        </div>
+      </div>
+
+      <ol class="relative mt-14 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5 lg:gap-8" data-reveal>
+        <span class="absolute top-6 right-0 left-0 hidden h-px bg-line lg:block" aria-hidden="true"></span>
+        {
+          steps.map((step, index) => (
+            <li class="relative">
+              <span
+                class="flex size-12 items-center justify-center rounded-full border border-ink bg-canvas text-sm font-medium tabular-nums"
+                aria-hidden="true"
+              >
+                {index + 1}
+              </span>
+              <h3 class="mt-6 text-lg font-medium tracking-snug">{t(step.title)}</h3>
+              <p class="mt-2 text-ink-soft">{t(step.text)}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mt-16 max-w-2xl border-l-2 border-ink pl-5 text-ink-soft lg:mt-20">
+        {t('Urządzasz biuro, sklep albo lokal?')}{' '}
+        <a href={PAGES.business.href} class="link text-ink">Zobacz druk na ścianach dla firm</a>.
+      </p>
+    </Container>
+  </Section>
+
+  <!-- 7. FAQ -->
+  <Faq
+    id="pytania"
+    tone="surface"
+    title="Pytania o druk na ścianie w domu"
+    lead="Nie ma tu Twojego pytania? Napisz – wyjaśnimy szczegóły."
+    items={faq}
+  />
+
+  <!-- 8. Closing call to action -->
+  <CtaBand
+    title="Opowiedz nam o swojej ścianie."
+    text="Napisz, w którym pomieszczeniu jest, co chcesz na niej zobaczyć i jakie ma mniej więcej wymiary. Przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    secondary={{ href: PAGES.services.href, label: 'Jak działa druk ścienny' }}
+  />
+</BaseLayout>

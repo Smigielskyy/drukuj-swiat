@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Source of the two PLACEHOLDER images on /dla-domu/.
+  Flat illustrations, deliberately labelled "PLACEHOLDER", to be replaced by
+  proper visualisations (see docs/homepage-images.md, section "Dla domu").
+  Render: ?img=hero (2400x1500) or ?img=kids (1800x2250), then screenshot
+  #art as JPG.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff}
+  #art{position:relative;overflow:hidden}
+  .tag{position:absolute;left:50%;transform:translateX(-50%);background:rgba(37,37,37,.82);color:#fff;
+       font:500 44px/1 'Instrument Sans',system-ui,sans-serif;padding:18px 34px;border-radius:8px;white-space:nowrap}
+  svg{display:block}
+</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+const which = new URLSearchParams(location.search).get('img') || 'hero';
+const art = document.getElementById('art');
+
+/* Bedroom: a warm mural of arches and leaves behind the bed. */
+const hero = `
+<svg width="2400" height="1500" viewBox="0 0 2400 1500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="wall" cx="60%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#f7efe4"/><stop offset="1" stop-color="#e6d9c7"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c49a6c"/><stop offset="1" stop-color="#a77d52"/>
+    </linearGradient>
+    <clipPath id="m"><rect x="0" y="0" width="2400" height="1180"/></clipPath>
+  </defs>
+  <rect width="2400" height="1500" fill="url(#wall)"/>
+  <g clip-path="url(#m)">
+    <path d="M520 1180 V640 A300 300 0 0 1 1120 640 V1180Z" fill="#c9674a"/>
+    <path d="M1000 1180 V520 A340 340 0 0 1 1680 520 V1180Z" fill="#e3a857"/>
+    <path d="M1560 1180 V700 A260 260 0 0 1 2080 700 V1180Z" fill="#7f9c84"/>
+    <circle cx="1340" cy="420" r="120" fill="#f3d9b8"/>
+    <path d="M400 1180 C380 900 460 700 620 600 C580 800 580 1000 610 1180Z" fill="#3f6e55"/>
+    <path d="M610 1180 C640 960 760 840 900 800 C830 940 800 1060 800 1180Z" fill="#5b8a6c"/>
+    <path d="M2120 1180 C2140 960 2060 820 1940 760 C1980 900 1990 1040 1970 1180Z" fill="#3f6e55"/>
+    <path d="M620 300 C900 220 1200 240 1420 300" fill="none" stroke="#4a3b30" stroke-width="10"/>
+  </g>
+  <rect y="1170" width="2400" height="14" fill="#f4ece1"/>
+  <rect y="1184" width="2400" height="316" fill="url(#floor)"/>
+  <!-- bed -->
+  <rect x="820" y="880" width="760" height="140" rx="20" fill="#efe6d8"/>
+  <rect x="700" y="1000" width="1000" height="200" rx="24" fill="#f6f0e7"/>
+  <rect x="700" y="1060" width="1000" height="140" rx="20" fill="#d98f6b"/>
+  <rect x="860" y="920" width="240" height="110" rx="28" fill="#fbf8f3"/>
+  <rect x="1300" y="920" width="240" height="110" rx="28" fill="#fbf8f3"/>
+  <!-- bedside lamp -->
+  <rect x="1780" y="1040" width="180" height="160" rx="10" fill="#8a6a4c"/>
+  <rect x="1862" y="930" width="16" height="110" fill="#4a3b30"/>
+  <path d="M1800 940 L1940 940 L1910 860 L1830 860Z" fill="#f3e3c7"/>
+  <ellipse cx="1200" cy="1260" rx="640" ry="30" fill="#7d5a3a" opacity=".35"/>
+</svg>`;
+
+/* Child's room: soft hills, sun, balloon and clouds above a low bed. */
+const kids = `
+<svg width="1800" height="2250" viewBox="0 0 1800 2250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6efe6"/><stop offset="1" stop-color="#efe5d7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1800" height="2250" fill="url(#w2)"/>
+  <circle cx="1280" cy="520" r="200" fill="#f0b64a"/>
+  <g fill="#ffffff" opacity=".95">
+    <ellipse cx="420" cy="420" rx="170" ry="60"/><ellipse cx="520" cy="380" rx="120" ry="70"/>
+    <ellipse cx="1500" cy="860" rx="150" ry="50"/><ellipse cx="1580" cy="830" rx="100" ry="60"/>
+  </g>
+  <!-- balloon -->
+  <ellipse cx="760" cy="760" rx="130" ry="160" fill="#d9705a"/>
+  <path d="M700 900 L820 900 L790 1000 L730 1000Z" fill="#c35f4a"/>
+  <rect x="720" y="1000" width="80" height="60" rx="8" fill="#8a6a4c"/>
+  <!-- hills -->
+  <path d="M0 1500 C300 1200 600 1200 900 1400 C1100 1520 1300 1300 1800 1260 V1700 H0Z" fill="#8fb39a"/>
+  <path d="M0 1640 C400 1440 800 1520 1100 1620 C1400 1720 1600 1560 1800 1500 V1700 H0Z" fill="#5f8f74"/>
+  <path d="M300 1450 l50 -150 l50 150Z M1500 1380 l40 -130 l40 130Z" fill="#3f6e55"/>
+  <!-- skirting and floor -->
+  <rect y="1700" width="1800" height="20" fill="#fbf7f1"/>
+  <rect y="1720" width="1800" height="530" fill="#d6b48c"/>
+  <!-- low bed and toys -->
+  <rect x="300" y="1600" width="900" height="80" rx="20" fill="#fbf8f3"/>
+  <rect x="280" y="1660" width="940" height="160" rx="24" fill="#a9c4d6"/>
+  <rect x="340" y="1540" width="220" height="90" rx="30" fill="#ffffff"/>
+  <rect x="1360" y="1640" width="200" height="180" rx="12" fill="#e9c46a"/>
+  <circle cx="1460" cy="1610" r="40" fill="#d9705a"/>
+  <ellipse cx="760" cy="1860" rx="560" ry="28" fill="#9c7a52" opacity=".35"/>
+</svg>`;
+
+if (which === 'hero') {
+  art.style.cssText = 'width:2400px;height:1500px';
+  art.innerHTML = hero + '<div class="tag" style="top:1250px">PLACEHOLDER · home-hero-concept.jpg · do podmiany na wizualizację</div>';
+} else {
+  art.style.cssText = 'width:1800px;height:2250px';
+  art.innerHTML = kids + '<div class="tag" style="top:1960px">PLACEHOLDER · home-kids-concept.jpg · do podmiany</div>';
+}
+</script>
+</body>
+</html>

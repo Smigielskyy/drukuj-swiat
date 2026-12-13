@@ -1,4 +1,4 @@
-# Conceptual images – specification (homepage, service and business pages)
+# Conceptual images – specification (homepage and service pages)
 
 The homepage uses **three conceptual (AI-generated) images**. They illustrate
 what direct-to-wall printing can look like. They are **not** DrukujŚwiat
@@ -187,3 +187,51 @@ colourful mural printed directly on the wall – big green leaves, a coral sun,
 a saffron circle and waves of teal and navy on a warm peach background; no
 text, no menu boards, no logos, warm daylight, editorial interior
 photography, no people."*
+
+---
+
+# Residential page `/dla-domu/` – images
+
+`src/pages/dla-domu.astro` uses **two new placeholders** and reuses
+`home-concept.jpg` (§3) in the "Twój styl" section. Their source is
+`design/concepts/home-placeholders.html`. Replace each file at the same path,
+with the same name, and update the `alt` text in the page if needed.
+
+These images show **possible uses**, not DrukujŚwiat projects. Show no
+people (especially no children), no printer, and nothing that suggests
+unconfirmed capabilities or properties (e.g. "washable" surfaces).
+
+## 8. Residential hero – `src/assets/images/concepts/home-hero-concept.jpg`
+
+| | |
+|---|---|
+| Size | **2400 × 1600 px** recommended (3:2), minimum **2000 × 1500 px**. JPG, sRGB |
+| Why | Shown up to 552 px wide on desktop (1104 px at 2×) and at full container width on tablets (up to ~1440 px at 2×) |
+| Crops used | 4:3 (mobile and from 1024 px), 3:2 (640–1023 px). The 4:3 crop keeps the **central 83 % of the width** of a 16:10 source: keep the bed and the mural's focal area inside it |
+| Subject | Warm, calm contemporary bedroom. A mural behind the bed – soft arches, sun and leaves in terracotta, mustard, sage and green. Bedding and a bedside lamp for scale. |
+| Alt (current) | Wizualizacja: sypialnia z łóżkiem i nocną lampką, na ścianie za łóżkiem ciepły mural z łukami w kolorach terakoty, musztardy i szałwii oraz zielonymi liśćmi. |
+
+Prompt idea: *"Photorealistic interior photograph, warm contemporary bedroom,
+linen bedding in cream and terracotta, oak bedside table with a small lamp,
+the wall behind the bed covered with a large mural printed directly on the
+wall – overlapping soft arches in terracotta, mustard and sage, a pale sun
+and big green leaves; soft morning daylight, eye-level, editorial interior
+photography, no people, no text."*
+
+## 9. Children's room – `src/assets/images/concepts/home-kids-concept.jpg`
+
+| | |
+|---|---|
+| Size | **2000 × 2500 px** recommended (4:5 portrait), minimum **1800 × 2250 px**. JPG, sRGB |
+| Why | Shown up to 552 px wide on desktop (1104 px at 2×) and at full container width on tablets (up to ~1440 px at 2×) |
+| Crops used | 4:5 at all sizes |
+| Subject | A calm, tasteful child's room (not loud or cartoonish): a landscape mural – soft hills, trees, sun, clouds and a hot-air balloon – above a low bed, with a toy or storage box. No children, no characters from existing films or books, no text. |
+| Alt (current) | Wizualizacja: pokój dziecięcy z niskim łóżkiem i szafką, na ścianie pastelowy krajobraz – zielone wzgórza, choinki, żółte słońce, chmury i czerwony balon. |
+
+Prompt idea: *"Photorealistic interior photograph, portrait orientation,
+serene modern child's bedroom, low wooden bed with light blue bedding, a
+mustard storage box and a red ball; the wall covered with a gentle
+illustrated landscape printed directly on the wall – rolling sage-green
+hills, small pine trees, a warm yellow sun, white clouds and a coral hot-air
+balloon on a cream background; soft daylight, editorial interior
+photography, no people, no text, no copyrighted characters."*

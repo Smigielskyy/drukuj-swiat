@@ -784,6 +784,12 @@ posts, and claims you can't support.
 > 61 characters with the brand). Possible uses only; colour matching,
 > after-hours work and invoicing are left open until confirmed. Images are
 > labelled placeholders (`docs/homepage-images.md` §6–7).
+>
+> **Phase B (built, not live):** `/dla-domu/` – title "Druk na ścianie w domu i
+> mieszkaniu | DrukujŚwiat". Possible uses only; no safety, odour, cleaning
+> or durability claims (also for children's rooms); preparation and timing
+> are discussed individually. Images are labelled placeholders
+> (`docs/homepage-images.md` §8–9).
 
 ### 🔴 Critical – before launch
 
