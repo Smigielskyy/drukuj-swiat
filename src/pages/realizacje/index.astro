@@ -184,6 +184,7 @@ const featuredHref = `${PAGES.portfolio.href}${featured.id}/`;
                   title={slot.entry.data.title}
                   inProgress={slot.photo.inProgress}
                   priority={slot.priority ?? false}
+                  id={slot.slug}
                   class:list={[SM_SPAN[slot.sm], slot.class]}
                 />
               ))}
@@ -195,8 +196,9 @@ const featuredHref = `${PAGES.portfolio.href}${featured.id}/`;
         {
           featuredMain && featuredSecond && (
             <article
+              id={featured.id}
               aria-labelledby="projekt-szkic"
-              class="grid gap-y-10 border-t border-ink pt-8 sm:col-span-4 sm:grid-cols-4 sm:gap-x-5 lg:col-span-12 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-10"
+              class="grid scroll-mt-28 gap-y-10 border-t border-ink pt-8 sm:col-span-4 sm:grid-cols-4 sm:gap-x-5 lg:col-span-12 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-10"
             >
               <div class="sm:col-span-4 lg:col-span-4 lg:self-start" data-reveal>
                 <p class="eyebrow flex items-baseline gap-3">
@@ -252,6 +254,7 @@ const featuredHref = `${PAGES.portfolio.href}${featured.id}/`;
                   number={numberOf(slot.entry)}
                   title={slot.entry.data.title}
                   inProgress={slot.photo.inProgress}
+                  id={slot.slug}
                   class:list={[SM_SPAN[slot.sm], slot.class]}
                 />
               ))}

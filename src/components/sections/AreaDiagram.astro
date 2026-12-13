@@ -1,0 +1,92 @@
+---
+/**
+ * Schematic "typographic map" of the service area: Warsaw in the centre,
+ * nearby towns on the inner ring, larger cities of the voivodeship further
+ * out. Directions are approximate compass bearings from Warsaw; distances are
+ * NOT to scale – the figure caption says so. Purely illustrative: the same
+ * towns are listed as text on the page, so the figure is hidden from screen
+ * readers apart from its caption. Inner-ring labels appear from the `sm`
+ * breakpoint up.
+ */
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+
+interface Place {
+  name: string;
+  /** Approximate bearing from Warsaw, degrees clockwise from north. */
+  bearing: number;
+  /** Ring: 1 = around Warsaw, 2 = further out, 3 = the region's larger cities. */
+  ring: 1 | 2 | 3;
+}
+
+const PLACES: Place[] = [
+  { name: 'Łomianki', bearing: 318, ring: 1 },
+  { name: 'Legionowo', bearing: 355, ring: 1 },
+  { name: 'Marki', bearing: 32, ring: 1 },
+  { name: 'Ząbki', bearing: 78, ring: 1 },
+  { name: 'Otwock', bearing: 145, ring: 1 },
+  { name: 'Piaseczno', bearing: 180, ring: 1 },
+  { name: 'Pruszków', bearing: 252, ring: 1 },
+  { name: 'Wołomin', bearing: 55, ring: 2 },
+  { name: 'Mińsk Mazowiecki', bearing: 115, ring: 2 },
+  { name: 'Garwolin', bearing: 140, ring: 2 },
+  { name: 'Grodzisk Mazowiecki', bearing: 220, ring: 2 },
+  { name: 'Sochaczew', bearing: 275, ring: 2 },
+  { name: 'Nowy Dwór Mazowiecki', bearing: 315, ring: 2 },
+  { name: 'Pułtusk', bearing: 10, ring: 2 },
+  { name: 'Ciechanów', bearing: 345, ring: 3 },
+  { name: 'Ostrołęka', bearing: 44, ring: 3 },
+  { name: 'Siedlce', bearing: 85, ring: 3 },
+  { name: 'Radom', bearing: 185, ring: 3 },
+  { name: 'Żyrardów', bearing: 245, ring: 3 },
+  { name: 'Płock', bearing: 295, ring: 3 },
+];
+
+/** Ring radius as a share of the figure's half-width. */
+const RADIUS = { 1: 0.4, 2: 0.66, 3: 0.84 } as const;
+
+const placed = PLACES.map((place) => {
+  const angle = ((place.bearing - 90) * Math.PI) / 180;
+  const r = RADIUS[place.ring];
+  return {
+    ...place,
+    left: 50 + 50 * r * Math.cos(angle),
+    top: 50 + 50 * r * Math.sin(angle),
+  };
+});
+---
+
+<figure class="m-0">
+  <div class="area-diagram relative mx-auto aspect-square w-full max-w-xl" aria-hidden="true">
+    {
+      ([1, 2, 3] as const).map((ring) => (
+        <span
+          class="absolute rounded-full border border-dashed border-stone/40"
+          style={`inset: ${(50 - 50 * RADIUS[ring]).toFixed(2)}%`}
+        />
+      ))
+    }
+    <span class="absolute top-1/2 left-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center text-center">
+      <PrintMarks />
+      <span class="mt-2 text-lg font-medium tracking-tight sm:text-xl">Warszawa</span>
+    </span>
+    {
+      placed.map((place) => (
+        <span
+          class:list={[
+            'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap leading-none',
+            place.ring === 3 ? 'text-sm font-medium text-ink sm:text-base' : 'text-xs text-ink-soft sm:text-sm',
+            // On phones the inner ring is too tight to label legibly; those towns
+            // are listed in full in the text below the figure.
+            place.ring === 1 && 'hidden sm:block',
+          ]}
+          style={`left: ${place.left.toFixed(2)}%; top: ${place.top.toFixed(2)}%`}
+        >
+          {place.name}
+        </span>
+      ))
+    }
+  </div>
+  <figcaption class="mt-6 text-center text-xs text-ink-soft">
+    Schemat orientacyjny – kierunki przybliżone, odległości nie w skali.
+  </figcaption>
+</figure>

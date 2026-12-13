@@ -4,17 +4,18 @@
  * number is shown while none is set; other details not yet supplied render
  * as a visible placeholder. No company registration
  * data is shown (see the business context note in site.ts). Social links
- * appear only when real profiles are added.
+ * appear only when real profiles are added. Legal links appear once their
+ * page is published (UNPUBLISHED in src/data/pages.ts).
  */
 import Container from '@/components/ui/Container.astro';
 import Wordmark from '@/components/ui/Wordmark.astro';
 import Placeholder from '@/components/ui/Placeholder.astro';
-import { CONTACT_LINK, LEGAL_NAV, MAIN_NAV } from '@/data/navigation';
+import { CONTACT_LINK, FOOTER_EXTRA_NAV, LEGAL_NAV, MAIN_NAV } from '@/data/navigation';
 import { SITE } from '@/data/site';
 
 const { contact, social } = SITE;
 const year = new Date().getFullYear();
-const footerNav = [...MAIN_NAV, CONTACT_LINK];
+const footerNav = [...MAIN_NAV, ...FOOTER_EXTRA_NAV, CONTACT_LINK];
 const linkClass = 'text-ink-soft transition-colors duration-200 hover:text-ink';
 /*
  * Touch targets: each nav link gets a 44px-tall hit area on mobile (padding,
@@ -93,17 +94,19 @@ const legalLinkClass = `${linkClass} -my-3.5 inline-block py-3.5`;
   <Container>
     <div class="flex flex-col gap-3 border-t border-line py-6 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} {SITE.name}</p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        {
-          LEGAL_NAV.map((item) => (
-            <li>
-              <a href={item.href} class={legalLinkClass}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      {
+        LEGAL_NAV.length > 0 && (
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            {LEGAL_NAV.map((item) => (
+              <li>
+                <a href={item.href} class={legalLinkClass}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </Container>
 </footer>

@@ -1,0 +1,236 @@
+---
+/**
+ * About page. DrukujŚwiat is a small, independently run venture: the page
+ * says what it does and how it works – and nothing it cannot back up. No
+ * history, founder biography, qualifications, years of experience, number
+ * of projects, team size, registration details or testimonials until
+ * DrukujŚwiat confirms them. Photos are real portfolio photos.
+ */
+import { getEntry } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import ProjectThumb from '@/components/portfolio/ProjectThumb.astro';
+import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
+import { bindShortWords as t } from '@/lib/typography';
+
+const heroProject = await getEntry('projects', 'szkic-nadrzecznej-starowki');
+const heroPhoto = heroProject?.data.photos[0];
+if (!heroProject || !heroPhoto) throw new Error('About page: hero project photo is missing');
+
+const principles = [
+  {
+    title: 'Jedna specjalizacja',
+    text: 'Skupiamy się na druku bezpośrednio na ścianach. Od pierwszej rozmowy myślimy o konkretnej ścianie: jej wielkości, położeniu i o tym, jak będzie oglądana.',
+  },
+  {
+    title: 'Projekt pod miejsce, nie z katalogu',
+    text: 'Rozmiar, kadr i kompozycję dopasowujemy do ściany i charakteru wnętrza – niezależnie od tego, czy przynosisz gotową grafikę, czy dopiero pomysł.',
+  },
+  {
+    title: 'Jasne ustalenia przed drukiem',
+    text: 'Każdą ścianę i każdy projekt oceniamy indywidualnie. Wygląd, rozmiar i położenie grafiki akceptujesz, zanim zaczniemy drukować.',
+  },
+  {
+    title: 'Bezpośredni kontakt',
+    text: 'DrukujŚwiat to niewielka, samodzielnie prowadzona działalność. O projekcie rozmawiasz bezpośrednio z nami – od pierwszej wiadomości do gotowej ściany.',
+  },
+];
+
+const audiences = [
+  {
+    eyebrow: 'Dla domu',
+    title: 'Ściana, która jest tylko Twoja',
+    text: 'Mural w salonie, ilustracja w pokoju dziecka, ulubione zdjęcie w przedpokoju – grafika dobrana do Ciebie i do wnętrza.',
+    link: { href: PAGES.residential.href, label: 'Druk na ścianie w domu' },
+  },
+  {
+    eyebrow: 'Dla firm',
+    title: 'Marka, którą widać we wnętrzu',
+    text: 'Logo w recepcji, grafika w sali spotkań, aranżacja lokalu – ściany, które mówią o firmie i porządkują przestrzeń.',
+    link: { href: PAGES.business.href, label: 'Druk ścienny dla firm' },
+  },
+];
+---
+
+<BaseLayout
+  title="O nas – druk bezpośrednio na ścianach"
+  description="DrukujŚwiat to niewielka, samodzielnie prowadzona działalność zajmująca się drukiem bezpośrednio na ścianach – dla domów i firm w Warszawie i na Mazowszu."
+  breadcrumbs={[PAGES.about]}
+>
+  <!-- 1. Hero -->
+  <section aria-labelledby="o-nas-tytul" class="pt-10 sm:pt-14 lg:pt-16">
+    <Container class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+      <div class="lg:col-span-6">
+        <p class="eyebrow flex items-center gap-3">
+          <PrintMarks />
+          O nas
+        </p>
+        <h1 id="o-nas-tytul" class="mt-6 text-3xl font-medium tracking-tighter lg:mt-8">
+          O DrukujŚwiat
+        </h1>
+        <p class="mt-6 max-w-lg text-lg text-ink-soft lg:mt-8">
+          {t('DrukujŚwiat to niewielka, samodzielnie prowadzona działalność, która zajmuje się jednym: drukiem bezpośrednio na ścianach. Grafiki, zdjęcia, logo i ilustracje przenosimy na ściany domów, biur i lokali – w Warszawie i w całym województwie mazowieckim.')}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href={CONTACT_LINK.href}>
+            Napisz do nas
+            <ArrowRight aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Button>
+          <Button href={PAGES.portfolio.href} variant="quiet">Zobacz realizacje</Button>
+        </div>
+      </div>
+
+      <figure class="m-0 sm:mx-auto sm:max-w-md lg:col-span-5 lg:col-start-8 lg:max-w-none">
+        <a href={`${PAGES.portfolio.href}${heroProject.id}/`} class="group block">
+          <ProjectThumb
+            src={heroPhoto.src}
+            alt={heroPhoto.alt}
+            frame={heroPhoto.thumbnail.frame}
+            fit={heroPhoto.thumbnail.fit}
+            sizes="(min-width: 1280px) 412px, (min-width: 1024px) 36vw, (min-width: 640px) 396px, calc((100vw - 2.5rem) * 0.88)"
+            priority
+            class="transition-[box-shadow,translate] duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-24px_rgb(37_37_37/0.45)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+          />
+        </a>
+        <figcaption class="mt-3 text-sm text-ink-soft">
+          Z realizacji: <span class="font-medium text-ink">{heroProject.data.title}</span>
+        </figcaption>
+      </figure>
+    </Container>
+  </section>
+
+  <!-- 2. Why wall printing -->
+  <Section tone="surface" aria-labelledby="dlaczego-tytul" class="mt-(--spacing-section)">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+        <h2 id="dlaczego-tytul" class="eyebrow lg:col-span-3 lg:pt-3">Dlaczego ściany</h2>
+        <p class="text-xl font-medium tracking-tight text-balance sm:text-2xl lg:col-span-9">
+          {t('Ściana to największa powierzchnia w pomieszczeniu – a zwykle zostaje pusta albo dostaje obraz w ramce. Druk ścienny pozwala potraktować ją jak płótno: w skali, kadrze i miejscu, jakich wymaga wnętrze.')}
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 text-ink-soft md:grid-cols-2 lg:mt-16 lg:grid-cols-12" data-reveal>
+        <p class="lg:col-span-4 lg:col-start-4">
+          {t('To wyspecjalizowana technika. Obraz nanosi drukarka ścienna ustawiona bezpośrednio przy ścianie – bez tapety, folii i kleju. Grafika staje się częścią ściany, a nie czymś, co na niej wisi.')}
+        </p>
+        <p class="lg:col-span-4 lg:col-start-9">
+          {t('Dzięki temu na ścianie może się znaleźć niemal wszystko, co da się zaprojektować: logo, liternictwo, ilustracja, krajobraz czy własne zdjęcie. Zanim cokolwiek wydrukujemy, sprawdzamy, czy ściana i projekt do siebie pasują.')}
+        </p>
+      </div>
+
+      <p class="mt-12 lg:mt-16 lg:pl-[calc(25%+0.5rem)]" data-reveal>
+        <a href={PAGES.services.href} class="link inline-flex items-center gap-2 py-2 font-medium">
+          Jak działa druk ścienny
+          <ArrowRight aria-hidden="true" class="size-4" />
+        </a>
+      </p>
+    </Container>
+  </Section>
+
+  <!-- 3. How we work -->
+  <Section aria-labelledby="jak-pracujemy-tytul">
+    <Container class="grid gap-14 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28" data-reveal>
+          <p class="eyebrow mb-5">Jak pracujemy</p>
+          <h2 id="jak-pracujemy-tytul" class="text-3xl">{t('Mała skala, pełna uwaga')}</h2>
+          <p class="mt-5 max-w-sm text-ink-soft">
+            {t('Nie jesteśmy agencją ani dużą firmą. To, co możemy obiecać, to uważność wobec każdej ściany i każdego projektu.')}
+          </p>
+        </div>
+      </div>
+
+      <ol class="border-b border-line lg:col-span-7 lg:col-start-6">
+        {
+          principles.map((item, index) => (
+            <li class="grid gap-3 border-t border-line py-8 sm:grid-cols-[4rem_1fr] sm:gap-6 lg:py-10" data-reveal>
+              <span class="text-sm text-ink-soft tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-xl">{t(item.title)}</h3>
+                <p class="mt-3 max-w-xl text-ink-soft">{t(item.text)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- 4. Homes and businesses -->
+  <Section tone="ink" aria-labelledby="dla-kogo-tytul">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-5 text-canvas/70">Dla kogo</p>
+          <h2 id="dla-kogo-tytul" class="text-3xl">{t('Dla domów i dla firm')}</h2>
+        </div>
+        <p class="max-w-md text-lg text-canvas/75 lg:col-span-4 lg:col-start-9">
+          {t('Ta sama technika, dwa zupełnie różne cele: przytulne wnętrze albo wyraźna marka.')}
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-14 md:grid-cols-2 md:gap-8 lg:mt-20">
+        {
+          audiences.map((item, index) => (
+            <article
+              class:list={['border-t border-canvas/25 pt-8', index === 1 && 'md:mt-16']}
+              aria-labelledby={`odbiorcy-${index}`}
+              data-reveal
+            >
+              <p class="eyebrow text-canvas/70">{item.eyebrow}</p>
+              <h3 id={`odbiorcy-${index}`} class="mt-4 text-2xl">
+                {t(item.title)}
+              </h3>
+              <p class="mt-4 max-w-md text-canvas/75">{t(item.text)}</p>
+              <Button href={item.link.href} variant="quiet" tone="dark" class="mt-8">
+                {item.link.label}
+                <ArrowRight aria-hidden="true" class="size-4" />
+              </Button>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 5. Real photos -->
+  <ProjectStrip
+    id="z-realizacji"
+    title="Z naszych realizacji"
+    lead="Logo, ilustracje i abstrakcje – wybrane zdjęcia ścian wydrukowanych przez DrukujŚwiat."
+    projects={['maskotka-niedzwiedz-w-kimonie', 'abstrakcyjna-kompozycja-na-cegle', 'kwiaty-w-fantazyjnej-kompozycji']}
+  />
+
+  <!-- 6. Where -->
+  <Section tone="surface" spacing="compact" aria-labelledby="gdzie-tytul">
+    <Container class="grid gap-6 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+      <h2 id="gdzie-tytul" class="eyebrow lg:col-span-3">Gdzie działamy</h2>
+      <p class="text-xl font-medium tracking-tight text-balance lg:col-span-6">
+        {t('Warszawa i całe województwo mazowieckie – od stolicy i okolicznych miejscowości po Radom, Płock czy Siedlce.')}
+      </p>
+      <p class="lg:col-span-3 lg:text-right">
+        <a href={PAGES.area.href} class="link inline-flex items-center gap-2 py-2 font-medium">
+          Obszar działania
+          <ArrowRight aria-hidden="true" class="size-4" />
+        </a>
+      </p>
+    </Container>
+  </Section>
+
+  <!-- 7. Call to action -->
+  <CtaBand
+    title="Twoja ściana, Twój pomysł."
+    text="Napisz, gdzie jest ściana i co chcesz na niej zobaczyć. Odpowiemy, dopytamy o szczegóły i przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    secondary={{ href: PAGES.portfolio.href, label: 'Zobacz realizacje' }}
+  />
+</BaseLayout>

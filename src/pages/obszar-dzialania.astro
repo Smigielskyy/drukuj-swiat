@@ -1,0 +1,256 @@
+---
+/**
+ * Service area: Warsaw and the whole Mazowieckie voivodeship (confirmed).
+ * One honest page instead of thin per-town landing pages (docs/seo-strategy.md
+ * §5.5). Towns are named as examples of the area only – never as places with
+ * completed projects. No base address, travel fees, response times or
+ * availability are stated: travel is one of the factors of the individual
+ * quote, as on the rest of the site.
+ */
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import AreaDiagram from '@/components/sections/AreaDiagram.astro';
+import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
+import { bindShortWords as t } from '@/lib/typography';
+
+const regions = [
+  {
+    title: 'Warszawa',
+    text: 'Druk ścienny w Warszawie wykonujemy we wszystkich dzielnicach – w mieszkaniach, domach, biurach, lokalach usługowych i innych wnętrzach firm.',
+    places: [
+      'Bemowo', 'Białołęka', 'Bielany', 'Mokotów', 'Ochota', 'Praga-Południe', 'Praga-Północ', 'Rembertów', 'Śródmieście',
+      'Targówek', 'Ursus', 'Ursynów', 'Wawer', 'Wesoła', 'Wilanów', 'Włochy', 'Wola', 'Żoliborz',
+    ],
+  },
+  {
+    title: 'Okolice Warszawy',
+    text: 'Miejscowości wokół stolicy, w których mieszka i pracuje wiele osób z aglomeracji warszawskiej. Na przykład:',
+    places: [
+      'Piaseczno', 'Konstancin-Jeziorna', 'Pruszków', 'Piastów', 'Ożarów Mazowiecki', 'Łomianki', 'Legionowo', 'Jabłonna',
+      'Marki', 'Ząbki', 'Kobyłka', 'Wołomin', 'Zielonka', 'Sulejówek', 'Józefów', 'Otwock', 'Grodzisk Mazowiecki',
+      'Milanówek', 'Raszyn', 'Lesznowola',
+    ],
+  },
+  {
+    title: 'Całe województwo mazowieckie',
+    text: 'Także większe miasta regionu i mniejsze miejscowości poza aglomeracją. Na przykład:',
+    places: [
+      'Radom', 'Płock', 'Siedlce', 'Ostrołęka', 'Ciechanów', 'Mińsk Mazowiecki', 'Żyrardów', 'Sochaczew', 'Pułtusk',
+      'Garwolin', 'Nowy Dwór Mazowiecki', 'Płońsk', 'Mława', 'Wyszków', 'Grójec', 'Kozienice', 'Sokołów Podlaski',
+      'Węgrów', 'Gostynin', 'Przasnysz',
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: 'Napisz, gdzie jest ściana',
+    text: 'Podaj miejscowość, opisz pomysł i – jeśli możesz – dołącz zdjęcie ściany oraz jej przybliżone wymiary.',
+  },
+  {
+    title: 'Ocena i wycena',
+    text: 'Sprawdzamy, czy ściana i projekt nadają się do druku, i przygotowujemy indywidualną wycenę.',
+  },
+  {
+    title: 'Termin',
+    text: 'Gdy wszystko jest ustalone, wspólnie wybieramy dogodny termin realizacji.',
+  },
+  {
+    title: 'Druk na miejscu',
+    text: 'Grafika powstaje bezpośrednio na ścianie, tam gdzie ma zostać – w domu, biurze czy lokalu.',
+  },
+];
+
+const links = [
+  { href: PAGES.services.href, label: 'Druk ścienny', text: 'Czym jest i jak przebiega realizacja' },
+  { href: PAGES.business.href, label: 'Dla firm', text: 'Logo, branding i grafiki we wnętrzach firm' },
+  { href: PAGES.residential.href, label: 'Dla domu', text: 'Murale, ilustracje i zdjęcia na ścianie w domu' },
+  { href: PAGES.portfolio.href, label: 'Realizacje', text: 'Zdjęcia ścian wydrukowanych przez DrukujŚwiat' },
+];
+
+const faq: FaqItem[] = [
+  {
+    question: 'Czy wykonujecie druk ścienny poza Warszawą?',
+    answer:
+      'Tak. Obsługujemy całe województwo mazowieckie – miejscowości wokół Warszawy, większe miasta regionu i mniejsze miejscowości.',
+  },
+  {
+    question: 'Mojej miejscowości nie ma na liście. Czy możecie u mnie drukować?',
+    answer:
+      'Wymienione miejscowości to tylko przykłady. Jeśli ściana znajduje się w województwie mazowieckim, napisz do nas i podaj miejscowość w zapytaniu.',
+  },
+  {
+    question: 'Czy miejsce realizacji wpływa na cenę?',
+    answer:
+      'Miejsce realizacji jest jednym z elementów indywidualnej wyceny – obok wielkości grafiki, projektu oraz rodzaju i stanu ściany. Dlatego warto podać miejscowość od razu w pierwszej wiadomości.',
+    link: { href: CONTACT_LINK.href, label: 'Zapytaj o wycenę' },
+  },
+  {
+    question: 'Czy obsługujecie zarówno klientów prywatnych, jak i firmy?',
+    answer:
+      'Tak. Drukujemy na ścianach w mieszkaniach i domach, a także w biurach, lokalach usługowych i innych wnętrzach firm.',
+  },
+];
+---
+
+<BaseLayout
+  title="Obszar działania – druk ścienny na Mazowszu"
+  description="Druk ścienny w Warszawie i w całym województwie mazowieckim – w stolicy, w miejscowościach wokół niej i w większych miastach regionu. Sprawdź, jak zamówić."
+  breadcrumbs={[PAGES.area]}
+>
+  <!-- 1. Hero with a schematic of the region -->
+  <section aria-labelledby="obszar-tytul" class="pt-10 sm:pt-14 lg:pt-16">
+    <Container class="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-8">
+      <div class="lg:col-span-5">
+        <p class="eyebrow flex items-center gap-3">
+          <PrintMarks />
+          Obszar działania
+        </p>
+        <h1 id="obszar-tytul" class="mt-6 text-3xl font-medium tracking-tighter lg:mt-8">
+          Warszawa i całe Mazowsze
+        </h1>
+        <p class="mt-6 max-w-md text-lg text-ink-soft lg:mt-8">
+          {t('Tu wykonujemy druk ścienny: w Warszawie, w miejscowościach wokół niej i w całym województwie mazowieckim. Grafika powstaje na miejscu – bezpośrednio na ścianie, którą chcesz odmienić.')}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href={CONTACT_LINK.href}>
+            Poproś o wycenę
+            <ArrowRight aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Button>
+          <Button href="#miejscowosci" variant="quiet">Miejscowości</Button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7">
+        <AreaDiagram />
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2. Places -->
+  <Section tone="surface" id="miejscowosci" aria-labelledby="miejscowosci-tytul" class="mt-(--spacing-section) scroll-mt-20">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+        <p class="eyebrow lg:col-span-3 lg:pt-3">Miejscowości</p>
+        <div class="lg:col-span-9">
+          <h2 id="miejscowosci-tytul" class="text-2xl">{t('Druk ścienny w Warszawie, okolicach i na całym Mazowszu')}</h2>
+          <p class="mt-6 max-w-2xl text-lg text-ink-soft">
+            {t('Poniżej kilka przykładów, które pomogą Ci się zorientować. To nie jest zamknięta lista – zapraszamy z każdej miejscowości w województwie mazowieckim.')}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-14 md:grid-cols-3 md:gap-8 lg:mt-20">
+        {
+          regions.map((region, regionIndex) => (
+            <section aria-labelledby={`region-${regionIndex}`} class="border-t border-ink pt-6" data-reveal>
+              <h3 id={`region-${regionIndex}`} class="text-xl">
+                {region.title}
+              </h3>
+              <p class="mt-3 text-ink-soft">{t(region.text)}</p>
+              <ul class="mt-6 flex flex-wrap gap-x-1.5 gap-y-1 text-sm" aria-label={`Przykłady: ${region.title}`}>
+                {region.places.map((place, index) => (
+                  <li>
+                    {place}
+                    {index < region.places.length - 1 && <span class="text-stone" aria-hidden="true">,</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 3. How to order -->
+  <Section tone="ink" aria-labelledby="zamowienie-tytul">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-5 text-canvas/70">Jak zamówić</p>
+          <h2 id="zamowienie-tytul" class="text-3xl">{t('Druk ścienny w Twojej okolicy – krok po kroku')}</h2>
+        </div>
+        <p class="max-w-md text-lg text-canvas/75 lg:col-span-4 lg:col-start-9">
+          {t('Niezależnie od tego, czy ściana jest w centrum Warszawy, czy w mniejszej miejscowości na Mazowszu, zaczynamy tak samo.')}
+        </p>
+      </div>
+
+      <ol class="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:mt-20 lg:grid-cols-4" data-reveal>
+        {
+          steps.map((step, index) => (
+            <li class="border-t border-canvas/25 pt-6">
+              <span class="block text-3xl font-medium tracking-tighter text-canvas/45 tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-6 text-lg font-medium tracking-snug">{t(step.title)}</h3>
+              <p class="mt-3 text-canvas/75">{t(step.text)}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- 4. Travel and cost -->
+  <Section aria-labelledby="dojazd-tytul">
+    <Container class="grid gap-8 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow mb-5">Dojazd</p>
+        <h2 id="dojazd-tytul" class="text-2xl">{t('Miejsce realizacji a wycena')}</h2>
+      </div>
+      <div class="space-y-5 text-lg text-ink-soft lg:col-span-6 lg:col-start-7 lg:pt-10" data-reveal>
+        <p>
+          {t('Druk ścienny zawsze wykonujemy na miejscu, dlatego lokalizacja ściany jest jednym z elementów wyceny – obok wielkości grafiki, projektu oraz rodzaju i stanu ściany.')}
+        </p>
+        <p>
+          {t('Każde zlecenie wyceniamy indywidualnie. Podaj miejscowość już w pierwszej wiadomości – dzięki temu przygotujemy wycenę szybciej i bez dodatkowych pytań.')}
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 5. Where to next -->
+  <Section tone="surface" aria-labelledby="dalej-tytul">
+    <Container>
+      <h2 id="dalej-tytul" class="eyebrow" data-reveal>Dowiedz się więcej</h2>
+      <ul class="mt-8 border-b border-line">
+        {
+          links.map((link) => (
+            <li class="border-t border-line" data-reveal>
+              <a href={link.href} class="group flex items-center justify-between gap-6 py-6 lg:py-8">
+                <span class="grid gap-1 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                  <span class="text-2xl font-medium tracking-tight lg:col-span-5">{link.label}</span>
+                  <span class="text-ink-soft lg:col-span-7">{link.text}</span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  class="size-6 shrink-0 transition-transform duration-300 ease-out-soft group-hover:translate-x-1 group-hover:-translate-y-1"
+                  stroke-width={1.25}
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+
+  <!-- 6. FAQ -->
+  <Faq id="pytania" title="Pytania o obszar działania" items={faq} />
+
+  <!-- 7. Call to action -->
+  <CtaBand
+    title="Twoja ściana jest na Mazowszu?"
+    text="Napisz, w jakiej miejscowości się znajduje i co chcesz na niej zobaczyć. Przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    secondary={{ href: PAGES.portfolio.href, label: 'Zobacz realizacje' }}
+  />
+</BaseLayout>

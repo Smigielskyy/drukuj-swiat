@@ -7,8 +7,9 @@
  * has not confirmed yet (ink and technology, suitable surfaces, maximum
  * sizes, white ink, durability, cleaning, wall preparation, lead times) are
  * deliberately left out; the page says that suitability is assessed
- * individually. All images are captioned placeholders/visualisations
- * (docs/homepage-images.md, section "Druk ścienny").
+ * individually. Illustrations are captioned concept images
+ * (docs/homepage-images.md, section "Druk ścienny"); real photos appear only
+ * in the portfolio strip (ProjectStrip).
  */
 import { ArrowRight, Layers, Ruler, ScanSearch, MoveHorizontal } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -19,6 +20,7 @@ import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
 import heroImage from '@/assets/images/concepts/service-hero-concept.jpg';
 import detailImage from '@/assets/images/concepts/service-detail-concept.jpg';
 import businessImage from '@/assets/images/concepts/business-concept.jpg';
@@ -143,7 +145,13 @@ const faqItems: (FaqItem | null)[] = [
     answer:
       'To zależy od wielkości i stopnia skomplikowania projektu oraz od ściany. Termin ustalamy indywidualnie, razem z wyceną.',
   },
-  serviceArea ? { question: 'Gdzie realizujecie zlecenia?', answer: `${serviceArea}.` } : null,
+  serviceArea
+    ? {
+        question: 'Gdzie realizujecie zlecenia?',
+        answer: `${serviceArea}.`,
+        link: { href: PAGES.area.href, label: 'Obszar działania – szczegóły' },
+      }
+    : null,
   {
     question: 'Jak zapytać o wycenę?',
     answer: `Napisz przez formularz kontaktowy${email ? ` albo na adres ${email}` : ''}. Opisz pomysł i podaj przybliżone wymiary ściany oraz miejscowość – resztę ustalimy w rozmowie.`,
@@ -318,6 +326,15 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
       </ol>
     </Container>
   </Section>
+
+  <!-- 5a. Real photos: the printer at the wall -->
+  <ProjectStrip
+    id="zdjecia-druku"
+    tone="surface"
+    title="Drukarka przy ścianie, obraz na ścianie"
+    lead="Na tych zdjęciach widać drukarkę ścienną ustawioną przy ścianie – grafika powstaje na miejscu, bezpośrednio na jej powierzchni."
+    projects={['szkic-nadrzecznej-starowki', 'jezioro-o-zachodzie-slonca', 'pojazd-terenowy-na-scianie']}
+  />
 
   <!-- 6. The wall -->
   <Section aria-labelledby="sciana-tytul">

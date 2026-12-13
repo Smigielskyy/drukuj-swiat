@@ -1,7 +1,13 @@
 ---
-/** What the service is – an editorial statement and three key principles. */
+/**
+ * What the service is – an editorial statement, three key principles and a
+ * short "where we work" line linking to /obszar-dzialania/.
+ */
+import { ArrowRight } from '@lucide/astro';
 import Container from '@/components/ui/Container.astro';
 import Section from '@/components/ui/Section.astro';
+import { PAGES } from '@/data/pages';
+import { SITE } from '@/data/site';
 
 const principles = [
   {
@@ -39,5 +45,20 @@ import { bindShortWords as t } from '@/lib/typography';
         ))
       }
     </ul>
+
+    {
+      SITE.contact.serviceArea && (
+        <p class="mt-16 grid gap-3 border-t border-line pt-6 text-ink-soft lg:mt-24 lg:grid-cols-12 lg:gap-8" data-reveal>
+          <span class="eyebrow lg:col-span-3 lg:pt-1">Gdzie działamy</span>
+          <span class="lg:col-span-9">
+            {t('Druk ścienny wykonujemy w Warszawie i w całym województwie mazowieckim.')}{' '}
+            <a href={PAGES.area.href} class="link inline-flex items-center gap-1.5 font-medium text-ink">
+              Obszar działania
+              <ArrowRight aria-hidden="true" class="size-4" />
+            </a>
+          </span>
+        </p>
+      )
+    }
   </Container>
 </Section>

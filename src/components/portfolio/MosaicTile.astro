@@ -22,17 +22,19 @@ interface Props {
   title?: string;
   inProgress?: boolean;
   priority?: boolean;
+  /** Anchor id, so other pages can link to this photo (/realizacje/#<id>). */
+  id?: string;
   class?: string;
 }
 
-const { src, alt, frame, fit, sizes, lightboxCaption, number, title, inProgress = false, priority = false, class: className } =
+const { src, alt, frame, fit, sizes, lightboxCaption, number, title, inProgress = false, priority = false, id, class: className } =
   Astro.props;
 
 const large = await getLightboxImage(src);
 const hasCaption = Boolean(title) || inProgress;
 ---
 
-<figure class:list={['m-0', className]}>
+<figure id={id} class:list={['m-0 scroll-mt-28', className]}>
   <a
     href={large.src}
     class="group block focus-visible:outline-offset-4"

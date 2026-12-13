@@ -3,11 +3,13 @@
  * Residential landing page: how direct-to-wall printing can be used in homes
  * and flats – living rooms, bedrooms, children's rooms, hallways.
  *
- * Everything here describes *possible* uses – there are no completed
- * residential projects yet. No technical, safety, odour, cleaning or
+ * The copy describes *possible* uses. Real photos appear only in the
+ * portfolio strip, captioned with their neutral portfolio titles – whether
+ * they show private clients' homes is not confirmed, so the copy never says
+ * so. No technical, safety, odour, cleaning or
  * durability claims (also for children's rooms) and no lead times until
  * DrukujŚwiat confirms them; suitability is assessed individually. Images are
- * captioned placeholders (docs/homepage-images.md, section "Dla domu").
+ * captioned concept images (docs/homepage-images.md, section "Dla domu").
  */
 import { ArrowRight } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -18,6 +20,7 @@ import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
 import heroImage from '@/assets/images/concepts/home-hero-concept.jpg';
 import livingImage from '@/assets/images/concepts/home-concept.jpg';
 import kidsImage from '@/assets/images/concepts/home-kids-concept.jpg';
@@ -127,7 +130,13 @@ const faqItems: (FaqItem | null)[] = [
     answer:
       'Cenę ustalamy indywidualnie. Zależy przede wszystkim od wielkości grafiki, projektu, rodzaju i stanu ściany oraz miejsca realizacji.',
   },
-  serviceArea ? { question: 'Gdzie realizujecie zlecenia?', answer: `${serviceArea}.` } : null,
+  serviceArea
+    ? {
+        question: 'Gdzie realizujecie zlecenia?',
+        answer: `${serviceArea}.`,
+        link: { href: PAGES.area.href, label: 'Obszar działania – szczegóły' },
+      }
+    : null,
 ];
 const faq = faqItems.filter((item): item is FaqItem => item !== null);
 ---
@@ -291,6 +300,15 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
       </ol>
     </Container>
   </Section>
+
+  <!-- 5a. Real photos from the portfolio -->
+  <ProjectStrip
+    id="zdjecia-domu"
+    tone="surface"
+    title="Krajobrazy, ilustracje i motywy roślinne"
+    lead="Wybrane zdjęcia z portfolio DrukujŚwiat – grafiki wydrukowane bezpośrednio na ścianach."
+    projects={['lesne-zwierzeta-na-poddaszu', 'liscie-i-panorama-miasta', 'nocna-panorama-miasta']}
+  />
 
   <!-- 6. Process -->
   <Section aria-labelledby="proces-tytul">

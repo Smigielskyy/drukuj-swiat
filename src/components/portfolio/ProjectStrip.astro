@@ -1,0 +1,100 @@
+---
+/**
+ * A short row of REAL project photos from the portfolio, used to illustrate
+ * other pages (homepage, service pages, About). Each photo links to its place
+ * in /realizacje/ (or to the project page, if it has one); captions are the
+ * neutral portfolio titles – no client, place or claims beyond the photo.
+ *
+ * Layout (12 columns from 1024px): photos with a wide frame take 6 columns,
+ * portrait frames 3 – pick photos that add up to 12. Below 1024px: two
+ * columns, wide frames across both.
+ */
+import { getEntry } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import ProjectThumb from './ProjectThumb.astro';
+import { PAGES } from '@/data/pages';
+import { bindShortWords as t } from '@/lib/typography';
+
+interface Props {
+  /** Project slugs (folders in src/content/projects/), first photo of each is shown. */
+  projects: string[];
+  id: string;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  tone?: 'canvas' | 'surface';
+  /** Small "Wszystkie realizacje" link in the heading row (off when the slot brings its own). */
+  moreLink?: boolean;
+  class?: string;
+}
+
+const { projects, id, eyebrow = 'Realizacje', title, lead, tone = 'canvas', moreLink = true, class: className } =
+  Astro.props;
+
+const items = await Promise.all(
+  projects.map(async (slug) => {
+    const entry = await getEntry('projects', slug);
+    const photo = entry?.data.photos[0];
+    if (!entry || !photo) throw new Error(`ProjectStrip: unknown project "${slug}"`);
+    const href = entry.data.detailPage ? `${PAGES.portfolio.href}${slug}/` : `${PAGES.portfolio.href}#${slug}`;
+    return { slug, title: entry.data.title, photo, href, wide: photo.thumbnail.frame === 'wide' };
+  }),
+);
+
+const span = items.reduce((sum, item) => sum + (item.wide ? 6 : 3), 0);
+if (span !== 12) throw new Error(`ProjectStrip "${id}": photos span ${span} of 12 columns`);
+
+const sizesWide =
+  '(min-width: 1280px) 487px, (min-width: 1024px) calc((100vw - 5rem) * 0.44), calc((100vw - 4rem) * 0.88)';
+const sizesPortrait =
+  '(min-width: 1280px) 230px, (min-width: 1024px) calc((100vw - 5rem) * 0.22), calc((100vw - 4rem) * 0.44)';
+const titleId = `${id}-tytul`;
+---
+
+<Section tone={tone} aria-labelledby={titleId} class={className}>
+  <Container>
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8" data-reveal>
+      <div class="lg:col-span-7">
+        <p class="eyebrow mb-5">{eyebrow}</p>
+        <h2 id={titleId} class="text-3xl">{t(title)}</h2>
+      </div>
+      <div class="lg:col-span-4 lg:col-start-9">
+        {lead && <p class="text-ink-soft">{t(lead)}</p>}
+        {
+          moreLink && (
+            <a href={PAGES.portfolio.href} class="link mt-4 inline-flex items-center gap-2 py-2 text-sm font-medium">
+              Wszystkie realizacje
+              <ArrowRight aria-hidden="true" class="size-4" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:gap-x-5 lg:mt-16 lg:grid-cols-12 lg:gap-x-8">
+      {
+        items.map((item) => (
+          <li class:list={[item.wide ? 'col-span-2 lg:col-span-6' : 'lg:col-span-3']} data-reveal>
+            <a href={item.href} class="group block">
+              <ProjectThumb
+                src={item.photo.src}
+                alt={item.photo.alt}
+                frame={item.photo.thumbnail.frame}
+                fit={item.photo.thumbnail.fit}
+                sizes={item.wide ? sizesWide : sizesPortrait}
+                class="transition-[box-shadow,translate] duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-24px_rgb(37_37_37/0.45)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+              />
+            </a>
+            <p class="mt-3 text-sm font-medium">
+              {item.title}
+              {item.photo.inProgress && <span class="eyebrow ml-2">W trakcie druku</span>}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <slot />
+  </Container>
+</Section>

@@ -7,8 +7,9 @@
  * studies or completed projects yet. Copy uses only confirmed information:
  * colour matching, invoicing, after-hours work, file formats and all
  * technical details are left open ("ustalamy indywidualnie") until
- * DrukujŚwiat confirms them. Images are captioned placeholders
- * (docs/homepage-images.md, section "Dla firm").
+ * DrukujŚwiat confirms them. Illustrations are captioned concept images
+ * (docs/homepage-images.md, section "Dla firm"); real photos appear only in
+ * the portfolio strip (ProjectStrip).
  */
 import { ArrowRight } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -19,6 +20,7 @@ import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
+import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
 import heroImage from '@/assets/images/concepts/business-hero-concept.jpg';
 import receptionImage from '@/assets/images/concepts/business-concept.jpg';
 import venueImage from '@/assets/images/concepts/business-venue-concept.jpg';
@@ -143,7 +145,13 @@ const faqItems: (FaqItem | null)[] = [
     answer:
       'Cenę ustalamy indywidualnie. Zależy przede wszystkim od wielkości grafiki, projektu, rodzaju i stanu ściany oraz miejsca realizacji.',
   },
-  serviceArea ? { question: 'Gdzie realizujecie zlecenia?', answer: `${serviceArea}.` } : null,
+  serviceArea
+    ? {
+        question: 'Gdzie realizujecie zlecenia?',
+        answer: `${serviceArea}.`,
+        link: { href: PAGES.area.href, label: 'Obszar działania – szczegóły' },
+      }
+    : null,
 ];
 const faq = faqItems.filter((item): item is FaqItem => item !== null);
 ---
@@ -288,6 +296,14 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
       </div>
     </Container>
   </Section>
+
+  <!-- 4a. Real photos from the portfolio -->
+  <ProjectStrip
+    id="zdjecia-firm"
+    title="Logo i grafiki na ścianach – zdjęcia realizacji"
+    lead="Logo, liternictwo i grafiki we wnętrzach – wybrane zdjęcia z portfolio DrukujŚwiat."
+    projects={['logo-firmy-nad-biurkiem', 'uliczna-kawiarnia-w-pokoju-socjalnym', 'liternictwo-studia-tatuazu', 'emblemat-szkoly-nad-wejsciem']}
+  />
 
   <!-- 5. How cooperation works -->
   <Section tone="surface" id="wspolpraca" aria-labelledby="wspolpraca-tytul" class="scroll-mt-20">
