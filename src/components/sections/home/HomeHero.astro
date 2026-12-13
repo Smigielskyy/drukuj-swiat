@@ -14,9 +14,20 @@ import Button from '@/components/ui/Button.astro';
 import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import heroImage from '@/assets/images/concepts/hero-concept.jpg';
+import type { ImageMetadata } from 'astro';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
 import { bindShortWords as t } from '@/lib/typography';
+
+// Optional portrait composition for phones (< 640px), where the 4:5 frame
+// would otherwise keep only the middle half of the 16:10 hero. It is picked up
+// automatically once the file exists; without it the 16:10 image is cropped.
+const mobileHero = Object.values(
+  import.meta.glob<ImageMetadata>('/src/assets/images/concepts/hero-concept-mobile.jpg', { eager: true, import: 'default' }),
+)[0];
+// Without a portrait file, the 4:5 crop of a 16:10 image is height-bound: it
+// needs twice the viewport width in pixels to stay sharp.
+const heroSizes = mobileHero ? '100vw' : '(min-width: 640px) 100vw, 200vw';
 ---
 
 <section aria-labelledby="hero-title" class="pt-12 short:pt-8 sm:pt-16 lg:pt-20">
@@ -49,9 +60,12 @@ import { bindShortWords as t } from '@/lib/typography';
     src={heroImage}
     alt="Wizualizacja: jasne wnętrze z dużym, kolorowym muralem abstrakcyjnym wydrukowanym na całej ścianie, przed nim niska ławka i roślina w donicy."
     frameClass="w-full aspect-4/5 sm:aspect-3/2 lg:aspect-21/9 lg:max-h-[min(75svh,44rem)]"
-    sizes="100vw"
+    sizes={heroSizes}
     widths={[640, 960, 1280, 1600, 2000, 2400, 3200, 3840]}
     priority
+    {...(mobileHero
+      ? { artDirection: { src: mobileHero, media: '(max-width: 639px)', sizes: '100vw', widths: [640, 960, 1280, 1600] } }
+      : {})}
     captionClass="mx-auto max-w-(--container-content) px-(--spacing-gutter)"
     class="mt-12 lg:mt-16"
   />

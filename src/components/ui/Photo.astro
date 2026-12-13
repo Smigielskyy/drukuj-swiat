@@ -12,7 +12,16 @@
  * Smartphone photos in Display P3 are converted to sRGB by the image pipeline.
  */
 import type { ImageMetadata } from 'astro';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
+
+/** A differently composed source for small screens (art direction). */
+export interface ArtDirection {
+  src: ImageMetadata;
+  /** Media query that selects this source, e.g. "(max-width: 639px)". */
+  media: string;
+  sizes: string;
+  widths: number[];
+}
 
 interface Props {
   src: ImageMetadata;
@@ -29,6 +38,8 @@ interface Props {
   widths?: number[];
   /** Above-the-fold image: load eagerly with high priority. */
   priority?: boolean;
+  /** Optional separate composition for small screens (`fit="cover"` only). */
+  artDirection?: ArtDirection;
   class?: string;
 }
 
@@ -41,12 +52,16 @@ const {
   sizes = '(min-width: 1024px) 50vw, 100vw',
   widths = [480, 800, 1200, 1600],
   priority = false,
+  artDirection,
   class: className,
 } = Astro.props;
 
 // Never upscale: keep requested widths smaller than the source, plus the largest usable size.
-const maxWidth = Math.min(src.width, Math.max(...widths));
-const usableWidths = [...new Set([...widths.filter((w) => w < maxWidth), maxWidth])];
+function usable(image: ImageMetadata, requested: number[]): number[] {
+  const max = Math.min(image.width, Math.max(...requested));
+  return [...new Set([...requested.filter((w) => w < max), max])];
+}
+const usableWidths = usable(src, widths);
 
 const loading = priority ? 'eager' : 'lazy';
 const fetchpriority = priority ? 'high' : 'auto';
@@ -62,6 +77,29 @@ const pictureProps = {
   fetchpriority,
   decoding: 'async',
 } as const;
+
+/** `srcset` for one image in one format, built with the same pipeline as <Picture>. */
+async function srcset(image: ImageMetadata, ws: number[], format: 'avif' | 'webp' | 'jpg'): Promise<string> {
+  const out = await Promise.all(ws.map((width) => getImage({ src: image, width, format, quality: 82 })));
+  return out.map((img, i) => `${img.src} ${ws[i]}w`).join(', ');
+}
+
+// Art direction: <Picture> cannot take media-specific sources, so the
+// <picture> element is written out here (same formats, quality and widths).
+const directed = artDirection
+  ? await (async () => {
+      const altWidths = usable(artDirection.src, artDirection.widths);
+      const [aAvif, aWebp, avif, webp, jpg, fallback] = await Promise.all([
+        srcset(artDirection.src, altWidths, 'avif'),
+        srcset(artDirection.src, altWidths, 'webp'),
+        srcset(src, usableWidths, 'avif'),
+        srcset(src, usableWidths, 'webp'),
+        srcset(src, usableWidths, 'jpg'),
+        getImage({ src, width: usableWidths[Math.floor(usableWidths.length / 2)] ?? src.width, format: 'jpg', quality: 82 }),
+      ]);
+      return { aAvif, aWebp, avif, webp, jpg, fallback: fallback.src };
+    })()
+  : null;
 ---
 
 {
@@ -72,6 +110,27 @@ const pictureProps = {
       class:list={['overflow-hidden', fit === 'mat' ? 'bg-surface p-[6%]' : 'bg-mist', className]}
       style={ratio ? `aspect-ratio: ${ratio}` : undefined}
     >
+      {directed && artDirection ? (
+        <picture class="block size-full">
+          <source media={artDirection.media} srcset={directed.aAvif} sizes={artDirection.sizes} type="image/avif" />
+          <source media={artDirection.media} srcset={directed.aWebp} sizes={artDirection.sizes} type="image/webp" />
+          <source srcset={directed.avif} sizes={sizes} type="image/avif" />
+          <source srcset={directed.webp} sizes={sizes} type="image/webp" />
+          <img
+            src={directed.fallback}
+            srcset={directed.jpg}
+            sizes={sizes}
+            alt={alt}
+            width={src.width}
+            height={src.height}
+            loading={loading}
+            fetchpriority={fetchpriority}
+            decoding="async"
+            class="block size-full object-cover"
+            style={`object-position: ${position}`}
+          />
+        </picture>
+      ) : (
       <Picture
         {...pictureProps}
         formats={[...pictureProps.formats]}
@@ -79,6 +138,7 @@ const pictureProps = {
         class:list={['block size-full', fit === 'mat' ? 'object-contain' : 'object-cover']}
         style={fit === 'cover' ? `object-position: ${position}` : undefined}
       />
+      )}
     </div>
   )
 }

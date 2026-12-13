@@ -1,5 +1,8 @@
 # Conceptual images – specification (homepage and service pages)
 
+> **Final production:** prompts, recommended sizes and the delivery check are in
+> [`visual-assets.md`](visual-assets.md). The slot sizes and crops below are still valid.
+
 The homepage uses **three conceptual (AI-generated) images**. They illustrate
 what direct-to-wall printing can look like. They are **not** DrukujŚwiat
 projects and must never be used in the portfolio.
