@@ -9,8 +9,10 @@
   used on the site (PrintMarks.astro). No photos: neither concept images nor
   portfolio placeholders.
 
-  Variants: og-default.html?v=a (colour bar beside the wordmark)
-            og-default.html?v=b (colour bar as a printer's strip on the right edge)
+  Variants: og-default.html?v=b – CHOSEN: printer's colour strip on the right
+            edge; text kept inside the centred square for square crops.
+            og-default.html?v=a – earlier alternative (colour bar above the
+            wordmark), kept for reference only.
   Colours and type match src/styles/global.css. Rendered at 1200×630, scale 1.
 -->
 <html lang="pl">
@@ -60,9 +62,23 @@
   .a .bar { margin-bottom: 44px; }
   .a .main { margin-top: 18px; }
 
-  /* Variant B: a full-height printer's colour strip on the right edge. */
-  .b .sheet { padding-right: 200px; }
-  .b .main { margin-top: 64px; }
+  /*
+   * Variant B (chosen): a full-height printer's colour strip on the right edge.
+   * Text sits in the centred 630×630 square (x 285–915), so a square crop
+   * (used by some messengers) still shows the wordmark, the tagline and the
+   * domain. Content column: x 317–883, i.e. 32px inside the square.
+   */
+  .b .sheet { padding: 0 317px 64px; }
+  .b .main { margin-block: auto; padding-top: 40px; }
+  .b .wordmark { font-size: 102px; line-height: 0.95; }
+  .b .line { margin-top: 26px; font-size: 31px; }
+  .b .foot { margin-top: 0; font-size: 17px; padding-top: 22px; }
+  .b .main .bar { display: none; }
+  /* Small colour bar in the footer row: echoes the strip, and keeps the
+     CMYK motif in a square crop, where the strip itself is cut off. */
+  .foot .bar { gap: 6px; }
+  .foot .bar span { width: 14px; height: 14px; }
+  .a .foot .bar { display: none; }
   .strip[hidden] { display: none; }
   .strip { position: absolute; top: 0; right: 0; bottom: 0; width: 120px; display: grid; grid-template-rows: repeat(4, 1fr); }
 </style>
@@ -74,7 +90,7 @@
       <p class="wordmark">DrukujŚwiat</p>
       <p class="line">Druk ścienny<span class="dot"> · </span>Warszawa i Mazowsze</p>
     </div>
-    <div class="foot"><span>drukujswiat.pl</span></div>
+    <div class="foot"><span>drukujswiat.pl</span><span class="bar" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></span></div>
   </div>
   <div class="strip" aria-hidden="true" hidden><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
   <script>
@@ -82,7 +98,6 @@
     document.body.classList.add(variant);
     if (variant === 'b') {
       document.querySelector('.strip').hidden = false;
-      document.querySelector('.main .bar').remove();
     }
   </script>
 </body>
