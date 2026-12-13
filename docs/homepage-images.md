@@ -1,5 +1,8 @@
 # Conceptual images – specification (homepage and service pages)
 
+> **Alt texts now live in `src/data/concepts.ts`**; the "Alt (current)" rows below are historical.
+> The home hero is currently a temporary 1586 × 992 preview of the final composition.
+>
 > **Final production:** prompts, recommended sizes and the delivery check are in
 > [`visual-assets.md`](visual-assets.md). The slot sizes and crops below are still valid.
 

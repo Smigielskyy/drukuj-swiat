@@ -21,9 +21,7 @@ import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
-import heroImage from '@/assets/images/concepts/home-hero-concept.jpg';
-import livingImage from '@/assets/images/concepts/home-concept.jpg';
-import kidsImage from '@/assets/images/concepts/home-kids-concept.jpg';
+import { CONCEPTS } from '@/data/concepts';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
 import { SITE } from '@/data/site';
@@ -170,8 +168,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
       </div>
 
       <ConceptFigure
-        src={heroImage}
-        alt="Wizualizacja: sypialnia z łóżkiem i nocną lampką, na ścianie za łóżkiem ciepły mural z łukami w kolorach terakoty, musztardy i szałwii oraz zielonymi liśćmi."
+        src={CONCEPTS.homeHero.src}
+        alt={CONCEPTS.homeHero.alt}
         frameClass="w-full aspect-4/3 sm:aspect-3/2 lg:aspect-4/3"
         sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
         widths={[480, 640, 960, 1328, 1600, 2000]}
@@ -196,8 +194,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
 
       <div class="mt-14 grid items-end gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-8">
         <ConceptFigure
-          src={livingImage}
-          alt="Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry."
+          src={CONCEPTS.home.src}
+          alt={CONCEPTS.home.alt}
           frameClass="aspect-4/5"
           sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, calc(100vw - 2.5rem)"
           widths={[480, 640, 960, 1280]}
@@ -245,8 +243,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
   <Section tone="surface" aria-labelledby="dzieci-tytul">
     <Container class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
       <ConceptFigure
-        src={kidsImage}
-        alt="Wizualizacja: pokój dziecięcy z niskim łóżkiem i szafką, na ścianie pastelowy krajobraz – zielone wzgórza, choinki, żółte słońce, chmury i czerwony balon."
+        src={CONCEPTS.homeKids.src}
+        alt={CONCEPTS.homeKids.alt}
         frameClass="aspect-4/5"
         sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
         widths={[480, 640, 800, 1120, 1440]}

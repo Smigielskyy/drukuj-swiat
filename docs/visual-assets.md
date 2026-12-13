@@ -5,6 +5,14 @@ It replaces the "Prompt idea" sections of [`homepage-images.md`](homepage-images
 the slot sizes and crops listed there remain valid. General rules:
 [`image-guidelines.md`](image-guidelines.md).
 
+## Status
+
+| Slot | File | Current file | Status |
+|---|---|---|---|
+| Home hero | `hero-concept.jpg` | 1586 × 992 | **Temporary preview** of the approved composition. It does **not** meet the final 3840 × 2400 size (soft on large high-density screens). Replace at the same path. |
+| Home hero, phones | `hero-concept-mobile.jpg` | – | Optional, not supplied (phones show the centre crop of the hero). |
+| Remaining eight | see §1 | placeholders | Waiting for final images |
+
 ## 1. Inventory
 
 **Real portfolio photographs – keep, never edit, never mixed with concepts**
@@ -17,7 +25,7 @@ the slot sizes and crops listed there remain valid. General rules:
 
 | File | Shown on | Frame crops |
 |---|---|---|
-| `hero-concept.jpg` | Home hero (full width, LCP) | 4:5 phone · 3:2 tablet · 21:9 desktop (max 75 % of screen height) |
+| `hero-concept.jpg` (temporary preview, 1586 × 992) | Home hero (full width, LCP) | 4:5 phone · 3:2 tablet · 21:9 desktop (max 75 % of screen height) |
 | `business-concept.jpg` | Home "Dla firm", `/druk-scienny/` "Dla kogo", `/dla-firm/` identity section | 4:5 · 4:3 (768–1023 px) |
 | `home-concept.jpg` | Home "Dla domu", `/druk-scienny/` "Dla kogo", `/dla-domu/` style section | 4:5 · 4:3 (768–1023 px) |
 | `service-hero-concept.jpg` | `/druk-scienny/` hero (LCP) | 4:3 · 3:2 |
@@ -186,7 +194,30 @@ to describe the new pictures, the "Wizualizacja koncepcyjna…" captions stay,
 and the site is rebuilt and checked for sharpness, page weight and layout at all
 widths.
 
-## 6. Technical support (already in place)
+## 6. Replacement checklist (per image)
+
+All concept images and their alt texts are defined in one place,
+`src/data/concepts.ts` (`CONCEPTS`); the pages only reference them. Every
+frame has a fixed aspect ratio, so a new file never changes the layout.
+
+1. Run the check: `npm run check:image -- <slot> <file> [previewDir]` (slots:
+   `hero`, `heroMobile`, `business`, `home`, `serviceHero`, `serviceDetail`,
+   `businessHero`, `businessVenue`, `homeHero`, `homeKids`). It checks format, size,
+   ratio and sRGB and writes centred crop previews. Then look at the image at 100 %:
+   no text, logos or watermarks; no AI artefacts; no wallpaper seams.
+2. Save it as JPG (sRGB, quality 90–95, not upscaled by us) **at the existing path**
+   in `src/assets/images/concepts/`, under the same file name.
+3. In `src/data/concepts.ts`, rewrite the slot's `alt` (starting with "Wizualizacja:"),
+   set `position` if the subject is off-centre, and set `temporary: false`.
+4. `npm run build` (type check, SEO check) and `npm test`.
+5. Check each page where the slot appears (§1) at 375, 768, 1440 and 2560 px:
+   crop, sharpness and the caption „Wizualizacja koncepcyjna…”.
+6. Update the Status table above, then commit.
+
+For the home hero's phone version: add `hero-concept-mobile.jpg` (4:5); it is used
+below 640 px automatically.
+
+## 7. Technical support (already in place)
 
 - `Photo.astro` / `ConceptFigure.astro`: AVIF + WebP + JPG fallback via the
   Astro image pipeline (sharp, no extra dependency), with srcsets up to the size each slot can use,

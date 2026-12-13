@@ -13,7 +13,7 @@ import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import PrintMarks from '@/components/ui/PrintMarks.astro';
 import ConceptFigure from '@/components/ui/ConceptFigure.astro';
-import heroImage from '@/assets/images/concepts/hero-concept.jpg';
+import { CONCEPTS } from '@/data/concepts';
 import type { ImageMetadata } from 'astro';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
@@ -57,8 +57,9 @@ const heroSizes = mobileHero ? '100vw' : '(min-width: 640px) 100vw, 200vw';
   </Container>
 
   <ConceptFigure
-    src={heroImage}
-    alt="Wizualizacja: jasne wnętrze z dużym, kolorowym muralem abstrakcyjnym wydrukowanym na całej ścianie, przed nim niska ławka i roślina w donicy."
+    src={CONCEPTS.hero.src}
+    alt={CONCEPTS.hero.alt}
+    {...(CONCEPTS.hero.position ? { position: CONCEPTS.hero.position } : {})}
     frameClass="w-full aspect-4/5 sm:aspect-3/2 lg:aspect-21/9 lg:max-h-[min(75svh,44rem)]"
     sizes={heroSizes}
     widths={[640, 960, 1280, 1600, 2000, 2400, 3200, 3840]}

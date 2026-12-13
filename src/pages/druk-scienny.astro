@@ -21,10 +21,7 @@ import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
-import heroImage from '@/assets/images/concepts/service-hero-concept.jpg';
-import detailImage from '@/assets/images/concepts/service-detail-concept.jpg';
-import businessImage from '@/assets/images/concepts/business-concept.jpg';
-import homeImage from '@/assets/images/concepts/home-concept.jpg';
+import { CONCEPTS } from '@/data/concepts';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
 import { SITE } from '@/data/site';
@@ -61,16 +58,16 @@ const audiences = [
     title: 'Biura, sklepy, kawiarnie, salony',
     text: 'Logo w recepcji, grafika w sali spotkań, aranżacja lokalu usługowego – ściany, które pokazują markę klientom i zespołowi.',
     link: { href: PAGES.business.href, label: 'Druk na ścianach dla firm' },
-    image: businessImage,
-    alt: 'Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie.',
+    image: CONCEPTS.business.src,
+    alt: CONCEPTS.business.alt,
   },
   {
     eyebrow: 'Klienci prywatni',
     title: 'Salon, sypialnia, pokój dziecka',
     text: 'Mural za sofą, ilustracja w pokoju dziecięcym, ulubione zdjęcie w przedpokoju – grafika, która nadaje charakter jednemu pomieszczeniu albo całemu mieszkaniu.',
     link: { href: PAGES.residential.href, label: 'Druk na ścianach w domu' },
-    image: homeImage,
-    alt: 'Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry.',
+    image: CONCEPTS.home.src,
+    alt: CONCEPTS.home.alt,
   },
 ];
 
@@ -179,8 +176,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
 
       <div class="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
         <ConceptFigure
-          src={heroImage}
-          alt="Wizualizacja: ściana z abstrakcyjnym muralem w kolorach brzoskwiniowym, niebieskim, czerwonym i zielonym – lewa część jest już wydrukowana, prawa zaznaczona jedynie przerywanym konturem projektu."
+          src={CONCEPTS.serviceHero.src}
+          alt={CONCEPTS.serviceHero.alt}
           frameClass="w-full aspect-4/3 sm:aspect-3/2"
           sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, calc(100vw - 2.5rem)"
           widths={[480, 640, 960, 1280, 1640, 2000, 2400]}
@@ -236,8 +233,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
             {t('Motyw, rozmiar i położenie dopasowujemy do ściany – także do drzwi, okien i włączników, które się na niej znajdują.')}
           </p>
           <ConceptFigure
-            src={detailImage}
-            alt="Wizualizacja: fragment ściany z kolorową grafiką – żółtym i różowym kołem, zielonymi liśćmi i niebiesko-czerwonymi falami – doprowadzoną do framugi drzwi, z wolnym polem wokół włącznika światła."
+            src={CONCEPTS.serviceDetail.src}
+            alt={CONCEPTS.serviceDetail.alt}
             frameClass="aspect-4/3 sm:aspect-3/2 lg:aspect-4/5"
             position="50% 40%"
             sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, calc(100vw - 2.5rem)"

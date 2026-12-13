@@ -12,6 +12,7 @@
     "check": "astro check",
     "build": "astro check && astro build && node scripts/check-seo.ts",
     "check:seo": "node scripts/check-seo.ts",
+    "check:image": "node scripts/check-concept-image.ts",
     "test": "node --test \"tests/**/*.test.ts\"",
     "test:php": "php tests/php/kontakt-lib.test.php && php tests/php/kontakt-endpoint.test.php",
     "preview": "astro preview",

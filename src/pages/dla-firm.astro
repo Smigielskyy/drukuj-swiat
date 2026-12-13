@@ -21,9 +21,7 @@ import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
-import heroImage from '@/assets/images/concepts/business-hero-concept.jpg';
-import receptionImage from '@/assets/images/concepts/business-concept.jpg';
-import venueImage from '@/assets/images/concepts/business-venue-concept.jpg';
+import { CONCEPTS } from '@/data/concepts';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
 import { SITE } from '@/data/site';
@@ -189,8 +187,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
       </div>
 
       <ConceptFigure
-        src={heroImage}
-        alt="Wizualizacja: sala spotkań z drewnianym stołem i dwoma krzesłami, za nimi ściana z dużą grafiką w stylu identyfikacji marki – okrągły znak i szerokie fale w kolorach morskim, koralowym i żółtym."
+        src={CONCEPTS.businessHero.src}
+        alt={CONCEPTS.businessHero.alt}
         frameClass="w-full aspect-4/3 sm:aspect-16/9 lg:aspect-21/9"
         sizes="(min-width: 1280px) 1136px, calc(100vw - 2.5rem)"
         widths={[480, 640, 960, 1280, 1600, 2000, 2400]}
@@ -205,8 +203,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
     <Container>
       <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <ConceptFigure
-          src={receptionImage}
-          alt="Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie."
+          src={CONCEPTS.business.src}
+          alt={CONCEPTS.business.alt}
           frameClass="aspect-4/5"
           sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, calc(100vw - 2.5rem)"
           widths={[480, 640, 960, 1280]}
@@ -285,8 +283,8 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
         </div>
 
         <ConceptFigure
-          src={venueImage}
-          alt="Wizualizacja: kawiarnia z ciemnym kontuarem, nad nim ściana z dużym muralem – liście, żółte i koralowe koło oraz fale w odcieniach morskim i granatowym."
+          src={CONCEPTS.businessVenue.src}
+          alt={CONCEPTS.businessVenue.alt}
           frameClass="aspect-4/5"
           sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
           widths={[480, 640, 800, 1120, 1440]}
