@@ -1,7 +1,0 @@
-# Pre-launch: crawling allowed only after Stage 9 (launch).
-# At launch, replace with:
-#   User-agent: *
-#   Allow: /
-#   Sitemap: https://drukujswiat.pl/sitemap-index.xml
-User-agent: *
-Disallow: /

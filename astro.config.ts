@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 import { DEFAULT_LOCALE, LOCALES } from './src/i18n/config';
+import { INDEXABLE } from './src/config/indexing';
 
 /**
  * Internal design-system page at /styleguide/.
@@ -50,13 +51,19 @@ export default defineConfig({
 
   integrations: [
     styleguide(),
-    sitemap({
-      filter: (page) => !page.includes('/styleguide'),
-      i18n: {
-        defaultLocale: DEFAULT_LOCALE,
-        locales: { pl: 'pl-PL' },
-      },
-    }),
+    // The sitemap exists only in an approved production build (see
+    // src/config/indexing.ts): staging builds never list URLs for crawlers.
+    ...(INDEXABLE
+      ? [
+          sitemap({
+            filter: (page) => !page.includes('/styleguide'),
+            i18n: {
+              defaultLocale: DEFAULT_LOCALE,
+              locales: { pl: 'pl-PL' },
+            },
+          }),
+        ]
+      : []),
   ],
 
   vite: {

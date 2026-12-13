@@ -44,8 +44,8 @@ robots.txt** until launch.
 | Language | `<html lang="pl">`, `og:locale` `pl_PL`; i18n prepared for a future `/en/` without changing Polish URLs. |
 | Title/description | Central `SEO.astro`: unique `title` + `description` per page, template `"{title} \| DrukujŚwiat"`, homepage `"DrukujŚwiat – Druk bezpośrednio na ścianach"`. |
 | Canonical | Absolute canonical from `site: 'https://drukujswiat.pl'`; omitted on `noindex` pages (404). |
-| Staging protection | `INDEXABLE = false` in `src/data/site.ts` → every page outputs `noindex, nofollow`; `public/robots.txt` = `Disallow: /`. Verified in `dist/index.html`. |
-| Sitemap | `@astrojs/sitemap` produces `sitemap-index.xml` + `sitemap-0.xml`; style guide excluded; 404 not listed. |
+| Staging protection | `INDEXABLE = false` (at audit time in `src/data/site.ts`, now in `src/config/indexing.ts`, see §6.2) → every page outputs `noindex, nofollow`; robots.txt = `Disallow: /`. Verified in `dist/index.html`. |
+| Sitemap | `@astrojs/sitemap` produced `sitemap-index.xml` + `sitemap-0.xml` at audit time; style guide excluded; 404 not listed. Since §6.2 it is generated only in an approved production build. |
 | Structured data | `WebSite` JSON-LD on the homepage; `BreadcrumbList` builder + `Breadcrumbs` component ready for inner pages. Deliberately **no** Organization/LocalBusiness with invented data. |
 | Headings | Exactly one H1, no skipped levels (verified at 11 viewport widths in the Stage 3 review). |
 | Images | `astro:assets` → AVIF/WebP/JPG, explicit width/height, lazy loading below the fold, `fetchpriority=high` on the hero. Every image has descriptive Polish alt text, and concept images are labelled as visualisations. |
@@ -600,6 +600,14 @@ step.**
 - Fix the **H1 run-together text** (§1.2 #2).
 
 ### 6.2 Staging and launch switch
+
+> **Implemented.** `src/config/indexing.ts` is the single switch. A staging
+> build (the default) outputs `noindex, nofollow` on every page, a generated
+> robots.txt with `Disallow: /`, no sitemap files and no sitemap `<link>`.
+> A production build needs **both** `LAUNCH_APPROVED = true` (a committed
+> change) **and** `SITE_INDEXING=production npm run build`; the env var alone
+> stops the build with an error. Launch step 1 below is therefore: set
+> `LAUNCH_APPROVED = true` and build with `SITE_INDEXING=production`.
 
 - Generate `robots.txt` **from the same `INDEXABLE` flag** (an Astro endpoint
   `src/pages/robots.txt.ts`) instead of a static file, so the meta robots tag and

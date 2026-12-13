@@ -44,10 +44,5 @@ export const SITE: SiteInfo = {
   social: [],
 };
 
-/**
- * Staging switch. While `false`, every page is rendered with
- * `<meta name="robots" content="noindex, nofollow">` (and public/robots.txt
- * blocks all crawlers). Set to `true` only at launch, together with the
- * launch version of robots.txt.
- */
-export const INDEXABLE = false;
+// Search-engine indexing (noindex, robots.txt, sitemap) is controlled
+// centrally in src/config/indexing.ts.

@@ -3,10 +3,12 @@
  * Per-page <head> metadata: title, description, canonical URL, robots,
  * Open Graph and Twitter cards.
  *
- * Staging: while INDEXABLE (src/data/site.ts) is false, every page is
- * "noindex, nofollow" regardless of the `noindex` prop.
+ * Staging: unless the build is an approved production build (see
+ * src/config/indexing.ts), every page is "noindex, nofollow" regardless of
+ * the `noindex` prop.
  */
-import { INDEXABLE, SITE } from '@/data/site';
+import { SITE } from '@/data/site';
+import { INDEXABLE } from '@/config/indexing';
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/i18n/config';
 
 export interface OgImage {
