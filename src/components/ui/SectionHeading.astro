@@ -1,0 +1,35 @@
+---
+/**
+ * Eyebrow + heading + optional lead paragraph (default slot).
+ * The heading level is explicit so every page keeps a correct hierarchy.
+ */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  level?: 'h1' | 'h2' | 'h3';
+  size?: 'display' | 'section' | 'sub';
+  class?: string;
+}
+
+const { title, eyebrow, level: Heading = 'h2', size = 'section', class: className } = Astro.props;
+
+const sizeClass = {
+  display: 'text-3xl',
+  section: 'text-2xl',
+  sub: 'text-xl',
+}[size];
+
+const hasLead = Astro.slots.has('default');
+---
+
+<header class:list={['max-w-(--container-prose)', className]}>
+  {eyebrow && <p class="eyebrow mb-4">{eyebrow}</p>}
+  <Heading class={sizeClass}>{title}</Heading>
+  {
+    hasLead && (
+      <div class="mt-5 text-lg text-ink-soft">
+        <slot />
+      </div>
+    )
+  }
+</header>

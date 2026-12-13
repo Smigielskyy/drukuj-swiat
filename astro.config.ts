@@ -1,9 +1,27 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import type { AstroIntegration } from 'astro';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 import { DEFAULT_LOCALE, LOCALES } from './src/i18n/config';
+
+/**
+ * Internal design-system page at /styleguide/.
+ * Available in `astro dev`, or in a build run with STYLEGUIDE=1 (for review).
+ * Never included in a normal production build.
+ */
+const includeStyleguide = process.env['STYLEGUIDE'] === '1';
+const styleguide = (): AstroIntegration => ({
+  name: 'drukujswiat:styleguide',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command === 'dev' || includeStyleguide) {
+        injectRoute({ pattern: '/styleguide', entrypoint: './src/dev/styleguide.astro' });
+      }
+    },
+  },
+});
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -31,7 +49,9 @@ export default defineConfig({
   },
 
   integrations: [
+    styleguide(),
     sitemap({
+      filter: (page) => !page.includes('/styleguide'),
       i18n: {
         defaultLocale: DEFAULT_LOCALE,
         locales: { pl: 'pl-PL' },

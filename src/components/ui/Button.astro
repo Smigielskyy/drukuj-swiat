@@ -1,0 +1,50 @@
+---
+/**
+ * Understated but clearly visible action.
+ *  - primary:   solid charcoal; one per view, for the main action.
+ *  - secondary: charcoal hairline outline.
+ *  - quiet:     text with underline and arrow, for tertiary actions.
+ * Renders <a> when `href` is given, otherwise <button>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'quiet';
+
+type Props = {
+  variant?: Variant;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'class' | 'href' | 'disabled'>;
+
+const { variant = 'primary', href, type = 'button', disabled = false, class: className, ...rest } = Astro.props;
+
+const base =
+  'group inline-flex items-center justify-center gap-2.5 text-sm font-medium tracking-snug ' +
+  'transition-[background-color,color,border-color,text-decoration-color] duration-200 ease-out-soft ' +
+  'disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
+
+const variants: Record<Variant, string> = {
+  primary:
+    'min-h-12 rounded-sm border border-ink bg-ink px-6 text-canvas hover:bg-canvas hover:text-ink',
+  secondary:
+    'min-h-12 rounded-sm border border-ink bg-transparent px-6 text-ink hover:bg-ink hover:text-canvas',
+  quiet:
+    'min-h-11 px-0 text-ink underline decoration-stone decoration-1 underline-offset-[0.4em] hover:decoration-ink',
+};
+
+const classes = [base, variants[variant], className];
+---
+
+{
+  href ? (
+    <a href={disabled ? undefined : href} class:list={classes} aria-disabled={disabled ? 'true' : undefined} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} disabled={disabled} {...rest}>
+      <slot />
+    </button>
+  )
+}

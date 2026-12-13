@@ -1,9 +1,10 @@
 ---
 /**
- * Minimal base layout (Stage 0). SEO component, header, footer and design
- * tokens are added in Stage 2.
+ * Minimal base layout. The full SEO component, header and footer are added
+ * in Stage 2.
  */
 import '@/styles/global.css';
+import Favicons from '@/components/seo/Favicons.astro';
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/i18n/config';
 
 interface Props {
@@ -26,8 +27,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="robots" content="noindex" />
+    <Favicons />
   </head>
-  <body>
+  <body class="min-h-dvh bg-canvas text-ink">
     <slot />
   </body>
 </html>

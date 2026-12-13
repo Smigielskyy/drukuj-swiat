@@ -1,0 +1,129 @@
+---
+/**
+ * Justified photo gallery – every photograph keeps its natural aspect ratio.
+ *
+ * Each row is filled edge to edge and all images in a row share one height,
+ * so mixed smartphone formats (3:4, 9:16, 4:3, 16:9, 1:1…) sit together
+ * calmly with NO cropping. Pure CSS (flex-grow proportional to aspect ratio),
+ * computed from build-time image metadata – no layout JavaScript.
+ *
+ * Every tile links to a large version of the photo, so it works without JS;
+ * with JS, the links open the accessible lightbox instead.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Photo from '@/components/ui/Photo.astro';
+import Lightbox from './Lightbox.astro';
+
+export interface GalleryItem {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  items: GalleryItem[];
+  /** Accessible name of the gallery, e.g. the project title. */
+  label: string;
+  class?: string;
+}
+
+const { items, label, class: className } = Astro.props;
+
+const LIGHTBOX_WIDTHS = [1080, 1600, 2400];
+
+const tiles = await Promise.all(
+  items.map(async (item, index) => {
+    // Clamp extreme panoramas / slivers so a single photo never dominates a row.
+    const ratio = Math.min(Math.max(item.src.width / item.src.height, 0.5), 2.4);
+    const widths = LIGHTBOX_WIDTHS.filter((w) => w < item.src.width).concat(Math.min(item.src.width, 2400));
+    const large = await getImage({
+      src: item.src,
+      widths: [...new Set(widths)],
+      format: 'webp',
+      quality: 85,
+    });
+    return { ...item, index, ratio, large };
+  }),
+);
+---
+
+<div class:list={['gallery-root', className]} data-gallery>
+  <ul class="gallery" aria-label={label}>
+    {
+      tiles.map((tile) => (
+        <li style={`--ar: ${tile.ratio.toFixed(4)}`}>
+          <a
+            href={tile.large.src}
+            class="group block bg-mist"
+            data-lightbox-item
+            data-index={tile.index}
+            data-srcset={tile.large.srcSet.attribute}
+            data-width={tile.src.width}
+            data-height={tile.src.height}
+            data-alt={tile.alt}
+            data-caption={tile.caption ?? ''}
+            aria-label={`Powiększ zdjęcie: ${tile.alt}`}
+          >
+            <Photo
+              src={tile.src}
+              alt={tile.alt}
+              sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw"
+              widths={[400, 640, 960, 1280]}
+              class="transition-opacity duration-300 ease-out-soft group-hover:opacity-90"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <Lightbox label={label} />
+</div>
+
+<style>
+  .gallery {
+    --row: 11rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.375rem, 0.25rem + 0.4vw, 0.75rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .gallery {
+      --row: 15rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery {
+      --row: 19rem;
+    }
+  }
+
+  .gallery > li {
+    /*
+     * Width grows in proportion to aspect ratio → equal heights per row.
+     * Grow factor is scaled ×100: if a line's factors sum to < 1 (e.g. a lone
+     * portrait photo, 0.75), flexbox would distribute only that fraction of
+     * the free space and leave the row short.
+     */
+    flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row));
+    min-width: 0;
+  }
+
+  .gallery > li :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ar);
+    object-fit: cover; /* only trims the clamped extreme ratios */
+  }
+
+  /* Absorbs leftover space so the last row is not stretched. */
+  .gallery::after {
+    content: '';
+    flex-grow: 1000000000;
+  }
+</style>

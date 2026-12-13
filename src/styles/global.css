@@ -1,8 +1,153 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans/wght.css';
 
 /*
- * Design tokens are defined in Stage 1 (design foundation) once the visual
- * direction is approved. Tailwind v4 reads them from the @theme block below.
+ * DrukujŚwiat design tokens
+ * ---------------------------------------------------------------------------
+ * Principle: the website is a neutral, quiet frame. Colour and character come
+ * from the portfolio photographs, never from the interface.
+ *
+ * Contrast (WCAG 2.2) on canvas #F6F5F2:
+ *   ink        #252525  14.06:1  body text, headings, primary buttons
+ *   ink-soft   #68665F   5.27:1  secondary / small text (AA normal text)
+ *   stone      #85837E   3.47:1  large text, icons, form borders only (AA large / non-text)
+ *   line       #E2DFD9           decorative hairlines only (not for meaning)
  */
 @theme {
+  /* Reset Tailwind's default palette so only the neutral tokens exist. */
+  --color-*: initial;
+
+  --color-canvas: #f6f5f2; /* page background, warm off-white */
+  --color-surface: #ffffff; /* raised surfaces, photo mats */
+  --color-ink: #252525; /* charcoal text and primary actions */
+  --color-ink-soft: #68665f; /* secondary text */
+  --color-stone: #85837e; /* muted grey: large text, icons, borders */
+  --color-line: #e2dfd9; /* hairlines */
+  --color-mist: #ecebe7; /* subtle fill: hover states, image placeholders */
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Typography: a single neutral grotesk; hierarchy from size and weight. */
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid type scale (360px → 1440px viewport). */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-lg--line-height: 1.55;
+  --text-xl: clamp(1.5rem, 1.35rem + 0.65vw, 2rem);
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(2rem, 1.7rem + 1.3vw, 3rem);
+  --text-2xl--line-height: 1.12;
+  --text-3xl: clamp(2.5rem, 1.9rem + 2.7vw, 4.75rem);
+  --text-3xl--line-height: 1.04;
+
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.012em;
+  --tracking-label: 0.08em;
+
+  /* Layout */
+  --container-content: 76rem; /* main grid width */
+  --container-prose: 40rem; /* comfortable reading measure */
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Deliberately small radii: crisp, architectural, never bubbly. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  /* One consistent, clearly visible focus indicator for every control. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Photographs are shown exactly as captured: never filtered or blended. */
+  img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above headings. */
+  .eyebrow {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  /* Understated text link with a hairline underline that firms up on hover. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-stone);
+    transition: text-decoration-color 0.2s var(--ease-out-soft);
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
 }

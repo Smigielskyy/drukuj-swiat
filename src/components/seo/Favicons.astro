@@ -1,0 +1,25 @@
+---
+/**
+ * Favicon links, emitted only for icon files that actually exist in /public.
+ * Until the official logo icon is supplied, nothing is emitted (no 404s and
+ * no invented placeholder logo).
+ *
+ * Expected files (export from the official logo icon), placed in /public:
+ *   favicon.ico            32×32, legacy browsers
+ *   favicon.svg            scalable icon, modern browsers (preferred)
+ *   apple-touch-icon.png   180×180, iOS home screen (opaque background)
+ *   icon-192.png           192×192, Android / web app manifest
+ *   icon-512.png           512×512, web app manifest
+ *   site.webmanifest       lists icon-192.png and icon-512.png
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const has = (file: string): boolean => existsSync(join(process.cwd(), 'public', file));
+---
+
+{has('favicon.ico') && <link rel="icon" href="/favicon.ico" sizes="32x32" />}
+{has('favicon.svg') && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+{has('apple-touch-icon.png') && <link rel="apple-touch-icon" href="/apple-touch-icon.png" />}
+{has('site.webmanifest') && <link rel="manifest" href="/site.webmanifest" />}
+<meta name="theme-color" content="#f6f5f2" />

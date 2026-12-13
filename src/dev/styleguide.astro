@@ -1,0 +1,201 @@
+---
+/**
+ * Internal style guide (Stage 1 review). Injected only in `astro dev` or when
+ * built with STYLEGUIDE=1 – never part of the production build.
+ * All images here are generated TEST IMAGES, not real projects.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Wordmark from '@/components/ui/Wordmark.astro';
+import Photo from '@/components/ui/Photo.astro';
+import Gallery, { type GalleryItem } from '@/components/portfolio/Gallery.astro';
+import { ArrowRight, Phone } from '@lucide/astro';
+
+import t1 from './test-images/test-01-portrait-3x4.jpg';
+import t2 from './test-images/test-02-landscape-4x3.jpg';
+import t3 from './test-images/test-03-tall-9x16.jpg';
+import t4 from './test-images/test-04-wide-16x9.jpg';
+import t5 from './test-images/test-05-square-1x1.jpg';
+import t6 from './test-images/test-06-landscape-3x2.jpg';
+import t7 from './test-images/test-07-portrait-2x3.jpg';
+
+const testImages = [t1, t2, t3, t4, t5, t6, t7];
+const gallery: GalleryItem[] = testImages.map((src, i) => ({
+  src,
+  alt: `Obraz testowy ${i + 1}`,
+  caption: `Obraz testowy ${i + 1} – ${src.width}×${src.height}px`,
+}));
+
+const colours = [
+  { name: 'canvas', hex: '#F6F5F2', use: 'Page background', contrast: '—' },
+  { name: 'surface', hex: '#FFFFFF', use: 'Raised surfaces, photo mats', contrast: '—' },
+  { name: 'ink', hex: '#252525', use: 'Text, headings, primary buttons', contrast: '14.06 : 1' },
+  { name: 'ink-soft', hex: '#68665F', use: 'Secondary / small text', contrast: '5.27 : 1' },
+  { name: 'stone', hex: '#85837E', use: 'Large text, icons, form borders', contrast: '3.47 : 1' },
+  { name: 'line', hex: '#E2DFD9', use: 'Decorative hairlines', contrast: '—' },
+  { name: 'mist', hex: '#ECEBE7', use: 'Hover fills, image placeholders', contrast: '—' },
+];
+
+const typeScale = [
+  { token: 'text-3xl', cls: 'text-3xl font-medium tracking-tight', sample: 'Ściana jako płótno' },
+  { token: 'text-2xl', cls: 'text-2xl font-medium tracking-tight', sample: 'Przykładowy nagłówek sekcji' },
+  { token: 'text-xl', cls: 'text-xl font-medium tracking-tight', sample: 'Nagłówek podsekcji' },
+  { token: 'text-lg', cls: 'text-lg text-ink-soft', sample: 'Lead – dłuższe zdanie wprowadzające w treść sekcji.' },
+  { token: 'text-base', cls: 'text-base', sample: 'Tekst podstawowy. Zażółć gęślą jaźń – ĄĆĘŁŃÓŚŹŻ ąćęłńóśźż.' },
+  { token: 'text-sm', cls: 'text-sm text-ink-soft', sample: 'Tekst pomocniczy, podpisy i metadane.' },
+];
+
+const section = 'border-t border-line py-(--spacing-section)';
+---
+
+<BaseLayout title="Styleguide – DrukujŚwiat (dev)" description="Internal design system preview.">
+  <!-- Header preview -->
+  <div class="border-b border-line bg-canvas">
+    <Container class="flex h-18 items-center justify-between">
+      <Wordmark />
+      <nav aria-label="Podgląd nawigacji" class="hidden items-center gap-8 text-sm md:flex">
+        <a class="text-ink-soft hover:text-ink" href="#kolory">Usługi</a>
+        <a class="text-ink-soft hover:text-ink" href="#galeria">Realizacje</a>
+        <a class="text-ink-soft hover:text-ink" href="#typografia">O nas</a>
+        <Button href="#przyciski" variant="secondary" class="min-h-10! px-4!">Kontakt</Button>
+      </nav>
+    </Container>
+  </div>
+
+  <main>
+    <Container class="py-(--spacing-section)">
+      <SectionHeading eyebrow="Etap 1 · Design foundation" title="Styleguide" level="h1" size="display">
+        <p>
+          A neutral, quiet frame for colourful work. All images on this page are generated test images –
+          not projects.
+        </p>
+      </SectionHeading>
+    </Container>
+
+    <!-- Colours -->
+    <Container as="section" id="kolory" class={section} aria-labelledby="h-colours">
+      <SectionHeading eyebrow="01" title="Colour" />
+      <ul class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4" id="h-colours">
+        {
+          colours.map((c) => (
+            <li>
+              <div class="aspect-4/3 rounded-sm border border-line" style={`background:${c.hex}`} />
+              <p class="mt-3 text-sm font-medium">{c.name}</p>
+              <p class="text-sm text-ink-soft tabular-nums">{c.hex}</p>
+              <p class="text-xs text-ink-soft">{c.use}</p>
+              <p class="text-xs text-ink-soft">Contrast on canvas: {c.contrast}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+
+    <!-- Typography -->
+    <Container as="section" id="typografia" class={section}>
+      <SectionHeading eyebrow="02" title="Typography">
+        <p>Instrument Sans (variable, self-hosted). Hierarchy through size and weight only.</p>
+      </SectionHeading>
+      <dl class="mt-12 divide-y divide-line">
+        {
+          typeScale.map((t) => (
+            <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:items-baseline">
+              <dt class="text-xs text-ink-soft tabular-nums">{t.token}</dt>
+              <dd class={t.cls}>{t.sample}</dd>
+            </div>
+          ))
+        }
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:items-baseline">
+          <dt class="text-xs text-ink-soft">eyebrow / link</dt>
+          <dd class="flex flex-wrap items-baseline gap-8">
+            <span class="eyebrow">Etykieta sekcji</span>
+            <a class="link" href="#typografia">Link w treści</a>
+          </dd>
+        </div>
+      </dl>
+    </Container>
+
+    <!-- Buttons -->
+    <Container as="section" id="przyciski" class={section}>
+      <SectionHeading eyebrow="03" title="Buttons & interactive elements">
+        <p>Understated but unmistakable. Try hover and keyboard focus (Tab).</p>
+      </SectionHeading>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <div class="flex flex-wrap items-center gap-6 rounded-sm bg-canvas p-8 ring-1 ring-line">
+          <Button href="#przyciski">Zapytaj o wycenę <ArrowRight aria-hidden="true" class="size-4" /></Button>
+          <Button href="#przyciski" variant="secondary"><Phone aria-hidden="true" class="size-4" /> Zadzwoń</Button>
+          <Button href="#przyciski" variant="quiet">Zobacz realizacje</Button>
+          <Button disabled>Wyłączony</Button>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 rounded-sm bg-surface p-8">
+          <Button href="#przyciski">Zapytaj o wycenę <ArrowRight aria-hidden="true" class="size-4" /></Button>
+          <Button href="#przyciski" variant="secondary">Zadzwoń</Button>
+          <Button href="#przyciski" variant="quiet">Zobacz realizacje</Button>
+        </div>
+      </div>
+    </Container>
+
+    <!-- Photo presentation -->
+    <Container as="section" id="zdjecia" class={section}>
+      <SectionHeading eyebrow="04" title="Photo presentation – decision needed">
+        <p>
+          The same mixed-ratio test images in three modes. <strong class="font-medium text-ink">Natural</strong> and <strong class="font-medium text-ink">mat</strong> never crop; <strong class="font-medium text-ink">cover</strong> crops gently for uniform tiles (used only for cards/thumbnails, with a focal point).
+        </p>
+      </SectionHeading>
+
+      <h3 class="mt-14 mb-5 text-sm font-medium">A · Mat (passe-partout) – uniform 4:5 tiles, zero cropping</h3>
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {
+          [t1, t4, t3, t5].map((img, i) => (
+            <li>
+              <Photo src={img} alt={`Obraz testowy, mat ${i + 1}`} fit="mat" ratio="4 / 5" sizes="25vw" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="mt-14 mb-5 text-sm font-medium">B · Cover – uniform 4:5 tiles, gentle crop with focal point</h3>
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {
+          [t1, t4, t3, t5].map((img, i) => (
+            <li>
+              <Photo src={img} alt={`Obraz testowy, kadr ${i + 1}`} fit="cover" ratio="4 / 5" sizes="25vw" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="mt-14 mb-5 text-sm font-medium">C · Natural – single feature image at its own ratio</h3>
+      <div class="max-w-3xl">
+        <Photo src={t2} alt="Obraz testowy, proporcje naturalne" fit="natural" sizes="(min-width: 768px) 48rem, 100vw" />
+        <p class="mt-3 text-sm text-ink-soft">Podpis zdjęcia – lokalizacja, rok, rodzaj realizacji.</p>
+      </div>
+    </Container>
+
+    <!-- Gallery -->
+    <Container as="section" id="galeria" class={section}>
+      <SectionHeading eyebrow="05" title="Project gallery + lightbox">
+        <p>
+          Justified rows: every photo keeps its natural ratio, rows align edge to edge. Click (or press Enter on) any
+          photo to open the lightbox; use ← → or swipe, Esc to close.
+        </p>
+      </SectionHeading>
+      <Gallery items={gallery} label="Galeria testowa" class="mt-12" />
+    </Container>
+
+    <!-- Favicon -->
+    <Container as="section" class={section}>
+      <SectionHeading eyebrow="06" title="Wordmark & favicon">
+        <p>
+          The header uses a plain text wordmark. The official logo is not recreated. Favicons are wired up and
+          appear automatically once the logo icon files are placed in <code class="text-ink">/public</code>.
+        </p>
+      </SectionHeading>
+      <div class="mt-10 flex flex-wrap items-center gap-10">
+        <div class="rounded-sm bg-surface px-8 py-6"><Wordmark /></div>
+        <div class="rounded-sm bg-ink px-8 py-6"><Wordmark class="text-canvas!" /></div>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>

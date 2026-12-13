@@ -1,0 +1,24 @@
+---
+/**
+ * Horizontal page container with consistent gutters.
+ * `width="content"` is the main grid; `width="prose"` is a reading column;
+ * `width="full"` only applies gutters (for edge-to-edge galleries).
+ */
+import type { HTMLTag, Polymorphic } from 'astro/types';
+
+type Props<Tag extends HTMLTag = 'div'> = Polymorphic<{ as: Tag }> & {
+  width?: 'content' | 'prose' | 'full';
+};
+
+const { as: Tag = 'div', width = 'content', class: className, ...rest } = Astro.props;
+
+const widthClass = {
+  content: 'max-w-(--container-content)',
+  prose: 'max-w-(--container-prose)',
+  full: '',
+}[width];
+---
+
+<Tag class:list={['mx-auto w-full px-(--spacing-gutter)', widthClass, className]} {...rest}>
+  <slot />
+</Tag>
