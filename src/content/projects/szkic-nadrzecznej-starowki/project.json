@@ -1,0 +1,40 @@
+{
+  "title": "Szkic nadrzecznej starówki",
+  "order": 6,
+  "detailPage": true,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia.",
+    "Na zdjęciu widoczna drukarka; nie wiadomo, czy to zlecenie klienta, czy wydruk pokazowy."
+  ],
+  "photos": [
+    {
+      "src": "./szkic-starowki-sciana.jpg",
+      "sourceFile": "17.jpg",
+      "sha256": "9ad2b467b34c3ac94095cac3d33beed08dc867e72e14e86c55d84a015d8c533e",
+      "alt": "Szkic nadrzecznej starówki z plamami akwareli na ścianie; obok stoi drukarka ścienna, podłoga osłonięta folią",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    },
+    {
+      "src": "./szkic-starowki-w-trakcie-druku.jpg",
+      "sourceFile": "4.jpg",
+      "sha256": "f5fd76f18fbe6f16228ec5403c3f35b36d64b30e07610fc31ec471f9a52a5d4c",
+      "alt": "Szkic nadrzecznej starówki w trakcie druku – przy prawej krawędzi głowica drukarki, na podłodze szyna prowadząca",
+      "inProgress": true,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

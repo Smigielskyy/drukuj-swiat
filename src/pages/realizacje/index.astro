@@ -1,0 +1,272 @@
+---
+/**
+ * Portfolio hub: every supplied project photograph (18) in an editorial
+ * mosaic. Each photo opens complete and uncropped in the lightbox; the lightbox
+ * steps through all photos in page order.
+ *
+ * Content comes from the `projects` collection (src/content.config.ts). Only
+ * titles that describe what is visible are shown – client, place, date and
+ * dimensions are unknown (null) until DrukujŚwiat confirms them. Photos taken
+ * while printing carry a "W trakcie druku" label and are never described as
+ * finished. Concept images are never used here.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import MosaicTile from '@/components/portfolio/MosaicTile.astro';
+import Lightbox from '@/components/portfolio/Lightbox.astro';
+import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
+import { tileNumber } from '@/lib/portfolio';
+import { bindShortWords as t } from '@/lib/typography';
+
+type Project = CollectionEntry<'projects'>;
+type Photo = Project['data']['photos'][number];
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const bySlug = new Map(projects.map((project) => [project.id, project]));
+const numberOf = (project: Project): string => tileNumber(projects.indexOf(project));
+const photoCount = projects.reduce((sum, project) => sum + project.data.photos.length, 0);
+
+function project(slug: string): Project {
+  const entry = bySlug.get(slug);
+  if (!entry) throw new Error(`Portfolio layout refers to an unknown project: ${slug}`);
+  return entry;
+}
+
+const lightboxCaption = (entry: Project, photo: Photo): string =>
+  photo.inProgress ? `${entry.data.title} – w trakcie druku` : entry.data.title;
+
+/**
+ * `sizes` for a tile spanning `lg` of 12 columns from 1024px and half (2) or all
+ * (4) of the 4-column grid from 640px. The photo fills 88% of the tile (6% mat).
+ * At ≥1280px the grid is 1136px wide: column 65.33px, gap 32px.
+ */
+function sizesFor(lg: number, sm: 2 | 4): string {
+  const px = Math.round((lg * 65.33 + (lg - 1) * 32) * 0.88);
+  const lgShare = ((lg / 12) * 0.88).toFixed(3);
+  const smShare = sm === 4 ? '0.88' : '0.42';
+  return `(min-width: 1280px) ${px}px, (min-width: 1024px) calc((100vw - 5rem) * ${lgShare}), (min-width: 640px) calc((100vw - 4rem) * ${smShare}), calc((100vw - 2.5rem) * 0.88)`;
+}
+
+interface Slot {
+  slug: string;
+  /** Columns from 1024px (of 12). */
+  lg: number;
+  /** Columns from 640px (of 4): 2 = half, 4 = full width (wide frames). */
+  sm: 2 | 4;
+  class: string;
+  priority?: boolean;
+}
+
+const SM_SPAN = { 2: 'sm:col-span-2', 4: 'sm:col-span-4' } as const;
+
+/*
+ * Rows of the mosaic from 1024px. Below that the rows dissolve (display:
+ * contents) into one 4-column grid in the same order: wide frames take a full
+ * row, portrait frames pair up, and the last odd tile is centred.
+ */
+const rowsBefore: Slot[][] = [
+  [
+    { slug: 'nocna-panorama-miasta', lg: 8, sm: 4, class: 'lg:col-span-8', priority: true },
+    { slug: 'logo-firmy-w-biurze', lg: 4, sm: 2, class: 'lg:col-span-4 lg:self-end' },
+  ],
+  [
+    { slug: 'lesne-zwierzeta-na-poddaszu', lg: 5, sm: 2, class: 'lg:col-span-5' },
+    { slug: 'liternictwo-studia-tatuazu', lg: 3, sm: 2, class: 'lg:col-span-3 lg:mt-32' },
+    { slug: 'logo-firmy-nad-biurkiem', lg: 4, sm: 2, class: 'lg:col-span-4' },
+  ],
+];
+
+const featured = project('szkic-nadrzecznej-starowki');
+const [featuredMain, featuredSecond] = featured.data.photos;
+
+const rowsAfter: Slot[][] = [
+  [
+    { slug: 'abstrakcyjna-kompozycja-na-cegle', lg: 7, sm: 4, class: 'lg:col-span-7 lg:self-center' },
+    { slug: 'liscie-i-panorama-miasta', lg: 4, sm: 2, class: 'lg:col-span-4 lg:col-start-9' },
+  ],
+  [
+    { slug: 'maskotka-niedzwiedz-w-kimonie', lg: 4, sm: 2, class: 'lg:col-span-4' },
+    { slug: 'nazwa-szkoly-sztuk-walki', lg: 3, sm: 2, class: 'lg:col-span-3 lg:col-start-6 lg:mt-24' },
+    { slug: 'emblemat-szkoly-nad-wejsciem', lg: 3, sm: 2, class: 'lg:col-span-3 lg:col-start-10' },
+  ],
+  [
+    { slug: 'pojazd-terenowy-na-scianie', lg: 6, sm: 4, class: 'lg:col-span-6 lg:col-start-2 lg:mt-12' },
+    { slug: 'uliczna-kawiarnia-w-pokoju-socjalnym', lg: 4, sm: 2, class: 'lg:col-span-4 lg:col-start-9 lg:mt-36' },
+  ],
+  [
+    { slug: 'jezioro-o-zachodzie-slonca', lg: 3, sm: 2, class: 'lg:col-span-3' },
+    { slug: 'ilustracja-liniowa-na-ciemnej-scianie', lg: 3, sm: 2, class: 'lg:col-span-3 lg:mt-16' },
+    { slug: 'kwiaty-w-fantazyjnej-kompozycji', lg: 3, sm: 2, class: 'lg:col-span-3' },
+    { slug: 'kwitnace-bonsai', lg: 3, sm: 2, class: 'lg:col-span-3 lg:mt-16 sm:col-start-2 lg:col-start-auto' },
+  ],
+];
+
+const resolve = (rows: Slot[][]) =>
+  rows.map((row) =>
+    row.map((slot) => {
+      const entry = project(slot.slug);
+      const [photo] = entry.data.photos;
+      if (!photo || entry.data.photos.length !== 1) {
+        throw new Error(`Mosaic slot ${slot.slug} expects a single-photo project`);
+      }
+      return { ...slot, entry, photo };
+    }),
+  );
+
+const before = resolve(rowsBefore);
+const after = resolve(rowsAfter);
+
+// Every project must appear exactly once in the layout.
+const placed = [...rowsBefore, ...rowsAfter].flat().map((slot) => slot.slug).concat(featured.id);
+if (placed.length !== projects.length || new Set(placed).size !== projects.length) {
+  throw new Error('The /realizacje/ mosaic must place every project exactly once.');
+}
+
+const ROW = 'contents lg:col-span-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8';
+const featuredHref = `${PAGES.portfolio.href}${featured.id}/`;
+---
+
+<BaseLayout
+  title="Realizacje – zdjęcia wydruków na ścianach"
+  description="Zdjęcia ścian wydrukowanych przez DrukujŚwiat: logo i liternictwo, ilustracje, krajobrazy i abstrakcje. Kliknij, aby zobaczyć każde zdjęcie w całości."
+  breadcrumbs={[PAGES.portfolio]}
+>
+  <!-- 1. Intro -->
+  <section aria-labelledby="realizacje-tytul" class="pt-10 sm:pt-14 lg:pt-16">
+    <Container class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-7">
+        <p class="eyebrow flex items-center gap-3">
+          <PrintMarks />
+          Realizacje
+        </p>
+        <h1 id="realizacje-tytul" class="mt-6 text-3xl font-medium tracking-tighter lg:mt-8">
+          Ściany, które wydrukowaliśmy
+        </h1>
+      </div>
+      <div class="lg:col-span-4 lg:col-start-9">
+        <p class="text-lg text-ink-soft">
+          {t('Logo i liternictwo, ilustracje, krajobrazy i abstrakcje – wydrukowane bezpośrednio na ścianach. Niektóre zdjęcia pokazują drukarkę przy pracy i wydruk w trakcie powstawania.')}
+        </p>
+        <p class="mt-5 text-sm text-ink-soft">
+          <span class="font-medium text-ink tabular-nums">{photoCount}</span> zdjęć · kliknij, aby zobaczyć całe zdjęcie
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2. Mosaic -->
+  <Section aria-labelledby="zdjecia-tytul" class="pt-14! lg:pt-24!">
+    <h2 id="zdjecia-tytul" class="sr-only">Zdjęcia realizacji</h2>
+    <Container>
+      <div
+        class="grid gap-y-14 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-16 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-28"
+        data-gallery
+      >
+        {
+          before.map((row) => (
+            <div class={ROW}>
+              {row.map((slot) => (
+                <MosaicTile
+                  src={slot.photo.src}
+                  alt={slot.photo.alt}
+                  frame={slot.photo.thumbnail.frame}
+                  fit={slot.photo.thumbnail.fit}
+                  sizes={sizesFor(slot.lg, slot.sm)}
+                  lightboxCaption={lightboxCaption(slot.entry, slot.photo)}
+                  number={numberOf(slot.entry)}
+                  title={slot.entry.data.title}
+                  inProgress={slot.photo.inProgress}
+                  priority={slot.priority ?? false}
+                  class:list={[SM_SPAN[slot.sm], slot.class]}
+                />
+              ))}
+            </div>
+          ))
+        }
+
+        {/* Confirmed multi-photo project with its own page. */}
+        {
+          featuredMain && featuredSecond && (
+            <article
+              aria-labelledby="projekt-szkic"
+              class="grid gap-y-10 border-t border-ink pt-8 sm:col-span-4 sm:grid-cols-4 sm:gap-x-5 lg:col-span-12 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-10"
+            >
+              <div class="sm:col-span-4 lg:col-span-4 lg:self-start" data-reveal>
+                <p class="eyebrow flex items-baseline gap-3">
+                  <span class="tabular-nums">{numberOf(featured)}</span>
+                  Projekt · {featured.data.photos.length} zdjęcia
+                </p>
+                <h3 id="projekt-szkic" class="mt-4 text-xl">
+                  <a href={featuredHref} class="hover:text-ink-soft">
+                    {featured.data.title}
+                  </a>
+                </h3>
+                <p class="mt-4 max-w-sm text-ink-soft">{t('Dwa ujęcia tej samej ściany – jedno z nich w trakcie druku.')}</p>
+                <Button href={featuredHref} variant="quiet" class="mt-6">
+                  Zobacz projekt
+                  <ArrowRight aria-hidden="true" class="size-4" />
+                </Button>
+              </div>
+              <MosaicTile
+                src={featuredMain.src}
+                alt={featuredMain.alt}
+                frame={featuredMain.thumbnail.frame}
+                fit={featuredMain.thumbnail.fit}
+                sizes={sizesFor(5, 2)}
+                lightboxCaption={lightboxCaption(featured, featuredMain)}
+                inProgress={featuredMain.inProgress}
+                class="sm:col-span-2 lg:col-span-5"
+              />
+              <MosaicTile
+                src={featuredSecond.src}
+                alt={featuredSecond.alt}
+                frame={featuredSecond.thumbnail.frame}
+                fit={featuredSecond.thumbnail.fit}
+                sizes={sizesFor(3, 2)}
+                lightboxCaption={lightboxCaption(featured, featuredSecond)}
+                inProgress={featuredSecond.inProgress}
+                class="sm:col-span-2 lg:col-span-3"
+              />
+            </article>
+          )
+        }
+
+        {
+          after.map((row) => (
+            <div class={ROW}>
+              {row.map((slot) => (
+                <MosaicTile
+                  src={slot.photo.src}
+                  alt={slot.photo.alt}
+                  frame={slot.photo.thumbnail.frame}
+                  fit={slot.photo.thumbnail.fit}
+                  sizes={sizesFor(slot.lg, slot.sm)}
+                  lightboxCaption={lightboxCaption(slot.entry, slot.photo)}
+                  number={numberOf(slot.entry)}
+                  title={slot.entry.data.title}
+                  inProgress={slot.photo.inProgress}
+                  class:list={[SM_SPAN[slot.sm], slot.class]}
+                />
+              ))}
+            </div>
+          ))
+        }
+        <Lightbox label="Realizacje" />
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBand
+    title="Masz ścianę, która czeka na grafikę?"
+    text="Napisz, gdzie jest ściana i co chcesz na niej zobaczyć. Dołącz zdjęcie ściany i przybliżone wymiary – przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    secondary={{ href: PAGES.services.href, label: 'Jak działa druk ścienny' }}
+  />
+</BaseLayout>

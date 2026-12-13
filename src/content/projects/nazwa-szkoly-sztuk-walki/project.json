@@ -1,0 +1,28 @@
+{
+  "title": "Nazwa szkoły sztuk walki z emblematami",
+  "order": 10,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./nazwa-szkoly-sztuk-walki-sala.webp",
+      "sourceFile": "8.webp",
+      "sha256": "e01b5fe70426d94db9bcbda7d403e1e59e4d705b56bf9122cbb3e345343cd7bb",
+      "alt": "Nazwa szkoły sztuk walki i dwa okrągłe emblematy z łapą niedźwiedzia na ścianie sali z matami w czerwono-niebieską szachownicę",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

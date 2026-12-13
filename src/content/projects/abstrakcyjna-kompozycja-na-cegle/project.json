@@ -1,0 +1,28 @@
+{
+  "title": "Abstrakcyjna kompozycja na ścianie z cegły",
+  "order": 7,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./abstrakcyjna-kompozycja-sciana-z-cegly.jpg",
+      "sourceFile": "2.jpg",
+      "sha256": "989ec76301f3901ab3d349dd40f4b3ed0dde0477427816fc61c1022fa4dda9d7",
+      "alt": "Abstrakcyjna kompozycja z żółtych płaszczyzn i czarnych kół na wygładzonym polu w ścianie z białej cegły",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "wide",
+        "fit": "cover"
+      }
+    }
+  ]
+}

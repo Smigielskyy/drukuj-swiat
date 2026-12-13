@@ -1,0 +1,72 @@
+---
+/**
+ * One photograph in the /realizacje/ mosaic: a matted thumbnail that opens the
+ * complete photo in the lightbox (or, without JS, links straight to it), plus
+ * a short caption. Must sit inside an element with `data-gallery` that also
+ * contains a <Lightbox>.
+ */
+import type { ImageMetadata } from 'astro';
+import ProjectThumb from './ProjectThumb.astro';
+import { getLightboxImage } from '@/lib/lightbox-image';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  frame: 'portrait' | 'wide';
+  fit: 'cover' | 'contain';
+  sizes: string;
+  /** Text shown in the lightbox under the photo. */
+  lightboxCaption: string;
+  /** Visible caption: number and title. Omit for photos captioned elsewhere. */
+  number?: string;
+  title?: string;
+  inProgress?: boolean;
+  priority?: boolean;
+  class?: string;
+}
+
+const { src, alt, frame, fit, sizes, lightboxCaption, number, title, inProgress = false, priority = false, class: className } =
+  Astro.props;
+
+const large = await getLightboxImage(src);
+const hasCaption = Boolean(title) || inProgress;
+---
+
+<figure class:list={['m-0', className]}>
+  <a
+    href={large.src}
+    class="group block focus-visible:outline-offset-4"
+    data-lightbox-item
+    data-srcset={large.srcSet.attribute}
+    data-width={src.width}
+    data-height={src.height}
+    data-alt={alt}
+    data-caption={lightboxCaption}
+    aria-label={`Powiększ zdjęcie: ${alt}`}
+  >
+    <ProjectThumb
+      src={src}
+      alt={alt}
+      frame={frame}
+      fit={fit}
+      sizes={sizes}
+      priority={priority}
+      class="transition-[box-shadow,translate] duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-24px_rgb(37_37_37/0.45)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+    />
+  </a>
+  {
+    hasCaption && (
+      <figcaption class="mt-4 flex items-baseline gap-3 text-sm">
+        {number && (
+          <span class="text-ink-soft tabular-nums" aria-hidden="true">
+            {number}
+          </span>
+        )}
+        <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          {title && <span class="font-medium text-ink">{title}</span>}
+          {inProgress && <span class="eyebrow text-ink-soft">W trakcie druku</span>}
+        </span>
+      </figcaption>
+    )
+  }
+</figure>

@@ -10,7 +10,7 @@ their own specification in [`homepage-images.md`](homepage-images.md).
 | What | Photos of walls actually printed by DrukujŚwiat | Illustrations of what the service *can* look like (e.g. AI or 3D visualisations) |
 | Where in the repo | `src/content/projects/<project-slug>/` (one folder per project; the collection is set up with the portfolio stage) | `src/assets/images/concepts/` |
 | Where on the site | `/realizacje/` and project pages; may also illustrate other pages | Homepage and service pages only, as illustration |
-| Component | `Photo.astro` | `ConceptFigure.astro` (always shows a caption) |
+| Component | `ProjectThumb.astro` / `MosaicTile.astro` (thumbnails), `Gallery.astro` (full photos) | `ConceptFigure.astro` (always shows a caption) |
 | Caption | Optional: project type and town, e.g. *„Recepcja biura, Warszawa”* | **Mandatory**, default: *„Wizualizacja koncepcyjna – nie jest to realizacja DrukujŚwiat.”* |
 | Social images (Open Graph) | Allowed (per-page images for project pages) | **Never** |
 | Image sitemap (later) | Allowed | **Never** |
@@ -74,8 +74,23 @@ load. It describes **what is on the wall**, in natural Polish.
   shift.
 - `sizes` must match the space the image really takes in the layout; the
   first image in the viewport gets `priority`, all others load lazily.
-- Project photos keep their original framing: the site presents them uncropped
-  on a white mat (`fit="mat"`), in line with the approved visual direction.
+- **Portfolio photos** (approved crop strategy):
+  - The files in `src/content/projects/` are byte-identical copies of the
+    photos DrukujŚwiat supplied (`sourceFile` and `sha256` in each
+    `project.json`, checked by `tests/portfolio.test.ts`). Never edit them;
+    cropping, resizing and format conversion happen only on derived copies
+    at build time.
+  - Thumbnails sit on a white mat. Default: a 4:5 mat with a centred crop of
+    the derived copy (`thumbnail: { frame: "portrait", fit: "cover" }`).
+    Where a crop would cut lettering or a wide print, the photo is shown
+    whole: `fit: "contain"` (inside the 4:5 mat) or `frame: "wide"` (a mat in
+    the photo's own proportions).
+  - The lightbox and project galleries always show the complete photograph,
+    uncropped.
+  - Photos taken while printing have `inProgress: true` and are labelled
+    „W trakcie druku”; they are never described as finished.
+  - Facts nobody has confirmed (client, town, date, dimensions, type) stay
+    `null` in `facts` and are not displayed.
 - Do not put text that matters (prices, contact details) inside images.
 - The default social image is `public/og/drukujswiat-og-default.png`
   (source: `design/og/og-default.html`); it contains no photo at all. Pages

@@ -11,45 +11,55 @@
  * with JS, the links open the accessible lightbox instead.
  */
 import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
 import Photo from '@/components/ui/Photo.astro';
 import Lightbox from './Lightbox.astro';
+import { getLightboxImage } from '@/lib/lightbox-image';
 
 export interface GalleryItem {
   src: ImageMetadata;
   alt: string;
   caption?: string;
+  /** Short visible label under the photo, e.g. "W trakcie druku". */
+  label?: string;
 }
 
 interface Props {
   items: GalleryItem[];
   /** Accessible name of the gallery, e.g. the project title. */
   label: string;
+  /**
+   * Stretch the last row to full width too. Use only for small galleries that
+   * fit in one row (e.g. a 2–3 photo project); in long galleries a stretched
+   * last row would blow up a single photo.
+   */
+  fill?: boolean;
+  /** `sizes` for the thumbnails; the default suits multi-row galleries. */
+  sizes?: string;
   class?: string;
 }
 
-const { items, label, class: className } = Astro.props;
-
-const LIGHTBOX_WIDTHS = [1080, 1600, 2400];
+const {
+  items,
+  label,
+  fill = false,
+  sizes = '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw',
+  class: className,
+} = Astro.props;
+// When any photo has a label, every tile gets a label line, so rows keep equal heights.
+const hasLabels = items.some((item) => item.label);
 
 const tiles = await Promise.all(
   items.map(async (item, index) => {
     // Clamp extreme panoramas / slivers so a single photo never dominates a row.
     const ratio = Math.min(Math.max(item.src.width / item.src.height, 0.5), 2.4);
-    const widths = LIGHTBOX_WIDTHS.filter((w) => w < item.src.width).concat(Math.min(item.src.width, 2400));
-    const large = await getImage({
-      src: item.src,
-      widths: [...new Set(widths)],
-      format: 'webp',
-      quality: 85,
-    });
+    const large = await getLightboxImage(item.src);
     return { ...item, index, ratio, large };
   }),
 );
 ---
 
 <div class:list={['gallery-root', className]} data-gallery>
-  <ul class="gallery" aria-label={label}>
+  <ul class:list={['gallery', fill && 'gallery--fill']} aria-label={label}>
     {
       tiles.map((tile) => (
         <li style={`--ar: ${tile.ratio.toFixed(4)}`}>
@@ -68,11 +78,12 @@ const tiles = await Promise.all(
             <Photo
               src={tile.src}
               alt={tile.alt}
-              sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw"
+              sizes={sizes}
               widths={[400, 640, 960, 1280]}
               class="transition-opacity duration-300 ease-out-soft group-hover:opacity-90"
             />
           </a>
+          {hasLabels && <p class="eyebrow mt-2 min-h-5">{tile.label}</p>}
         </li>
       ))
     }
@@ -122,7 +133,7 @@ const tiles = await Promise.all(
   }
 
   /* Absorbs leftover space so the last row is not stretched. */
-  .gallery::after {
+  .gallery:not(.gallery--fill)::after {
     content: '';
     flex-grow: 1000000000;
   }

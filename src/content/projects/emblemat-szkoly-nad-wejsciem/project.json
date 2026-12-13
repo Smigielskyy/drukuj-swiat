@@ -1,0 +1,28 @@
+{
+  "title": "Emblemat szkoły nad wejściem",
+  "order": 11,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./emblemat-szkoly-nad-drzwiami.jpg",
+      "sourceFile": "3.jpg",
+      "sha256": "ac448d8eda53a6ddfe1bf45fd311a065dc6906135efdc35793f651a23f1b0ae9",
+      "alt": "Okrągły zielony emblemat szkoły podstawowej na ścianie nad drewnianymi, przeszklonymi drzwiami",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

@@ -790,6 +790,15 @@ posts, and claims you can't support.
 > or durability claims (also for children's rooms); preparation and timing
 > are discussed individually. Images are labelled placeholders
 > (`docs/homepage-images.md` §8–9).
+>
+> **Phase B (built, not live):** `/realizacje/` – title "Realizacje – zdjęcia
+> wydruków na ścianach | DrukujŚwiat". All 18 supplied photos in an editorial
+> mosaic with a lightbox (17 entries). One confirmed multi-photo project has
+> its own page, `/realizacje/szkic-nadrzecznej-starowki/`. Titles describe
+> only what is visible; client, town, date and dimensions are unknown (`null`)
+> and not shown, so the planned hub title with "Warszawie i na Mazowszu" is
+> **not** used until projects with confirmed locations exist. No
+> `CreativeWork` schema yet (nothing confirmed to put in it).
 
 ### 🔴 Critical – before launch
 

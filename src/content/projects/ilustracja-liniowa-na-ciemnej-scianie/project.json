@@ -1,0 +1,28 @@
+{
+  "title": "Ilustracja liniowa na ciemnej ścianie",
+  "order": 15,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./ilustracja-liniowa-ciemna-sciana.jpg",
+      "sourceFile": "5.jpg",
+      "sha256": "6f5e490c1c5709eca0f7750785447ae995d6cf3ea2aedc30c72a887e7c01a648",
+      "alt": "Biała ilustracja liniowa z tytułem na ciemnoszarej ścianie długiego wnętrza, obok tablice informacyjne i falista linia światła",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

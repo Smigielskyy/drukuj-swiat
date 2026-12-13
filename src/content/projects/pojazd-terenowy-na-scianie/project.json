@@ -1,0 +1,29 @@
+{
+  "title": "Pojazd terenowy na miętowej ścianie",
+  "order": 12,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia.",
+    "Na zdjęciu widoczna drukarka; nie wiadomo, czy to zlecenie klienta, czy wydruk pokazowy."
+  ],
+  "photos": [
+    {
+      "src": "./pojazd-terenowy-mietowa-sciana.jpg",
+      "sourceFile": "1.jpg",
+      "sha256": "2907f7fac4aa4b9828a84828c67474963a7a1a08553e3bcae00bd0c6df8e3b47",
+      "alt": "Żółto-czarny pojazd terenowy w pustynnym krajobrazie wydrukowany na miętowej ścianie; obok stoi drukarka ścienna",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "wide",
+        "fit": "cover"
+      }
+    }
+  ]
+}

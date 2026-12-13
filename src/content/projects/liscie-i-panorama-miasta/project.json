@@ -1,0 +1,28 @@
+{
+  "title": "Liście i panorama miasta",
+  "order": 8,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./liscie-panorama-miasta-nad-tapczanem.jpg",
+      "sourceFile": "14.jpg",
+      "sha256": "666bf3af1c3733e1942a09f51a073a05f45c82e641d174473a070c28b352ab7c",
+      "alt": "Zielone i złote liście otaczające stylizowaną panoramę miasta na ścianie nad tapczanem i stolikiem",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

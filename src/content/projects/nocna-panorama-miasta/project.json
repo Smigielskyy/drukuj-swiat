@@ -1,0 +1,28 @@
+{
+  "title": "Nocna panorama miasta nad łóżkiem",
+  "order": 1,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./nocna-panorama-miasta-nad-lozkiem.jpg",
+      "sourceFile": "15.jpg",
+      "sha256": "0e55ff331067e55acace49672a2ffc870ab4bc8348bfc2da0755b3feaaa07578",
+      "alt": "Nocna panorama wieżowców odbijających się w wodzie, wydrukowana szerokim pasem na ścianie nad wezgłowiem łóżka",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "wide",
+        "fit": "cover"
+      }
+    }
+  ]
+}

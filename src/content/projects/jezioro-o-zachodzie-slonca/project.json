@@ -1,0 +1,29 @@
+{
+  "title": "Jezioro o zachodzie słońca na klatce schodowej",
+  "order": 14,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia.",
+    "Na zdjęciu widoczna drukarka; nie wiadomo, czy to zlecenie klienta, czy wydruk pokazowy."
+  ],
+  "photos": [
+    {
+      "src": "./jezioro-zachod-slonca-klatka-schodowa.jpg",
+      "sourceFile": "10.jpg",
+      "sha256": "9128f18392225147dcac4122f2862b6f0897e37a370901b0f57be98081683eb1",
+      "alt": "Jezioro o zachodzie słońca z domkiem wśród jesiennych drzew na ścianie klatki schodowej; obok stoi drukarka ścienna",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

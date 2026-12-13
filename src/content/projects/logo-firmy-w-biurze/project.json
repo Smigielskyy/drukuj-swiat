@@ -1,0 +1,28 @@
+{
+  "title": "Logo firmy w biurze",
+  "order": 2,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./logo-firmy-sciana-biura.jpg",
+      "sourceFile": "6.jpg",
+      "sha256": "6e0f60a1d62c64a74482afeb010745b3b7dcef361a19d262538fb1a490edcbfa",
+      "alt": "Granatowo-czarne logo firmy z hasłem na białej ścianie biura, nad szafkami z segregatorami",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

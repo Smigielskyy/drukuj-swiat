@@ -1,0 +1,28 @@
+{
+  "title": "Kwitnące bonsai",
+  "order": 17,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./kwitnace-bonsai-w-trakcie-druku.jpg",
+      "sourceFile": "13.jpg",
+      "sha256": "4f9df5bb83e1b53595ea25bf4eb99157cd4fa19fdacc4089bd388ccedb682cf2",
+      "alt": "Kwitnące bonsai w trakcie druku – większą część kadru zajmuje rama i panel drukarki ściennej",
+      "inProgress": true,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

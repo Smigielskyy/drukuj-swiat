@@ -1,0 +1,28 @@
+{
+  "title": "Uliczna kawiarnia w pokoju socjalnym",
+  "order": 13,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./uliczna-kawiarnia-pokoj-socjalny.jpg",
+      "sourceFile": "9.jpg",
+      "sha256": "2959c4a43080f4842763186ad8f4b881dfc539c85fbe8f402b15eac0cf6d83fc",
+      "alt": "Czarno-pomarańczowa grafika ulicznej kawiarni z sylwetkami gości i kelnera na ścianie nad stołem w pokoju socjalnym",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

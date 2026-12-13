@@ -1,0 +1,28 @@
+{
+  "title": "Maskotka – niedźwiedź w kimonie",
+  "order": 9,
+  "detailPage": false,
+  "facts": {
+    "client": null,
+    "location": null,
+    "date": null,
+    "dimensions": null,
+    "projectType": null
+  },
+  "internalNotes": [
+    "Klient, miejsce, data, wymiary i rodzaj zlecenia nieznane – nie publikować bez potwierdzenia."
+  ],
+  "photos": [
+    {
+      "src": "./niedzwiedz-w-kimonie-sala-sztuk-walki.jpg",
+      "sourceFile": "18.jpg",
+      "sha256": "68c9ce4cf25e794b8543672f979a5482015130d1cf98363a70dec277a1b74577",
+      "alt": "Maskotka – niedźwiedź w białym kimonie z czarnym pasem w okrągłej ramie, na ścianie nad matami",
+      "inProgress": false,
+      "thumbnail": {
+        "frame": "portrait",
+        "fit": "cover"
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+---
+/**
+ * Project page /realizacje/<slug>/ – built only for projects whose grouping
+ * DrukujŚwiat has confirmed (`detailPage: true`). Shows the title and every
+ * photo of the project, complete and uncropped (justified gallery + lightbox).
+ *
+ * No client, place, date, dimensions or project story: those facts are
+ * unknown (null) until confirmed, and nothing is said in their place.
+ */
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { ArrowLeft } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import Gallery, { type GalleryItem } from '@/components/portfolio/Gallery.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
+import { bindShortWords as t } from '@/lib/typography';
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects', (project) => project.data.detailPage);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { project } = Astro.props;
+const { title, photos } = project.data;
+const href = `${PAGES.portfolio.href}${project.id}/`;
+
+/** Polish plural for "zdjęcie": 1 zdjęcie, 2–4 zdjęcia, 5+ zdjęć (and 12–14 zdjęć). */
+function photosLabel(count: number): string {
+  if (count === 1) return '1 zdjęcie';
+  const lastDigit = count % 10;
+  const lastTwo = count % 100;
+  const few = lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14);
+  return `${count} ${few ? 'zdjęcia' : 'zdjęć'}`;
+}
+
+const inProgressCount = photos.filter((photo) => photo.inProgress).length;
+const summary =
+  `${photosLabel(photos.length)} ściany wydrukowanej przez DrukujŚwiat` +
+  (inProgressCount > 0 ? `, w tym ${inProgressCount === 1 ? 'ujęcie' : 'ujęcia'} w trakcie druku` : '') +
+  '.';
+
+const items: GalleryItem[] = photos.map((photo) => ({
+  src: photo.src,
+  alt: photo.alt,
+  caption: photo.inProgress ? `${title} – w trakcie druku` : title,
+  ...(photo.inProgress ? { label: 'W trakcie druku' } : {}),
+}));
+
+// Up to three photos fit in one row: stretch it to the full width.
+const oneRow = items.length <= 3;
+const oneRowSizes = `(min-width: 1280px) ${Math.round(1136 / items.length)}px, (min-width: 640px) calc((100vw - 5rem) / ${items.length}), calc((100vw - 2.5rem) / ${items.length})`;
+
+// Social image: a real project photo (allowed for project pages, docs/image-guidelines.md).
+const [cover] = photos;
+const og = cover
+  ? await getImage({ src: cover.src, width: 1200, height: 630, fit: 'cover', position: 'center', format: 'jpg', quality: 82 })
+  : undefined;
+---
+
+<BaseLayout
+  title={`${title} – realizacja`}
+  description={`${title}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`}
+  breadcrumbs={[PAGES.portfolio, { label: title, href }]}
+  {...og && cover ? { ogImage: { src: og.src, alt: cover.alt, width: 1200, height: 630 } } : {}}
+>
+  <section aria-labelledby="projekt-tytul" class="pt-10 sm:pt-14 lg:pt-16">
+    <Container class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-7">
+        <p class="eyebrow flex items-center gap-3">
+          <PrintMarks />
+          Realizacja
+        </p>
+        <h1 id="projekt-tytul" class="mt-6 text-3xl font-medium tracking-tighter lg:mt-8">{t(title)}</h1>
+      </div>
+      <p class="text-lg text-ink-soft lg:col-span-4 lg:col-start-9">{t(summary)}</p>
+    </Container>
+  </section>
+
+  <Section aria-label={`Zdjęcia: ${title}`} class="pt-12! lg:pt-16!">
+    <Container>
+      <Gallery items={items} label={`Zdjęcia: ${title}`} {...(oneRow ? { fill: true, sizes: oneRowSizes } : {})} />
+      <p class="mt-12 lg:mt-16">
+        <a href={PAGES.portfolio.href} class="link inline-flex items-center gap-2 py-2 text-sm font-medium">
+          <ArrowLeft aria-hidden="true" class="size-4" />
+          Wszystkie realizacje
+        </a>
+      </p>
+    </Container>
+  </Section>
+
+  <CtaBand
+    title="Masz ścianę, która czeka na grafikę?"
+    text="Napisz, gdzie jest ściana i co chcesz na niej zobaczyć. Dołącz zdjęcie ściany i przybliżone wymiary – przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    secondary={{ href: PAGES.services.href, label: 'Jak działa druk ścienny' }}
+  />
+</BaseLayout>
