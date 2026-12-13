@@ -10,6 +10,11 @@ build environment. Replace each file **at the same path, with the same file
 name** – no code changes are needed. Astro generates AVIF/WebP/JPG sizes at
 build time.
 
+Supply the **highest-quality original** you have, at least the minimum size
+below. The site never upscales: it only generates the smaller sizes it needs
+(up to 3840 px wide for the hero and 1440 px for the two section images), so
+a source that is too small ends up soft on large high-density (Retina) screens.
+
 ## Rules (apply to all three)
 
 - Original, newly generated images only. No stock photos, no images of real
@@ -28,8 +33,10 @@ build time.
 
 | | |
 |---|---|
-| Size | **2400 × 1500 px** (16:10), JPG, sRGB, quality ~85, < 1 MB |
-| Crops used | 21:9 (desktop), 3:2 (tablet), 4:5 (mobile) – **keep the key subject in the central 50 % of the frame**, with calm space at top and bottom |
+| Size | **3840 × 2400 px** recommended (16:10) – minimum **3200 × 2000 px**. JPG, sRGB, quality ~85 (the original can be 2–4 MB; the site serves compressed AVIF/WebP) |
+| Why so large | The image is full-width: 1440 px screens at 2× need 2880 px, 1920 px screens at 2× need 3840 px |
+| Crops used | 4:5 (mobile), 3:2 (tablet), 21:9 (desktop). On wide screens the height is capped at 75 % of the screen (max 704 px), which gives a panorama of about 2.7:1 at 1920 px and 3.6:1 at 2560 px |
+| Safe area | Keep the key subject (the mural's main shapes) inside the **central 50 % of the width and central 45 % of the height**. Everything outside is cropped at some screen size, so let it be calm continuation of the wall, floor and ceiling |
 | Subject | Bright, premium contemporary interior (gallery-like living space or loft). One large wall covered by a bold, artistic, colourful mural – abstract organic shapes or expressive contemporary art. Minimal furniture in front (low bench, plant) to show scale. |
 | Alt (current) | Wizualizacja: jasne wnętrze z dużym, kolorowym muralem abstrakcyjnym wydrukowanym na całej ścianie, przed nim niska ławka i roślina w donicy. |
 
@@ -45,8 +52,9 @@ no people."*
 
 | | |
 |---|---|
-| Size | **1800 × 2250 px** (4:5 portrait), JPG, sRGB, < 1 MB |
-| Crops used | 4:5 (mobile, desktop), 4:3 (tablet) – keep the subject centred |
+| Size | **2000 × 2500 px** recommended (4:5 portrait) – minimum **1800 × 2250 px**. JPG, sRGB |
+| Why | Shown up to 552 px wide on desktop (1104 px at 2×) and 712 px on tablet (1424 px at 2×) |
+| Crops used | 4:5 (mobile, desktop), 4:3 (tablet) – the 4:3 crop keeps only the **central 60 % of the height**, so keep the desk and the wall graphic inside it |
 | Subject | Premium modern office reception or commercial interior. A large, bold wall graphic or supergraphic (geometric, branding-style shapes – **no readable logo or company name**). Professional, elegant atmosphere. |
 | Alt (current) | Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie. |
 
@@ -61,8 +69,9 @@ portrait orientation, editorial architecture photography, no people."*
 
 | | |
 |---|---|
-| Size | **1800 × 2250 px** (4:5 portrait), JPG, sRGB, < 1 MB |
-| Crops used | 4:5 (mobile, desktop), 4:3 (tablet) – keep the subject centred |
+| Size | **2000 × 2500 px** recommended (4:5 portrait) – minimum **1800 × 2250 px**. JPG, sRGB |
+| Why | Shown up to 552 px wide on desktop (1104 px at 2×) and 712 px on tablet (1424 px at 2×) |
+| Crops used | 4:5 (mobile, desktop), 4:3 (tablet) – the 4:3 crop keeps only the **central 60 % of the height**, so keep the sofa and the mural's focal area inside it |
 | Subject | Beautiful contemporary living room. A large artistic wall mural or decorative graphic behind a sofa – botanical, illustrative or abstract. Warm, inviting, premium. |
 | Alt (current) | Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry. |
 

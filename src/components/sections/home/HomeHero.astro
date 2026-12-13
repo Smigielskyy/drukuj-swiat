@@ -2,6 +2,11 @@
 /**
  * Homepage hero: oversized headline, short introduction, primary call to
  * action and a full-bleed conceptual image (captioned as a visualisation).
+ *
+ * The image is 21:9 on desktop (full width, `w-full` keeps it from narrowing) but capped at 75% of the viewport height
+ * (max 704px), so on 1920–2560px screens it stays in proportion with the
+ * headline instead of filling the screen. Short phone screens (`short:`)
+ * get tighter spacing so the quote button sits within the first screen.
  */
 import { ArrowRight } from '@lucide/astro';
 import Container from '@/components/ui/Container.astro';
@@ -13,11 +18,11 @@ import { CONTACT_LINK } from '@/data/navigation';
 import { bindShortWords as t } from '@/lib/typography';
 ---
 
-<section aria-labelledby="hero-title" class="pt-12 sm:pt-16 lg:pt-20">
+<section aria-labelledby="hero-title" class="pt-12 short:pt-8 sm:pt-16 lg:pt-20">
   <Container>
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+    <div class="grid gap-10 short:gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
       <h1 id="hero-title" class="text-4xl font-medium tracking-tighter lg:col-span-8">
-        <span class="mb-6 flex items-center gap-3 text-xs font-medium tracking-label text-ink-soft uppercase lg:mb-8">
+        <span class="mb-6 short:mb-4 flex items-center gap-3 text-xs font-medium tracking-label text-ink-soft uppercase lg:mb-8">
           <PrintMarks />
           Druk bezpośrednio na ścianach
         </span>
@@ -25,10 +30,10 @@ import { bindShortWords as t } from '@/lib/typography';
       </h1>
 
       <div class="max-w-md lg:col-span-4 lg:pb-3">
-        <p class="text-lg text-ink-soft">
+        <p class="text-lg text-ink-soft short:text-base">
           {t('Drukujemy murale, grafiki i logo bezpośrednio na ścianie – w domach, biurach i lokalach usługowych. Bez tapet i naklejek: obraz powstaje na samej ścianie.')}
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div class="mt-8 short:mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Button href={CONTACT_LINK.href}>
             Poproś o wycenę
             <ArrowRight aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -42,9 +47,9 @@ import { bindShortWords as t } from '@/lib/typography';
   <ConceptFigure
     src={heroImage}
     alt="Wizualizacja: jasne wnętrze z dużym, kolorowym muralem abstrakcyjnym wydrukowanym na całej ścianie, przed nim niska ławka i roślina w donicy."
-    frameClass="aspect-4/5 sm:aspect-3/2 lg:aspect-21/9"
+    frameClass="w-full aspect-4/5 sm:aspect-3/2 lg:aspect-21/9 lg:max-h-[min(75svh,44rem)]"
     sizes="100vw"
-    widths={[640, 960, 1280, 1600, 2000, 2400]}
+    widths={[640, 960, 1280, 1600, 2000, 2400, 3200, 3840]}
     priority
     captionClass="mx-auto max-w-(--container-content) px-(--spacing-gutter)"
     class="mt-12 lg:mt-16"

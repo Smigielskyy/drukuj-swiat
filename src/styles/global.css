@@ -2,6 +2,12 @@
 @import '@fontsource-variable/instrument-sans/wght.css';
 
 /*
+ * `short:` – small phones with a short viewport (e.g. 320×568, 360×640,
+ * 375×667), where the first screen needs tighter vertical spacing.
+ */
+@custom-variant short (@media (max-width: 39.999rem) and (max-height: 42rem));
+
+/*
  * DrukujŚwiat design tokens
  * ---------------------------------------------------------------------------
  * Principle: the website is a neutral, quiet frame. Colour and character come
@@ -38,7 +44,7 @@
   --color-print-k: #252525;
 
   /* Typography: a single neutral grotesk; hierarchy from size and weight. */
-  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Fluid type scale (360px → 1440px viewport). */
   --text-xs: 0.8125rem;
@@ -76,8 +82,30 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Metric-matched fallback, used for the brief moment before Instrument Sans
+ * loads (it is also preloaded in BaseLayout). A locally installed Arial-metric
+ * font is scaled to Instrument Sans' average width and vertical metrics
+ * (ascent 970, descent 250, line gap 0 per 1000 units), so swapping fonts does
+ * not reflow the large headlines. Measured on the homepage copy: Instrument
+ * Sans is 1.2% (400) – 2.7% (500) wider than Arial; 101% keeps every homepage
+ * headline on the same lines as the final font at 320–1920px (verified with
+ * delayed font loading). Ascent/descent overrides are divided by the scale.
+ */
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans'),
+    local('Arimo');
+  size-adjust: 101%;
+  ascent-override: 96%;
+  descent-override: 24.8%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
+    /* In-page links and the skip link land below the sticky header (64px / 72px). */
+    scroll-padding-top: 5rem;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -86,6 +114,12 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
   }
 
   body {

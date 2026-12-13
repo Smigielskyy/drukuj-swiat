@@ -12,6 +12,10 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import Container from '@/components/ui/Container.astro';
 import type { BreadcrumbItem } from '@/lib/schema';
 import { DEFAULT_LOCALE, LOCALE_META } from '@/i18n/config';
+// Self-hosted font files, preloaded so text renders in Instrument Sans on first
+// paint. Polish needs both subsets: latin plus latin-ext (ą, ć, ę, ł, ń, ś, ź, ż).
+import fontLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import fontLatinExt from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-ext-wght-normal.woff2?url';
 
 type Props = SEOProps & {
   /** Breadcrumb trail after the homepage, ending with the current page. */
@@ -27,6 +31,8 @@ const locale = seo.locale ?? DEFAULT_LOCALE;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
     <SEO {...seo} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Favicons />

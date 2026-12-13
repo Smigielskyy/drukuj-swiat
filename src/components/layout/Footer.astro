@@ -15,6 +15,14 @@ const { contact, social } = SITE;
 const year = new Date().getFullYear();
 const footerNav = [...MAIN_NAV, CONTACT_LINK];
 const linkClass = 'text-ink-soft transition-colors duration-200 hover:text-ink';
+/*
+ * Touch targets: each nav link gets a 44px-tall hit area on mobile (padding,
+ * no extra gaps) and keeps the original 32px rhythm from 1024px. The list's
+ * negative margin cancels the outer padding so headings and columns stay put.
+ */
+const navLinkClass = `${linkClass} block py-[0.6875rem] lg:inline-block lg:py-[0.3125rem]`;
+// The small legal link grows its hit area into the bar's padding, invisibly.
+const legalLinkClass = `${linkClass} -my-3.5 inline-block py-3.5`;
 ---
 
 <footer class="border-t border-line">
@@ -26,11 +34,11 @@ const linkClass = 'text-ink-soft transition-colors duration-200 hover:text-ink';
 
     <nav aria-labelledby="stopka-strona" class="lg:col-span-3 lg:col-start-7">
       <h2 id="stopka-strona" class="eyebrow mb-4">Strona</h2>
-      <ul class="space-y-2.5">
+      <ul class="-my-[0.6875rem] lg:-my-[0.3125rem]">
         {
           footerNav.map((item) => (
             <li>
-              <a href={item.href} class={linkClass}>
+              <a href={item.href} class={navLinkClass}>
                 {item.label}
               </a>
             </li>
@@ -90,7 +98,7 @@ const linkClass = 'text-ink-soft transition-colors duration-200 hover:text-ink';
         {
           LEGAL_NAV.map((item) => (
             <li>
-              <a href={item.href} class={linkClass}>
+              <a href={item.href} class={legalLinkClass}>
                 {item.label}
               </a>
             </li>

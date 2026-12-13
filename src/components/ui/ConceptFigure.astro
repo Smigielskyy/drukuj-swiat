@@ -6,6 +6,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import Photo from './Photo.astro';
+import { bindShortWords as t } from '@/lib/typography';
 
 interface Props {
   src: ImageMetadata;
@@ -32,7 +33,7 @@ const {
   sizes,
   widths = [640, 960, 1280, 1600, 2000],
   priority = false,
-  caption = 'Wizualizacja koncepcyjna – nie jest to realizacja DrukujŚwiat.',
+  caption = 'Wizualizacja koncepcyjna – nie jest to realizacja\u00A0DrukujŚwiat.',
   tone = 'light',
   captionClass,
   class: className,
@@ -51,7 +52,7 @@ const {
     priority={priority}
     class={frameClass}
   />
-  <figcaption class:list={['mt-3 text-xs', tone === 'dark' ? 'text-canvas/70' : 'text-ink-soft', captionClass]}>
-    {caption}
+  <figcaption class:list={['mt-3 text-xs text-pretty', tone === 'dark' ? 'text-canvas/70' : 'text-ink-soft', captionClass]}>
+    {t(caption)}
   </figcaption>
 </figure>

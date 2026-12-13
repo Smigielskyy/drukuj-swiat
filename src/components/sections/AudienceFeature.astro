@@ -3,6 +3,9 @@
  * Audience feature ("Dla firm" / "Dla domu"): a large conceptual image beside
  * a headline, short lead, list of typical uses and a link to the detail page.
  * `reverse` mirrors the layout; `tone="ink"` makes it a bold charcoal section.
+ *
+ * Image sizes match the rendered width: full container width below 1024px,
+ * half the grid (≈45vw) up to 1280px, then a fixed 552px column.
  */
 import type { ImageMetadata } from 'astro';
 import { ArrowRight } from '@lucide/astro';
@@ -37,7 +40,8 @@ import { bindShortWords as t } from '@/lib/typography';
         src={image}
         alt={imageAlt}
         frameClass="aspect-4/5 md:aspect-4/3 lg:aspect-4/5"
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
+        widths={[480, 640, 800, 1120, 1440]}
         tone={dark ? 'dark' : 'light'}
         class:list={['lg:col-span-6', reverse ? 'lg:order-last lg:col-start-7' : '']}
       />
