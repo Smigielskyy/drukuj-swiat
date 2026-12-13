@@ -1,0 +1,59 @@
+---
+/**
+ * Site header. Sticky so the contact action stays one tap away on long
+ * portfolio pages; kept short (64/72px) with a solid background and a
+ * hairline – no shadows or blur.
+ */
+import Container from '@/components/ui/Container.astro';
+import Wordmark from '@/components/ui/Wordmark.astro';
+import Button from '@/components/ui/Button.astro';
+import MobileMenu from './MobileMenu.astro';
+import { CONTACT_LINK, MAIN_NAV } from '@/data/navigation';
+import { isActivePath } from '@/lib/navigation';
+
+const currentPath = Astro.url.pathname;
+const contactActive = isActivePath(currentPath, CONTACT_LINK.href);
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-canvas">
+  <Container class="flex h-16 items-center justify-between gap-6 lg:h-18">
+    <Wordmark />
+
+    <div class="flex items-center gap-3 lg:gap-10">
+      <nav aria-label="Główna nawigacja" class="max-lg:hidden">
+        <ul class="flex items-center gap-8">
+          {
+            MAIN_NAV.map((item) => {
+              const active = isActivePath(currentPath, item.href);
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'py-2 text-sm underline-offset-[0.6em] transition-colors duration-200 hover:text-ink',
+                      active ? 'text-ink underline decoration-ink decoration-1' : 'text-ink-soft',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <Button
+        href={CONTACT_LINK.href}
+        variant="secondary"
+        size="sm"
+        aria-current={contactActive ? 'page' : undefined}
+      >
+        {CONTACT_LINK.label}
+      </Button>
+
+      <MobileMenu currentPath={currentPath} />
+    </div>
+  </Container>
+</header>

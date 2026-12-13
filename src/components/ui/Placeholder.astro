@@ -1,0 +1,20 @@
+---
+/**
+ * Visible marker for company information that has not been supplied yet.
+ * Deliberately conspicuous (dashed outline) so it cannot be mistaken for
+ * real content and is easy to find before launch.
+ */
+interface Props {
+  /** What is missing, e.g. "telefon". */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<span
+  class="inline-block rounded-sm border border-dashed border-stone px-1.5 text-xs leading-6 text-ink-soft"
+  data-placeholder={label}
+>
+  [do uzupełnienia: {label}]
+</span>

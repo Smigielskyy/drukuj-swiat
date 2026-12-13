@@ -9,16 +9,19 @@
 import type { HTMLAttributes } from 'astro/types';
 
 type Variant = 'primary' | 'secondary' | 'quiet';
+type Size = 'md' | 'sm';
 
 type Props = {
   variant?: Variant;
+  /** `sm` is a compact size for dense contexts such as the header. */
+  size?: Size;
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   class?: string;
 } & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'class' | 'href' | 'disabled'>;
 
-const { variant = 'primary', href, type = 'button', disabled = false, class: className, ...rest } = Astro.props;
+const { variant = 'primary', size = 'md', href, type = 'button', disabled = false, class: className, ...rest } = Astro.props;
 
 const base =
   'group inline-flex items-center justify-center gap-2.5 text-sm font-medium tracking-snug ' +
@@ -26,15 +29,17 @@ const base =
   'disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45';
 
 const variants: Record<Variant, string> = {
-  primary:
-    'min-h-12 rounded-sm border border-ink bg-ink px-6 text-canvas hover:bg-canvas hover:text-ink',
-  secondary:
-    'min-h-12 rounded-sm border border-ink bg-transparent px-6 text-ink hover:bg-ink hover:text-canvas',
-  quiet:
-    'min-h-11 px-0 text-ink underline decoration-stone decoration-1 underline-offset-[0.4em] hover:decoration-ink',
+  primary: 'rounded-sm border border-ink bg-ink text-canvas hover:bg-canvas hover:text-ink',
+  secondary: 'rounded-sm border border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas',
+  quiet: 'px-0 text-ink underline decoration-stone decoration-1 underline-offset-[0.4em] hover:decoration-ink',
 };
 
-const classes = [base, variants[variant], className];
+const sizes: Record<Size, string> = {
+  md: variant === 'quiet' ? 'min-h-11' : 'min-h-12 px-6',
+  sm: variant === 'quiet' ? 'min-h-10' : 'min-h-10 px-4',
+};
+
+const classes = [base, variants[variant], sizes[size], className];
 ---
 
 {

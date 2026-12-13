@@ -1,0 +1,28 @@
+---
+/** Not-found page. Served by the host for unknown URLs (configured in Stage 7). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import { ArrowLeft } from '@lucide/astro';
+---
+
+<BaseLayout
+  title="Nie znaleziono strony"
+  description="Strona, której szukasz, nie istnieje lub została przeniesiona."
+  noindex
+>
+  <Container class="flex min-h-[60dvh] flex-col justify-center py-(--spacing-section)">
+    <p class="eyebrow mb-6">Błąd 404</p>
+    <h1 class="max-w-3xl text-3xl">Nie znaleziono strony</h1>
+    <p class="mt-6 max-w-(--container-prose) text-lg text-ink-soft">
+      Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawdź adres albo wróć na stronę główną.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Button href="/">
+        <ArrowLeft aria-hidden="true" class="size-4" />
+        Wróć na stronę główną
+      </Button>
+      <Button href="/realizacje/" variant="quiet">Zobacz realizacje</Button>
+    </div>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+/** Emits a JSON-LD <script>, safely serialised. */
+import { serializeJsonLd, type JsonLdObject } from '@/lib/schema';
+
+interface Props {
+  data: JsonLdObject | JsonLdObject[];
+}
+
+const { data } = Astro.props;
+---
+
+<script is:inline type="application/ld+json" set:html={serializeJsonLd(data)} />

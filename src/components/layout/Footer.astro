@@ -1,0 +1,111 @@
+---
+/**
+ * Site footer. Company details come only from src/data/site.ts; anything not
+ * yet supplied renders as a visible placeholder. Social links appear only
+ * when real profiles are added.
+ */
+import Container from '@/components/ui/Container.astro';
+import Wordmark from '@/components/ui/Wordmark.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import { CONTACT_LINK, LEGAL_NAV, MAIN_NAV } from '@/data/navigation';
+import { SITE } from '@/data/site';
+
+const { contact, company, social } = SITE;
+const year = new Date().getFullYear();
+const footerNav = [...MAIN_NAV, CONTACT_LINK];
+const linkClass = 'text-ink-soft transition-colors duration-200 hover:text-ink';
+---
+
+<footer class="border-t border-line">
+  <Container class="grid gap-12 py-16 text-sm md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <div class="lg:col-span-3">
+      <Wordmark />
+      <p class="mt-3 max-w-xs text-ink-soft">{SITE.tagline}.</p>
+    </div>
+
+    <nav aria-labelledby="stopka-strona" class="lg:col-span-2 lg:col-start-5">
+      <h2 id="stopka-strona" class="eyebrow mb-4">Strona</h2>
+      <ul class="space-y-2.5">
+        {
+          footerNav.map((item) => (
+            <li>
+              <a href={item.href} class={linkClass}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section aria-labelledby="stopka-kontakt" class="lg:col-span-3 lg:col-start-7">
+      <h2 id="stopka-kontakt" class="eyebrow mb-4">Kontakt</h2>
+      <address class="space-y-2.5 not-italic">
+        <p>
+          {
+            contact.phone ? (
+              <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} class={linkClass}>
+                {contact.phone}
+              </a>
+            ) : (
+              <Placeholder label="telefon" />
+            )
+          }
+        </p>
+        <p>
+          {
+            contact.email ? (
+              <a href={`mailto:${contact.email}`} class={linkClass}>
+                {contact.email}
+              </a>
+            ) : (
+              <Placeholder label="e-mail" />
+            )
+          }
+        </p>
+        <p class="text-ink-soft">{contact.serviceArea ?? <Placeholder label="obszar działania" />}</p>
+      </address>
+      {
+        social.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+            {social.map((profile) => (
+              <li>
+                <a href={profile.url} class={linkClass} rel="me noopener" target="_blank">
+                  {profile.label}
+                  <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="stopka-firma" class="lg:col-span-3 lg:col-start-10">
+      <h2 id="stopka-firma" class="eyebrow mb-4">Dane firmy</h2>
+      <div class="space-y-2.5 text-ink-soft">
+        <p>{company.legalName ?? <Placeholder label="pełna nazwa firmy" />}</p>
+        <p>{company.address ?? <Placeholder label="adres" />}</p>
+        <p>NIP: {company.nip ?? <Placeholder label="NIP" />}</p>
+        <p>REGON: {company.regon ?? <Placeholder label="REGON" />}</p>
+      </div>
+    </section>
+  </Container>
+
+  <Container>
+    <div class="flex flex-col gap-3 border-t border-line py-6 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {company.legalName ?? SITE.name}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          LEGAL_NAV.map((item) => (
+            <li>
+              <a href={item.href} class={linkClass}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</footer>

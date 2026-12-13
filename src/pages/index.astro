@@ -1,17 +1,14 @@
 ---
 /**
- * Temporary placeholder (Stage 0) – verifies the build pipeline only.
+ * Temporary placeholder – verifies the layout shell only.
  * Replaced by the real home page in Stage 3.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { Hammer } from '@lucide/astro';
+import Container from '@/components/ui/Container.astro';
 ---
 
-<BaseLayout title="DrukujŚwiat – strona w budowie" description="Strona w budowie.">
-  <main class="grid min-h-dvh place-items-center p-8">
-    <p class="flex items-center gap-2 text-lg">
-      <Hammer aria-hidden="true" class="size-5" />
-      Strona w budowie.
-    </p>
-  </main>
+<BaseLayout description="Strona w budowie.">
+  <Container class="grid min-h-[60dvh] place-items-center py-(--spacing-section)">
+    <h1 class="text-lg text-ink-soft">Strona w budowie.</h1>
+  </Container>
 </BaseLayout>

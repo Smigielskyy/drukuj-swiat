@@ -1,20 +1,25 @@
 ---
 /**
- * Minimal base layout. The full SEO component, header and footer are added
- * in Stage 2.
+ * Base document layout: <head> metadata, skip link, sticky header,
+ * optional breadcrumbs, main content and footer.
  */
 import '@/styles/global.css';
+import SEO, { type SEOProps } from '@/components/seo/SEO.astro';
 import Favicons from '@/components/seo/Favicons.astro';
-import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/i18n/config';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Container from '@/components/ui/Container.astro';
+import type { BreadcrumbItem } from '@/lib/schema';
+import { DEFAULT_LOCALE, LOCALE_META } from '@/i18n/config';
 
-interface Props {
-  title: string;
-  description: string;
-  locale?: Locale;
-}
+type Props = SEOProps & {
+  /** Breadcrumb trail after the homepage, ending with the current page. */
+  breadcrumbs?: BreadcrumbItem[];
+};
 
-const { title, description, locale = DEFAULT_LOCALE } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { breadcrumbs, ...seo } = Astro.props;
+const locale = seo.locale ?? DEFAULT_LOCALE;
 ---
 
 <!doctype html>
@@ -22,14 +27,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <SEO {...seo} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="robots" content="noindex" />
     <Favicons />
   </head>
-  <body class="min-h-dvh bg-canvas text-ink">
-    <slot />
+  <body class="flex min-h-dvh flex-col bg-canvas text-ink">
+    <a
+      href="#tresc"
+      class="sr-only z-50 rounded-sm bg-ink px-4 py-3 text-sm text-canvas focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Przejdź do treści
+    </a>
+
+    <Header />
+
+    <main id="tresc" tabindex="-1" class="flex-1 focus:outline-none">
+      {
+        breadcrumbs && breadcrumbs.length > 0 && (
+          <Container class="pt-6 lg:pt-8">
+            <Breadcrumbs items={breadcrumbs} />
+          </Container>
+        )
+      }
+      <slot />
+    </main>
+
+    <Footer />
   </body>
 </html>

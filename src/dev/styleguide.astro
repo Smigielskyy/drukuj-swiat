@@ -9,6 +9,8 @@ import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Wordmark from '@/components/ui/Wordmark.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import Photo from '@/components/ui/Photo.astro';
 import Gallery, { type GalleryItem } from '@/components/portfolio/Gallery.astro';
 import { ArrowRight, Phone } from '@lucide/astro';
@@ -50,21 +52,11 @@ const typeScale = [
 const section = 'border-t border-line py-(--spacing-section)';
 ---
 
-<BaseLayout title="Styleguide – DrukujŚwiat (dev)" description="Internal design system preview.">
-  <!-- Header preview -->
-  <div class="border-b border-line bg-canvas">
-    <Container class="flex h-18 items-center justify-between">
-      <Wordmark />
-      <nav aria-label="Podgląd nawigacji" class="hidden items-center gap-8 text-sm md:flex">
-        <a class="text-ink-soft hover:text-ink" href="#kolory">Usługi</a>
-        <a class="text-ink-soft hover:text-ink" href="#galeria">Realizacje</a>
-        <a class="text-ink-soft hover:text-ink" href="#typografia">O nas</a>
-        <Button href="#przyciski" variant="secondary" class="min-h-10! px-4!">Kontakt</Button>
-      </nav>
-    </Container>
-  </div>
-
-  <main>
+<BaseLayout
+  title="Styleguide (dev)"
+  description="Internal design system preview."
+  breadcrumbs={[{ label: 'Styleguide', href: '/styleguide/' }]}
+>
     <Container class="py-(--spacing-section)">
       <SectionHeading eyebrow="Etap 1 · Design foundation" title="Styleguide" level="h1" size="display">
         <p>
@@ -197,5 +189,22 @@ const section = 'border-t border-line py-(--spacing-section)';
         <div class="rounded-sm bg-ink px-8 py-6"><Wordmark class="text-canvas!" /></div>
       </div>
     </Container>
-  </main>
+  <!-- Stage 2 elements -->
+  <Container as="section" class={section}>
+    <SectionHeading eyebrow="07" title="Layout shell elements" />
+    <h3 class="mt-12 mb-4 text-sm font-medium">Breadcrumbs (deep trail)</h3>
+    <Breadcrumbs
+      structuredData={false}
+      label="Przykładowa ścieżka nawigacji"
+      items={[
+        { label: 'Realizacje', href: '/realizacje/' },
+        { label: 'Biuro', href: '/realizacje/kategoria/biuro/' },
+        { label: 'Przykładowy projekt', href: '/realizacje/przyklad/' },
+      ]}
+    />
+    <h3 class="mt-12 mb-4 text-sm font-medium">Missing company information placeholder</h3>
+    <Placeholder label="telefon" />
+    <h3 class="mt-12 mb-4 text-sm font-medium">Compact button (header)</h3>
+    <Button href="#" variant="secondary" size="sm">Kontakt</Button>
+  </Container>
 </BaseLayout>
