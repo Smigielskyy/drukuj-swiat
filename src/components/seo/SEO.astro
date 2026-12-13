@@ -27,6 +27,7 @@ export interface SEOProps {
   canonical?: string;
   /** Exclude this page from search engines (e.g. 404). Also omits the canonical link. */
   noindex?: boolean;
+  /** Defaults to the site-wide image (SITE.ogImage). */
   ogImage?: OgImage;
   ogType?: 'website' | 'article';
   locale?: Locale;
@@ -39,7 +40,7 @@ const {
   description,
   canonical,
   noindex = false,
-  ogImage,
+  ogImage = SITE.ogImage,
   ogType = 'website',
   locale = DEFAULT_LOCALE,
 } = Astro.props;
@@ -76,4 +77,11 @@ const ogImageUrl = ogImage ? new URL(ogImage.src, site).href : undefined;
 <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-{ogImage && ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+{
+  ogImage && ogImageUrl && (
+    <>
+      <meta name="twitter:image" content={ogImageUrl} />
+      <meta name="twitter:image:alt" content={ogImage.alt} />
+    </>
+  )
+}

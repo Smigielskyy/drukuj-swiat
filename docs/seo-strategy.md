@@ -766,7 +766,8 @@ posts, and claims you can't support.
 >   `scripts/check-seo.ts`, which runs as part of `npm run build`.
 > - Service area set in `src/data/site.ts`.
 > - Image rules in `docs/image-guidelines.md`.
-> - Default OG image: draft for approval in `design/og/` (not used by the site yet).
+> - Default OG image: approved and set site-wide (`SITE.ogImage`,
+>   `public/og/drukujswiat-og-default.png`); the SEO check verifies it.
 
 ### 🔴 Critical – before launch
 

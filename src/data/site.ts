@@ -30,6 +30,11 @@ export interface SiteInfo {
     serviceArea: string | null;
   };
   social: SocialProfile[];
+  /**
+   * Default Open Graph / social sharing image for every page without its
+   * own. A file in public/ (stable URL); source: design/og/og-default.html.
+   */
+  ogImage: { src: string; alt: string; width: number; height: number };
 }
 
 export const SITE: SiteInfo = {
@@ -42,6 +47,12 @@ export const SITE: SiteInfo = {
     serviceArea: 'Warszawa i całe województwo mazowieckie',
   },
   social: [],
+  ogImage: {
+    src: '/og/drukujswiat-og-default.png',
+    alt: 'DrukujŚwiat – druk ścienny w Warszawie i na Mazowszu',
+    width: 1200,
+    height: 630,
+  },
 };
 
 // Search-engine indexing (noindex, robots.txt, sitemap) is controlled

@@ -24,6 +24,11 @@ export interface PageInfo {
   robots: string | null;
   canonical: string | null;
   hasSitemapLink: boolean;
+  /** Social sharing image: og:image, its declared size, twitter:image. */
+  ogImage: string | null;
+  ogImageWidth: string | null;
+  ogImageHeight: string | null;
+  twitterImage: string | null;
   /** Raw href values of <a> elements. */
   links: string[];
   /** All id attributes, for same-page #fragment links. */
@@ -72,6 +77,10 @@ export function parsePage(html: string, path: string): PageInfo {
   const description = findTag(html, /<meta\s[^>]*name="description"[^>]*>/i);
   const robots = findTag(html, /<meta\s[^>]*name="robots"[^>]*>/i);
   const canonical = findTag(html, /<link\s[^>]*rel="canonical"[^>]*>/i);
+  const meta = (key: 'property' | 'name', value: string) => {
+    const tag = findTag(html, new RegExp(`<meta\\s[^>]*${key}="${value}"[^>]*>`, 'i'));
+    return tag ? attr(tag, 'content') : null;
+  };
   return {
     path,
     title: titleMatch?.[1] === undefined ? null : decodeEntities(titleMatch[1].trim()),
@@ -79,6 +88,10 @@ export function parsePage(html: string, path: string): PageInfo {
     robots: robots ? attr(robots, 'content') : null,
     canonical: canonical ? attr(canonical, 'href') : null,
     hasSitemapLink: /<link\s[^>]*rel="sitemap"/i.test(html),
+    ogImage: meta('property', 'og:image'),
+    ogImageWidth: meta('property', 'og:image:width'),
+    ogImageHeight: meta('property', 'og:image:height'),
+    twitterImage: meta('name', 'twitter:image'),
     links: [...html.matchAll(/<a\s[^>]*>/gi)].flatMap(([tag]) => attr(tag, 'href') ?? []),
     ids: [...html.matchAll(/\sid="([^"]+)"/gi)].flatMap((match) => match[1] ?? []),
   };
@@ -181,6 +194,70 @@ export function checkLinks(pages: readonly PageInfo[], context: LinkContext): Fi
       message: `${target} is not built yet (linked from ${[...sources].join(', ')})`,
     });
 
+  return findings;
+}
+
+export interface ImageSize {
+  width: number;
+  height: number;
+}
+
+/** Width and height from a PNG file's IHDR header, or null if not a PNG. */
+export function pngSize(bytes: Uint8Array): ImageSize | null {
+  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (bytes.length < 24 || signature.some((byte, index) => bytes[index] !== byte)) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { width: view.getUint32(16), height: view.getUint32(20) };
+}
+
+export interface SocialImageContext {
+  /** URL paths of every built non-HTML file. */
+  builtFiles: ReadonlySet<string>;
+  /** Real size of a built image file (by URL path), or null if unknown. */
+  imageSize: (path: string) => ImageSize | null;
+  siteUrl: string;
+}
+
+/**
+ * Every page has a social sharing image: an absolute URL on the site that
+ * points to a file in the build, the same for Open Graph and Twitter, with
+ * og:image:width/height matching the real image size.
+ */
+export function checkSocialImages(pages: readonly PageInfo[], context: SocialImageContext): Finding[] {
+  const findings: Finding[] = [];
+  const error = (message: string) => findings.push({ level: 'error', rule: 'og-image', message });
+  const origin = new URL(context.siteUrl).origin;
+
+  for (const page of pages) {
+    const { path, ogImage, twitterImage, ogImageWidth, ogImageHeight } = page;
+    if (!ogImage) {
+      error(`${path}: no og:image`);
+      continue;
+    }
+    if (twitterImage !== ogImage) error(`${path}: twitter:image (${twitterImage ?? 'missing'}) differs from og:image`);
+
+    let url: URL;
+    try {
+      url = new URL(ogImage);
+    } catch {
+      error(`${path}: og:image must be an absolute URL, got "${ogImage}"`);
+      continue;
+    }
+    if (url.origin !== origin) {
+      error(`${path}: og:image is not on ${origin}: ${ogImage}`);
+      continue;
+    }
+    const file = decodeURIComponent(url.pathname);
+    if (!context.builtFiles.has(file)) {
+      error(`${path}: og:image ${file} is not in the build`);
+      continue;
+    }
+    const size = context.imageSize(file);
+    if (size && (ogImageWidth !== String(size.width) || ogImageHeight !== String(size.height)))
+      error(
+        `${path}: og:image is ${size.width}×${size.height}, but declared as ${ogImageWidth ?? '?'}×${ogImageHeight ?? '?'}`,
+      );
+  }
   return findings;
 }
 

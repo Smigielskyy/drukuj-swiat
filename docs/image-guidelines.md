@@ -77,5 +77,6 @@ load. It describes **what is on the wall**, in natural Polish.
 - Project photos keep their original framing: the site presents them uncropped
   on a white mat (`fit="mat"`), in line with the approved visual direction.
 - Do not put text that matters (prices, contact details) inside images.
-- The default social image draft lives in `design/og/`; it contains no photo
-  at all.
+- The default social image is `public/og/drukujswiat-og-default.png`
+  (source: `design/og/og-default.html`); it contains no photo at all. Pages
+  can pass their own `ogImage` later, e.g. a real project photo.

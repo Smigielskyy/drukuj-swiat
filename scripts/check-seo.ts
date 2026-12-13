@@ -7,6 +7,7 @@
  *   - missing, too long/short or duplicate titles and descriptions,
  *     and wrong canonicals on content pages,
  *   - broken internal links and #fragment links,
+ *   - a missing or broken social sharing image (og:image / twitter:image),
  *   - built pages missing from the page registry.
  * Only reports (does not fail): links to registered pages not built yet.
  *
@@ -24,8 +25,10 @@ import {
   checkLinks,
   checkMetadata,
   checkRegistry,
+  checkSocialImages,
   htmlFileToPath,
   parsePage,
+  pngSize,
   type Finding,
 } from '../src/lib/seo-checks.ts';
 
@@ -68,6 +71,11 @@ const findings: Finding[] = [
   ...checkRegistry(builtPages, isRegisteredPath, UTILITY_PAGES),
   ...checkMetadata(contentPages, SITE.url),
   ...checkLinks(pages, { builtPages, builtFiles, isPlanned: isRegisteredPath, siteUrl: SITE.url }),
+  ...checkSocialImages(pages, {
+    builtFiles,
+    imageSize: (path) => pngSize(readFileSync(join(dist, path.slice(1)))),
+    siteUrl: SITE.url,
+  }),
 ];
 
 const errors = findings.filter((finding) => finding.level === 'error');

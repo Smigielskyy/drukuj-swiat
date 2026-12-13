@@ -1,24 +1,28 @@
 <!doctype html>
 <!--
-  DRAFT – default Open Graph / social sharing image (1200×630).
-  Not used by the site yet: it goes live only after approval, when the
-  rendered file is copied to public/ and passed to SEO.astro.
+  Source of the default Open Graph / social sharing image (1200×630),
+  published as public/og/drukujswiat-og-default.png and set as the default
+  in src/data/site.ts (SITE.ogImage).
 
   Content: the text wordmark (not a recreated logo), the line
-  "Druk ścienny · Warszawa i Mazowsze", the domain, and the CMYK colour bar
-  used on the site (PrintMarks.astro). No photos: neither concept images nor
-  portfolio placeholders.
+  "Druk ścienny · Warszawa i Mazowsze", the domain, and the site's CMYK
+  colour bar (PrintMarks.astro) as a full-height printer's strip on the right
+  edge. No photos: neither concept images nor portfolio placeholders.
 
-  Variants: og-default.html?v=b – CHOSEN: printer's colour strip on the right
-            edge; text kept inside the centred square for square crops.
-            og-default.html?v=a – earlier alternative (colour bar above the
-            wordmark), kept for reference only.
-  Colours and type match src/styles/global.css. Rendered at 1200×630, scale 1.
+  Square crops: all text sits inside the centred 630×630 square
+  (x 285–915; text column x 317–883), so messengers that crop to a square
+  still show the wordmark, tagline and domain. The small colour bar in the
+  footer row keeps the CMYK motif there, where the strip is cut off.
+
+  To regenerate after a change: open this file in Chromium at a 1200×630
+  viewport, device scale factor 1, wait for fonts, take a screenshot and
+  save it over public/og/drukujswiat-og-default.png. Colours and type match
+  src/styles/global.css; the fonts load from node_modules.
 -->
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>OG – DrukujŚwiat (draft)</title>
+<title>OG – DrukujŚwiat</title>
 <style>
   @font-face {
     font-family: 'Instrument Sans Variable';
@@ -45,60 +49,32 @@
     font-family: 'Instrument Sans Variable', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .sheet { position: absolute; inset: 0; padding: 84px 96px 72px; display: flex; flex-direction: column; }
   .bar { display: inline-flex; gap: 9px; }
   .bar span { width: 22px; height: 22px; }
   .c { background: var(--c); } .m { background: var(--m); } .y { background: var(--y); } .k { background: var(--k); }
-  .wordmark { font-size: 150px; line-height: 0.92; font-weight: 600; letter-spacing: -0.035em; }
-  .line { margin-top: 34px; font-size: 40px; line-height: 1.2; font-weight: 450; letter-spacing: -0.012em; color: var(--ink-soft); }
+  .sheet { position: absolute; inset: 0; padding: 0 317px 64px; display: flex; flex-direction: column; }
+  .main { margin-block: auto; padding-top: 40px; }
+  .wordmark { font-size: 102px; line-height: 0.95; font-weight: 600; letter-spacing: -0.035em; }
+  .line { margin-top: 26px; font-size: 31px; line-height: 1.2; font-weight: 450; letter-spacing: -0.012em; color: var(--ink-soft); }
   .line .dot { color: var(--stone); padding: 0 0.12em; }
   .foot {
-    margin-top: auto; padding-top: 26px; border-top: 1px solid var(--line);
+    padding-top: 22px; border-top: 1px solid var(--line);
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 20px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+    font-size: 17px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
   }
-
-  /* Variant A: colour bar above the wordmark, like the site's section labels. */
-  .a .bar { margin-bottom: 44px; }
-  .a .main { margin-top: 18px; }
-
-  /*
-   * Variant B (chosen): a full-height printer's colour strip on the right edge.
-   * Text sits in the centred 630×630 square (x 285–915), so a square crop
-   * (used by some messengers) still shows the wordmark, the tagline and the
-   * domain. Content column: x 317–883, i.e. 32px inside the square.
-   */
-  .b .sheet { padding: 0 317px 64px; }
-  .b .main { margin-block: auto; padding-top: 40px; }
-  .b .wordmark { font-size: 102px; line-height: 0.95; }
-  .b .line { margin-top: 26px; font-size: 31px; }
-  .b .foot { margin-top: 0; font-size: 17px; padding-top: 22px; }
-  .b .main .bar { display: none; }
-  /* Small colour bar in the footer row: echoes the strip, and keeps the
-     CMYK motif in a square crop, where the strip itself is cut off. */
   .foot .bar { gap: 6px; }
   .foot .bar span { width: 14px; height: 14px; }
-  .a .foot .bar { display: none; }
-  .strip[hidden] { display: none; }
   .strip { position: absolute; top: 0; right: 0; bottom: 0; width: 120px; display: grid; grid-template-rows: repeat(4, 1fr); }
 </style>
 </head>
 <body>
   <div class="sheet">
     <div class="main">
-      <div class="bar" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
       <p class="wordmark">DrukujŚwiat</p>
       <p class="line">Druk ścienny<span class="dot"> · </span>Warszawa i Mazowsze</p>
     </div>
     <div class="foot"><span>drukujswiat.pl</span><span class="bar" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></span></div>
   </div>
-  <div class="strip" aria-hidden="true" hidden><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
-  <script>
-    const variant = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
-    document.body.classList.add(variant);
-    if (variant === 'b') {
-      document.querySelector('.strip').hidden = false;
-    }
-  </script>
+  <div class="strip" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
 </body>
 </html>
