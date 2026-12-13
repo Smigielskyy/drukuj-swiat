@@ -1,0 +1,400 @@
+---
+/**
+ * Service page: what direct-to-wall printing is, what it is used for, how a
+ * project runs and how to ask for a quote.
+ *
+ * Copy uses only confirmed information. Technical details that DrukujŚwiat
+ * has not confirmed yet (ink and technology, suitable surfaces, maximum
+ * sizes, white ink, durability, cleaning, wall preparation, lead times) are
+ * deliberately left out; the page says that suitability is assessed
+ * individually. All images are captioned placeholders/visualisations
+ * (docs/homepage-images.md, section "Druk ścienny").
+ */
+import { ArrowRight, Layers, Ruler, ScanSearch, MoveHorizontal } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import PrintMarks from '@/components/ui/PrintMarks.astro';
+import ConceptFigure from '@/components/ui/ConceptFigure.astro';
+import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import heroImage from '@/assets/images/concepts/service-hero-concept.jpg';
+import detailImage from '@/assets/images/concepts/service-detail-concept.jpg';
+import businessImage from '@/assets/images/concepts/business-concept.jpg';
+import homeImage from '@/assets/images/concepts/home-concept.jpg';
+import { CONTACT_LINK } from '@/data/navigation';
+import { PAGES } from '@/data/pages';
+import { SITE } from '@/data/site';
+import { bindShortWords as t } from '@/lib/typography';
+
+const { email, serviceArea } = SITE.contact;
+
+const applications = [
+  {
+    title: 'Murale',
+    text: 'Duże, ilustracyjne kompozycje na ścianę lub jej znaczną część – abstrakcje, pejzaże, motywy roślinne i całe sceny.',
+  },
+  {
+    title: 'Grafiki dekoracyjne',
+    text: 'Mniejsze motywy, wzory, ilustracje i zdjęcia, które podkreślają charakter wnętrza, nie dominując nad nim.',
+  },
+  {
+    title: 'Logo',
+    text: 'Znak firmy w recepcji, w sali spotkań albo przy wejściu – przygotowany na podstawie plików, które nam przekażesz.',
+  },
+  {
+    title: 'Branding i identyfikacja wizualna',
+    text: 'Kolory, hasła, wzory i elementy identyfikacji marki rozwinięte w aranżację biura, sklepu lub lokalu.',
+  },
+  {
+    title: 'Inne grafiki ścienne',
+    text: 'Napisy, cytaty, mapy, infografiki czy oznaczenia stref. Masz inny pomysł? Opisz go – sprawdzimy, czy da się go zrealizować.',
+  },
+];
+
+const audiences = [
+  {
+    eyebrow: 'Firmy i lokale',
+    title: 'Biura, sklepy, kawiarnie, salony',
+    text: 'Logo w recepcji, grafika w sali spotkań, aranżacja lokalu usługowego – ściany, które pokazują markę klientom i zespołowi.',
+    link: { href: PAGES.business.href, label: 'Druk na ścianach dla firm' },
+    image: businessImage,
+    alt: 'Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie.',
+  },
+  {
+    eyebrow: 'Klienci prywatni',
+    title: 'Salon, sypialnia, pokój dziecka',
+    text: 'Mural za sofą, ilustracja w pokoju dziecięcym, ulubione zdjęcie w przedpokoju – grafika, która nadaje charakter jednemu pomieszczeniu albo całemu mieszkaniu.',
+    link: { href: PAGES.residential.href, label: 'Druk na ścianach w domu' },
+    image: homeImage,
+    alt: 'Wizualizacja: przytulny salon z sofą, na ścianie za nią duży mural z motywem liści i kwiatów w odcieniach zieleni, różu i ochry.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Opisz pomysł',
+    text: 'Napisz, co chcesz zobaczyć na ścianie i gdzie. Pomogą przybliżone wymiary, miejscowość i – jeśli możesz – zdjęcie ściany.',
+  },
+  {
+    title: 'Ocena i wycena',
+    text: 'Sprawdzamy, czy ściana i projekt nadają się do druku, dopytujemy o szczegóły i przygotowujemy indywidualną wycenę.',
+  },
+  {
+    title: 'Projekt',
+    text: 'Drukujemy Twoją grafikę albo przygotowujemy projekt razem z Tobą. Przed drukiem ustalamy ostateczny wygląd, rozmiar i położenie.',
+  },
+  {
+    title: 'Druk na ścianie',
+    text: 'Grafika powstaje na miejscu – bezpośrednio na ścianie, w Twoim wnętrzu.',
+  },
+];
+
+const wallQuestions = [
+  { icon: Layers, title: 'Rodzaj powierzchni', text: 'Z czego wykonana jest ściana i czym jest wykończona.' },
+  { icon: ScanSearch, title: 'Stan ściany', text: 'Czy są na niej pęknięcia, ubytki, odpryski albo nierówności.' },
+  { icon: Ruler, title: 'Wymiary i układ', text: 'Wielkość obszaru do zadrukowania oraz okna, drzwi i gniazdka na ścianie.' },
+  { icon: MoveHorizontal, title: 'Dostęp', text: 'Czy do ściany łatwo podejść i co trzeba odsunąć przed drukiem.' },
+];
+
+const reasons = [
+  {
+    title: 'Obraz na samej ścianie',
+    text: 'Grafika nie jest naklejona. Powstaje na powierzchni ściany i staje się jej częścią.',
+  },
+  {
+    title: 'Na miarę miejsca',
+    text: 'Rozmiar, kadr i położenie ustalamy pod konkretną ścianę – nie pod standardowy format rolki czy plakatu.',
+  },
+  {
+    title: 'Dowolny motyw',
+    text: 'Ilustracja, fotografia, logo albo wzór. Możesz przekazać własny plik lub przygotować projekt razem z nami.',
+  },
+  {
+    title: 'Jeden projekt, jedno wnętrze',
+    text: 'Każda grafika powstaje dla konkretnego miejsca, więc wnętrze zyskuje coś, czego nie ma nikt inny.',
+  },
+];
+
+const faqItems: (FaqItem | null)[] = [
+  {
+    question: 'Czym druk ścienny różni się od fototapety?',
+    answer:
+      'Fototapetę drukuje się na papierze lub folii, a potem przykleja do ściany. W druku ściennym obraz powstaje bezpośrednio na powierzchni ściany – bez kleju i bez dodatkowego podłoża.',
+  },
+  {
+    question: 'Czy na każdej ścianie można drukować?',
+    answer:
+      'Nie zakładamy tego z góry. Rodzaj, stan i dostępność ściany oceniamy indywidualnie, zanim przygotujemy wycenę. Najlepiej zacząć od krótkiego opisu i zdjęcia ściany.',
+  },
+  {
+    question: 'Ile kosztuje druk na ścianie?',
+    answer:
+      'Cenę ustalamy indywidualnie. Zależy przede wszystkim od wielkości grafiki, projektu, rodzaju i stanu ściany oraz miejsca realizacji.',
+  },
+  {
+    question: 'Czy mogę wydrukować własne zdjęcie albo projekt?',
+    answer:
+      'Tak. Możesz przekazać własną grafikę, zdjęcie lub logo – przed wyceną sprawdzimy, czy plik nadaje się do druku w wybranym rozmiarze. Projekt możemy też przygotować razem z Tobą.',
+  },
+  {
+    question: 'Ile trwa realizacja?',
+    answer:
+      'To zależy od wielkości i stopnia skomplikowania projektu oraz od ściany. Termin ustalamy indywidualnie, razem z wyceną.',
+  },
+  serviceArea ? { question: 'Gdzie realizujecie zlecenia?', answer: `${serviceArea}.` } : null,
+  {
+    question: 'Jak zapytać o wycenę?',
+    answer: `Napisz przez formularz kontaktowy${email ? ` albo na adres ${email}` : ''}. Opisz pomysł i podaj przybliżone wymiary ściany oraz miejscowość – resztę ustalimy w rozmowie.`,
+    link: { href: CONTACT_LINK.href, label: 'Przejdź do formularza kontaktowego' },
+  },
+];
+const faq = faqItems.filter((item): item is FaqItem => item !== null);
+---
+
+<BaseLayout
+  title="Druk ścienny – jak działa druk na ścianie"
+  description="Czym jest druk ścienny i jak wygląda drukowanie bezpośrednio na ścianie? Murale, grafiki i logo w domu i w firmie – Warszawa i Mazowsze."
+  breadcrumbs={[PAGES.services]}
+>
+  <!-- 1. Hero -->
+  <section aria-labelledby="usluga-tytul" class="pt-10 sm:pt-14 lg:pt-16">
+    <Container>
+      <p class="eyebrow flex items-center gap-3">
+        <PrintMarks />
+        Usługa
+      </p>
+      <h1 id="usluga-tytul" class="mt-6 max-w-5xl text-3xl font-medium tracking-tighter text-balance lg:mt-8">
+        Druk ścienny – grafika drukowana bezpośrednio na&nbsp;ścianie
+      </h1>
+
+      <div class="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <ConceptFigure
+          src={heroImage}
+          alt="Wizualizacja: ściana z abstrakcyjnym muralem w kolorach brzoskwiniowym, niebieskim, czerwonym i zielonym – lewa część jest już wydrukowana, prawa zaznaczona jedynie przerywanym konturem projektu."
+          frameClass="w-full aspect-4/3 sm:aspect-3/2"
+          sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, calc(100vw - 2.5rem)"
+          widths={[480, 640, 960, 1280, 1640, 2000, 2400]}
+          priority
+          class="lg:col-span-8"
+        />
+
+        <div class="lg:col-span-4 lg:pb-10">
+          <p class="text-lg text-ink-soft">
+            {t('Mural, ilustracja, zdjęcie albo logo – wydrukowane na samej ścianie, w rozmiarze i miejscu dopasowanym do wnętrza. Działamy w Warszawie i w całym województwie mazowieckim.')}
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Button href={CONTACT_LINK.href}>
+              Zapytaj o projekt
+              <ArrowRight aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Button>
+            <Button href="#jak-to-dziala" variant="quiet">Jak przebiega realizacja</Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2. What it is -->
+  <Section tone="surface" aria-labelledby="czym-jest-tytul" class="mt-(--spacing-section)">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+        <h2 id="czym-jest-tytul" class="eyebrow lg:col-span-3 lg:pt-3">Czym jest druk ścienny?</h2>
+        <p class="text-xl font-medium tracking-tight text-balance sm:text-2xl lg:col-span-9">
+          {t('To grafika wykonana bezpośrednio na powierzchni ściany. Obraz nie powstaje na papierze ani folii, którą trzeba przykleić – drukarka ścienna nanosi go wprost na ścianę, na miejscu.')}
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 text-ink-soft md:grid-cols-2 lg:mt-16 lg:grid-cols-12" data-reveal>
+        <p class="lg:col-span-4 lg:col-start-4">
+          {t('Dzięki temu grafika może mieć taki rozmiar, kadr i położenie, jakich wymaga konkretne miejsce – od niewielkiego motywu nad biurkiem po kompozycję, która wypełnia ścianę. Granice wyznaczają sama ściana i to, co ustalimy przy wycenie.')}
+        </p>
+        <p class="lg:col-span-4 lg:col-start-9">
+          {t('Mówi się o tym różnie: druk na ścianie, drukowanie na ścianie, nadruk ścienny, a przy dużych, ilustracyjnych kompozycjach – druk murali. Wszystkie te nazwy opisują to samo: obraz, który staje się częścią ściany.')}
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 3. Applications -->
+  <Section aria-labelledby="zastosowania-tytul">
+    <Container class="grid gap-14 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow mb-5">Zastosowania</p>
+          <h2 id="zastosowania-tytul" class="text-2xl">{t('Co można wydrukować na ścianie')}</h2>
+          <p class="mt-5 max-w-md text-ink-soft">
+            {t('Motyw, rozmiar i położenie dopasowujemy do ściany – także do drzwi, okien i włączników, które się na niej znajdują.')}
+          </p>
+          <ConceptFigure
+            src={detailImage}
+            alt="Wizualizacja: fragment ściany z kolorową grafiką – żółtym i różowym kołem, zielonymi liśćmi i niebiesko-czerwonymi falami – doprowadzoną do framugi drzwi, z wolnym polem wokół włącznika światła."
+            frameClass="aspect-4/3 sm:aspect-3/2 lg:aspect-4/5"
+            position="50% 40%"
+            sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, calc(100vw - 2.5rem)"
+            widths={[480, 720, 960, 1280]}
+            class="mt-10 lg:max-w-md"
+          />
+        </div>
+      </div>
+
+      <ol class="border-b border-line lg:col-span-6 lg:col-start-7">
+        {
+          applications.map((item, index) => (
+            <li class="grid gap-3 border-t border-line py-8 sm:grid-cols-[4rem_1fr] sm:gap-6 lg:py-10" data-reveal>
+              <span class="text-sm text-ink-soft tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-xl">{t(item.title)}</h3>
+                <p class="mt-3 max-w-xl text-ink-soft">{t(item.text)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- 4. Business and private clients -->
+  <Section tone="surface" aria-labelledby="dla-kogo-tytul">
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal>
+        <p class="eyebrow lg:col-span-3 lg:pt-3">Dla kogo</p>
+        <h2 id="dla-kogo-tytul" class="text-2xl lg:col-span-9">{t('Druk na ścianie w firmie i w domu')}</h2>
+      </div>
+
+      <div class="mt-12 grid gap-16 md:grid-cols-2 md:gap-8 lg:mt-16 lg:gap-16">
+        {
+          audiences.map((item, index) => (
+            <article class:list={['flex flex-col', index === 1 && 'md:mt-24 lg:mt-40']} aria-labelledby={`dla-kogo-${index}`} data-reveal>
+              <ConceptFigure
+                src={item.image}
+                alt={item.alt}
+                frameClass="aspect-4/5"
+                sizes="(min-width: 1280px) 552px, (min-width: 768px) 45vw, calc(100vw - 2.5rem)"
+                widths={[480, 640, 800, 1120, 1440]}
+              />
+              <p class="eyebrow mt-10 mb-4">{item.eyebrow}</p>
+              <h3 id={`dla-kogo-${index}`} class="text-xl">{t(item.title)}</h3>
+              <p class="mt-4 max-w-md text-ink-soft">{t(item.text)}</p>
+              <Button href={item.link.href} variant="secondary" class="mt-8 self-start">
+                {item.link.label}
+                <ArrowRight aria-hidden="true" class="size-4" />
+              </Button>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 5. Process -->
+  <Section tone="ink" id="jak-to-dziala" aria-labelledby="proces-tytul" class="scroll-mt-20">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-5 text-canvas/70">Proces</p>
+          <h2 id="proces-tytul" class="text-3xl">{t('Jak przebiega realizacja')}</h2>
+        </div>
+        <p class="max-w-md text-lg text-canvas/75 lg:col-span-4 lg:col-start-9">
+          {t('Od pierwszej wiadomości do gotowej ściany – w czterech krokach. Szczegóły i terminy ustalamy indywidualnie.')}
+        </p>
+      </div>
+
+      <ol class="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:mt-20 lg:grid-cols-4" data-reveal>
+        {
+          steps.map((step, index) => (
+            <li class="border-t border-canvas/25 pt-6">
+              <span class="block text-3xl font-medium tracking-tighter text-canvas/45 tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-6 text-lg font-medium tracking-snug">{t(step.title)}</h3>
+              <p class="mt-3 text-canvas/75">{t(step.text)}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <!-- 6. The wall -->
+  <Section aria-labelledby="sciana-tytul">
+    <Container>
+      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+        <div class="lg:col-span-5">
+          <p class="eyebrow mb-5">Ściana</p>
+          <h2 id="sciana-tytul" class="text-2xl">{t('Każdą ścianę oceniamy indywidualnie')}</h2>
+        </div>
+        <div class="space-y-5 text-lg text-ink-soft lg:col-span-6 lg:col-start-7 lg:pt-10">
+          <p>
+            {t('Nie każda ściana i nie każda powierzchnia nadaje się do druku w ten sam sposób. Dlatego przydatność ściany sprawdzamy przed wyceną – i zanim cokolwiek wydrukujemy.')}
+          </p>
+          <p>
+            {t('Jeśli przed drukiem ściana będzie wymagała przygotowania, omówimy to na etapie wyceny.')}
+          </p>
+        </div>
+      </div>
+
+      <h3 class="eyebrow mt-16 lg:mt-24">O co zapytamy</h3>
+      <dl class="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {
+          wallQuestions.map((item) => (
+            <div class="border-t border-ink py-6">
+              <item.icon aria-hidden="true" class="size-6 text-ink" stroke-width={1.5} />
+              <dt class="mt-5 font-medium">{item.title}</dt>
+              <dd class="mt-2 text-ink-soft">{t(item.text)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Container>
+  </Section>
+
+  <!-- 7. Why -->
+  <Section tone="surface" aria-labelledby="dlaczego-tytul">
+    <Container>
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow mb-5">Dlaczego druk na ścianie</p>
+        <h2 id="dlaczego-tytul" class="text-3xl">{t('Obraz, który jest częścią wnętrza')}</h2>
+      </div>
+
+      <ul class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2 lg:mt-20" data-reveal>
+        {
+          reasons.map((reason, index) => (
+            <li class="grid grid-cols-[3.5rem_1fr] gap-4 sm:grid-cols-[5rem_1fr]">
+              <span class="text-2xl font-medium tracking-tighter text-stone tabular-nums" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-xl">{t(reason.title)}</h3>
+                <p class="mt-3 max-w-md text-ink-soft">{t(reason.text)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-14 max-w-xl text-ink-soft lg:mt-20">
+        {t('Czy druk ścienny sprawdzi się w Twoim przypadku, ocenimy wspólnie – po poznaniu ściany i pomysłu.')}
+      </p>
+    </Container>
+  </Section>
+
+  <!-- 8. FAQ -->
+  <Faq
+    id="pytania"
+    title="Najczęstsze pytania o druk ścienny"
+    lead="Nie ma tu Twojego pytania? Napisz – wyjaśnimy szczegóły."
+    items={faq}
+  />
+
+  <!-- 9. Closing call to action -->
+  <CtaBand
+    title="Opisz swoją ścianę. Zaczniemy od rozmowy."
+    text="Wystarczy kilka zdań o pomyśle, przybliżone wymiary i miejscowość. Na tej podstawie przygotujemy indywidualną wycenę."
+    primary={{ href: CONTACT_LINK.href, label: 'Poproś o wycenę' }}
+    {...(email ? { secondary: { href: `mailto:${email}`, label: 'Napisz e-mail' } } : {})}
+  />
+</BaseLayout>

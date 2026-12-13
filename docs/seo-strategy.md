@@ -772,6 +772,12 @@ posts, and claims you can't support.
 > **Phase B, C7 (built, not live):** `/kontakt/` with a PHP form –
 > see `docs/contact-form.md` for the home.pl setup and the privacy
 > information still needed.
+>
+> **Phase B (built, not live):** `/druk-scienny/` service page – title
+> "Druk ścienny – jak działa druk na ścianie | DrukujŚwiat", plain-HTML FAQ
+> (no FAQ schema), BreadcrumbList only. Technical claims (UV/ink, surfaces,
+> sizes, white ink, durability, preparation, lead times) are left out until
+> confirmed; images are labelled placeholders (`docs/homepage-images.md` §4–5).
 
 ### 🔴 Critical – before launch
 

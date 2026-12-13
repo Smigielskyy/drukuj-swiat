@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  Source of the two PLACEHOLDER images on /druk-scienny/.
+  Flat illustrations, deliberately labelled "PLACEHOLDER", to be replaced by
+  proper visualisations (see docs/homepage-images.md, section "Druk ścienny").
+  Render: open with ?img=hero (2400x1500) or ?img=detail (1800x2250) and
+  screenshot the #art element as JPG.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff}
+  #art{position:relative;overflow:hidden}
+  .tag{position:absolute;left:50%;transform:translateX(-50%);background:rgba(37,37,37,.82);color:#fff;
+       font:500 44px/1 'Instrument Sans',system-ui,sans-serif;padding:18px 34px;border-radius:8px;white-space:nowrap}
+  svg{display:block}
+</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+const which = new URLSearchParams(location.search).get('img') || 'hero';
+const art = document.getElementById('art');
+
+const hero = `
+<svg width="2400" height="1500" viewBox="0 0 2400 1500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="wall" cx="30%" cy="10%" r="90%">
+      <stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#ddd8cf"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9b9a0"/><stop offset="1" stop-color="#a8957a"/>
+    </linearGradient>
+    <clipPath id="printed"><rect x="0" y="0" width="1500" height="1500"/></clipPath>
+    <clipPath id="mural"><rect x="260" y="150" width="1880" height="960"/></clipPath>
+  </defs>
+  <rect width="2400" height="1500" fill="url(#wall)"/>
+  <rect y="1180" width="2400" height="320" fill="url(#floor)"/>
+  <rect y="1170" width="2400" height="14" fill="#efebe4"/>
+
+  <!-- layout outline of the whole mural (not yet printed part) -->
+  <g clip-path="url(#mural)" fill="none" stroke="#8d877c" stroke-width="4" stroke-dasharray="18 14">
+    <rect x="260" y="150" width="1880" height="960"/>
+    <circle cx="1720" cy="470" r="250"/>
+    <path d="M1180 1110 C1300 820 1560 700 1820 760 C2000 800 2100 900 2140 960"/>
+    <path d="M1400 1110 C1520 940 1720 900 1900 1110"/>
+    <path d="M320 330 C700 210 1100 260 1400 360 C1700 460 1950 380 2100 300"/>
+  </g>
+
+  <!-- printed part, left of the edge -->
+  <g clip-path="url(#printed)">
+    <g clip-path="url(#mural)">
+      <rect x="260" y="150" width="1880" height="960" fill="#efd9c4"/>
+      <circle cx="1720" cy="470" r="250" fill="#e0a548"/>
+      <path d="M260 700 C520 560 820 640 1000 760 C1200 890 1500 820 1820 760 C2000 730 2100 900 2140 960 L2140 1110 L260 1110Z" fill="#2f5f8f"/>
+      <path d="M260 860 C500 780 700 860 900 940 C1100 1020 1300 980 1400 1110 L260 1110Z" fill="#d1553a"/>
+      <path d="M520 1110 C560 900 680 760 820 700 C760 860 740 1000 760 1110Z" fill="#2e7a5c"/>
+      <path d="M760 1110 C820 930 940 830 1080 800 C1000 920 960 1020 960 1110Z" fill="#3f9471"/>
+      <circle cx="540" cy="420" r="110" fill="#de9ab7"/>
+      <path d="M320 330 C700 210 1100 260 1400 360 C1700 460 1950 380 2100 300" fill="none" stroke="#2b2b2b" stroke-width="10"/>
+    </g>
+  </g>
+  <!-- edge of the printed area -->
+  <rect x="1496" y="150" width="8" height="960" fill="#ffffff" opacity=".9"/>
+
+  <!-- low bench for scale -->
+  <rect x="300" y="1240" width="620" height="40" rx="6" fill="#2e2e2e"/>
+  <rect x="340" y="1280" width="22" height="80" fill="#2e2e2e"/>
+  <rect x="858" y="1280" width="22" height="80" fill="#2e2e2e"/>
+  <ellipse cx="610" cy="1372" rx="360" ry="22" fill="#8c7b63" opacity=".6"/>
+</svg>`;
+
+const detail = `
+<svg width="1800" height="2250" viewBox="0 0 1800 2250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3efe8"/><stop offset="1" stop-color="#e2dcd2"/>
+    </linearGradient>
+    <clipPath id="wallArea"><path d="M0 0 H1240 V2250 H0Z"/></clipPath>
+  </defs>
+  <rect width="1800" height="2250" fill="url(#w2)"/>
+  <!-- door frame on the right -->
+  <rect x="1240" y="0" width="560" height="2250" fill="#d9d2c6"/>
+  <rect x="1240" y="0" width="70" height="2250" fill="#f7f4ef"/>
+  <rect x="1310" y="0" width="490" height="2250" fill="#c8bfb1"/>
+
+  <!-- graphic printed on the wall, stopping at the frame and around the switch -->
+  <g clip-path="url(#wallArea)">
+    <path d="M-40 1500 C200 1180 520 1120 760 1260 C980 1390 1120 1300 1240 1180 V2250 H-40Z" fill="#2f5f8f"/>
+    <path d="M-40 1820 C260 1650 520 1700 760 1840 C960 1960 1120 1900 1240 1800 V2250 H-40Z" fill="#d1553a"/>
+    <path d="M160 1500 C140 1100 280 800 520 640 C460 960 430 1240 470 1500Z" fill="#2e7a5c"/>
+    <path d="M470 1500 C520 1160 700 940 960 860 C820 1080 740 1300 720 1500Z" fill="#3f9471"/>
+    <circle cx="880" cy="430" r="230" fill="#e0a548"/>
+    <circle cx="330" cy="330" r="96" fill="#de9ab7"/>
+  </g>
+  <!-- light switch, left unprinted with a margin -->
+  <rect x="1010" y="1030" width="170" height="170" rx="18" fill="#efebe4"/>
+  <rect x="1040" y="1060" width="110" height="110" rx="10" fill="#fbfaf8" stroke="#cfc8bc" stroke-width="3"/>
+  <rect x="1084" y="1084" width="22" height="62" rx="6" fill="#ddd6ca"/>
+  <!-- skirting -->
+  <rect y="2170" width="1240" height="80" fill="#f7f4ef"/>
+</svg>`;
+
+if (which === 'hero') {
+  art.style.cssText = 'width:2400px;height:1500px';
+  art.innerHTML = hero + '<div class="tag" style="top:1240px">PLACEHOLDER · service-hero-concept.jpg · do podmiany na wizualizację</div>';
+} else {
+  art.style.cssText = 'width:1800px;height:2250px';
+  art.innerHTML = detail + '<div class="tag" style="top:1560px">PLACEHOLDER · service-detail-concept.jpg · do podmiany</div>';
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Homepage conceptual images – specification
+# Conceptual images – specification (homepage and service page)
 
 The homepage uses **three conceptual (AI-generated) images**. They illustrate
 what direct-to-wall printing can look like. They are **not** DrukujŚwiat
@@ -81,3 +81,58 @@ rug, floor lamp, the wall behind the sofa covered with a large botanical mural
 printed directly on the wall – oversized leaves in greens with pink, ochre and
 terracotta flowers, soft warm daylight, portrait orientation, editorial
 interior photography, no text, no people."*
+
+---
+
+# Service page `/druk-scienny/` – images
+
+The service page (`src/pages/druk-scienny.astro`) uses **two new placeholders**
+made for it, and reuses `business-concept.jpg` and `home-concept.jpg` (§2 and
+§3 above) in the "Dla kogo" section. The rules above apply here too: they are
+visualisations only, always captioned, never portfolio material.
+
+The placeholders are flat illustrations with a visible `PLACEHOLDER` tag.
+Their source is `design/concepts/service-placeholders.html`. Replace each file
+**at the same path, with the same name**, then update the `alt` text in
+`src/pages/druk-scienny.astro` if the new image shows something different.
+
+**Do not show a printer or other equipment** until DrukujŚwiat confirms which
+device and technology it uses. The images must not suggest technical
+capabilities that have not been confirmed, such as printing on brick, glass,
+façades, very large heights or white ink.
+
+## 4. Service hero – `src/assets/images/concepts/service-hero-concept.jpg`
+
+| | |
+|---|---|
+| Size | **2400 × 1600 px** recommended (3:2), minimum **2000 × 1334 px**. JPG, sRGB |
+| Why | Shown up to 820 px wide on desktop (1640 px at 2×) and full container width on tablets (up to ~1440 px at 2×) |
+| Crops used | 4:3 (mobile), 3:2 (from 640 px). The 4:3 crop removes about 6 % on each side, so keep the subject inside the **central 85 % of the width** |
+| Subject | The idea of "a picture created on the wall itself". A calm, bright interior wall where a colourful mural is **partly finished**: one part complete, the rest shown only as a faint pencil or chalk outline of the design. No machine, no people. |
+| Alt (current) | Wizualizacja: ściana z abstrakcyjnym muralem w kolorach brzoskwiniowym, niebieskim, czerwonym i zielonym – lewa część jest już wydrukowana, prawa zaznaczona jedynie przerywanym konturem projektu. |
+
+Prompt idea: *"Photorealistic interior photograph, bright minimalist room
+with an off-white plaster wall and light oak floor; the wall shows a large
+vibrant abstract mural printed directly on the plaster, the left two thirds
+finished in terracotta, cobalt blue, saffron, pink and deep green, the right
+third only a faint thin pencil outline of the same shapes on the bare wall;
+low charcoal bench in front for scale, soft daylight, eye-level, editorial
+architecture photography, no people, no equipment, no text, no logos."*
+
+## 5. Service detail – `src/assets/images/concepts/service-detail-concept.jpg`
+
+| | |
+|---|---|
+| Size | **2000 × 2500 px** recommended (4:5 portrait), minimum **1800 × 2250 px**. JPG, sRGB |
+| Why | Shown up to 448 px wide on desktop (≈900 px at 2×) and full container width on tablets in a 3:2 crop (up to ~1440 px at 2×) |
+| Crops used | 4:3 (mobile), 3:2 (tablet), 4:5 (desktop). The 3:2 crop keeps only about the **central 50 % of the height**, focused at 40 % from the top: keep the switch and the edge of the graphic there |
+| Subject | A close-up showing that the graphic is planned around the wall: a colourful botanical or abstract print that runs up to a door frame and leaves a neat clear margin around a light switch. |
+| Alt (current) | Wizualizacja: fragment ściany z kolorową grafiką – żółtym i różowym kołem, zielonymi liśćmi i niebiesko-czerwonymi falami – doprowadzoną do framugi drzwi, z wolnym polem wokół włącznika światła. |
+
+Prompt idea: *"Photorealistic close-up interior photograph, portrait
+orientation, part of a smooth off-white wall next to a light oak door frame,
+a colourful graphic printed directly on the wall – large green leaves,
+saffron and pink circles, cobalt and terracotta waves – ending cleanly at
+the door frame and leaving a tidy unprinted margin around a white light
+switch, soft side daylight, editorial interior photography, no people, no
+text."*
