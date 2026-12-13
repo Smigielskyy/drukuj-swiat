@@ -32,10 +32,21 @@ $command = [
     '-S', $host, '-t', $root,
 ];
 $env = ['DRUKUJSWIAT_CONTACT_ENABLED' => '1', 'FAKE_SENDMAIL_DIR' => $captures, 'DRUKUJSWIAT_CONTACT_STORAGE' => $storage, 'PATH' => getenv('PATH')];
+// Windows: the server needs these to open network sockets and temp files.
+foreach (['SystemRoot', 'SYSTEMROOT', 'TEMP', 'TMP', 'WINDIR'] as $name) {
+    if (getenv($name) !== false) {
+        $env[$name] = getenv($name);
+    }
+}
 $server = proc_open($command, [0 => ['pipe', 'r'], 1 => ['file', $tmp . '/server.log', 'a'], 2 => ['file', $tmp . '/server.log', 'a']], $pipes, null, $env);
 register_shutdown_function(static function () use ($server, $tmp): void {
     proc_terminate($server);
-    exec('rm -rf ' . escapeshellarg($tmp));
+    // Portable recursive delete (no shell `rm`, so it also works on Windows).
+    $items = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tmp, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($items as $item) {
+        $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
+    }
+    @rmdir($tmp);
 });
 for ($i = 0; $i < 50 && @fsockopen('127.0.0.1', $port) === false; $i++) {
     usleep(100000);
