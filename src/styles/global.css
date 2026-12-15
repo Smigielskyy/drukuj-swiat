@@ -251,4 +251,46 @@
       translate: 0 1.5rem;
     }
   }
+
+  /*
+   * Homepage hero: the mural is "printed" onto the wall once, left to right.
+   * A blank-wall overlay led by a thin CMYK edge slides off to the right.
+   * Pure CSS, no JavaScript; only `translate` is animated (compositor-only),
+   * the image itself paints and loads as usual. Without animation support or
+   * with reduced motion the overlay simply stays off-frame.
+   */
+  .print-reveal {
+    position: relative;
+  }
+
+  .print-reveal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    translate: 101% 0;
+    background: linear-gradient(
+      to right,
+      var(--color-print-c) 0 3px,
+      var(--color-print-m) 3px 6px,
+      var(--color-print-y) 6px 9px,
+      var(--color-print-k) 9px 12px,
+      var(--color-mist) 12px
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .print-reveal::after {
+      animation: print-pass 1.5s cubic-bezier(0.45, 0, 0.25, 1) 0.15s backwards;
+    }
+  }
+
+  @keyframes print-pass {
+    from {
+      translate: -12px 0;
+    }
+    to {
+      translate: 101% 0;
+    }
+  }
 }

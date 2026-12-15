@@ -60,7 +60,7 @@ const heroSizes = mobileHero ? '100vw' : '(min-width: 640px) 100vw, 200vw';
     src={CONCEPTS.hero.src}
     alt={CONCEPTS.hero.alt}
     {...(CONCEPTS.hero.position ? { position: CONCEPTS.hero.position } : {})}
-    frameClass="w-full aspect-4/5 sm:aspect-3/2 lg:aspect-21/9 lg:max-h-[min(75svh,44rem)]"
+    frameClass="print-reveal w-full aspect-4/5 sm:aspect-3/2 lg:aspect-21/9 lg:max-h-[min(75svh,44rem)]"
     sizes={heroSizes}
     widths={[640, 960, 1280, 1600, 2000, 2400, 3200, 3840]}
     priority

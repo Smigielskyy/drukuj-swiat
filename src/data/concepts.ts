@@ -44,8 +44,9 @@ export const CONCEPTS = {
   /** Home "Dla firm", /druk-scienny/ "Dla kogo", /dla-firm/ identity section. */
   business: {
     src: business,
-    alt: 'Wizualizacja: recepcja z ciemnym kontuarem i dużą geometryczną grafiką w pasy w kolorach niebieskim, turkusowym, żółtym i pomarańczowym na ścianie.',
-    status: 'placeholder',
+    alt: 'Wizualizacja: jasna recepcja biura z kamiennym kontuarem, na białej ścianie za nim duże logo przykładowej marki NOVA – granatowy znak z turkusowym kołem i pomarańczowym półkolem nad napisem.',
+    // 1344 × 768 px, below the final size: replace with a larger file when available.
+    status: 'preview',
   },
   /** Home "Dla domu", /druk-scienny/ "Dla kogo", /dla-domu/ style section. */
   home: {
@@ -65,8 +66,9 @@ export const CONCEPTS = {
   },
   businessHero: {
     src: businessHero,
-    alt: 'Wizualizacja: sala spotkań z drewnianym stołem i dwoma krzesłami, za nimi ściana z dużą grafiką w stylu identyfikacji marki – okrągły znak i szerokie fale w kolorach morskim, koralowym i żółtym.',
-    status: 'placeholder',
+    alt: 'Wizualizacja: przestronne, jasne wnętrze z oświetleniem szynowym, na całej ścianie abstrakcyjny mural z falistych plam w kolorach kobaltu, granatu, morskiej zieleni, musztardy, terakoty i beżu.',
+    // 1344 × 768 px, below the final size: replace with a larger file when available.
+    status: 'preview',
   },
   businessVenue: {
     src: businessVenue,
@@ -75,13 +77,15 @@ export const CONCEPTS = {
   },
   homeHero: {
     src: homeHero,
-    alt: 'Wizualizacja: sypialnia z łóżkiem i nocną lampką, na ścianie za łóżkiem ciepły mural z łukami w kolorach terakoty, musztardy i szałwii oraz zielonymi liśćmi.',
-    status: 'placeholder',
+    alt: 'Wizualizacja: ściana w jasnym pokoju pokryta abstrakcyjnym muralem z pionowych pasów i miękkich łuków w odcieniach kobaltu, turkusu, granatu, pomarańczu i brzoskwini.',
+    // 1376 × 768 px, below the final size: replace with a larger file when available.
+    status: 'preview',
   },
   homeKids: {
     src: homeKids,
-    alt: 'Wizualizacja: pokój dziecięcy z niskim łóżkiem i szafką, na ścianie pastelowy krajobraz – zielone wzgórza, choinki, żółte słońce, chmury i czerwony balon.',
-    status: 'placeholder',
+    alt: 'Wizualizacja: pokój dziecięcy z fotelikiem i pufą, na całej ścianie ilustracja leśnej polany – lis, sarny i zajączek wśród muchomorów, paproci i drzew, z gwiazdkami i ptakami między gałęziami.',
+    // 896 × 1152 px, below the final size: replace with a larger file when available.
+    status: 'preview',
   },
 } as const satisfies Record<string, ConceptImage>;
 

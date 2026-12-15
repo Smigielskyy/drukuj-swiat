@@ -133,14 +133,14 @@ image:
 |---|---|---|
 | Home hero | `hero-concept.jpg` (final 3840 × 2400) | preview (1586 × 992) |
 | Home hero, phones (optional) | `hero-concept-mobile.jpg` (1600 × 2000) | not supplied |
-| Home / service / business | `business-concept.jpg` | placeholder |
+| Home / service / business | `business-concept.jpg` | preview (1344 × 768) |
 | Home / service / residential | `home-concept.jpg` | placeholder |
 | `/druk-scienny/` hero | `service-hero-concept.jpg` | placeholder |
 | `/druk-scienny/` detail | `service-detail-concept.jpg` | placeholder |
-| `/dla-firm/` hero | `business-hero-concept.jpg` | placeholder |
+| `/dla-firm/` hero | `business-hero-concept.jpg` | preview (1344 × 768) |
 | `/dla-firm/` venues | `business-venue-concept.jpg` | placeholder |
-| `/dla-domu/` hero | `home-hero-concept.jpg` | placeholder |
-| `/dla-domu/` children's rooms | `home-kids-concept.jpg` | placeholder |
+| `/dla-domu/` hero | `home-hero-concept.jpg` | preview (1376 × 768) |
+| `/dla-domu/` children's rooms | `home-kids-concept.jpg` | preview (896 × 1152) |
 
 These are concept visualisations only; they are never used in the portfolio.
 New portfolio projects are added as described in `docs/image-guidelines.md`.
@@ -154,7 +154,8 @@ Do them in this order, on this branch or a copy of it, after sections 2–4.
    2. Remove it from `UNPUBLISHED` in `src/data/pages.ts`.
    3. Set `CONTACT_FORM.privacyNotice` in `src/data/contact.ts`.
 2. **Images.** All slots in `src/data/concepts.ts` have `status: 'final'`.
-   `'preview'` is accepted by the build, but the hero should be final.
+   `'preview'` is accepted by the build, but previews are below the
+   recommended size and look soft on large, high-density screens.
 3. **Local checks:**
 
    ```bash

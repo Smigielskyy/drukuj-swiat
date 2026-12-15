@@ -11,7 +11,16 @@ the slot sizes and crops listed there remain valid. General rules:
 |---|---|---|---|
 | Home hero | `hero-concept.jpg` | 1586 × 992 | **Temporary preview** of the approved composition. It does **not** meet the final 3840 × 2400 size (soft on large high-density screens). Replace at the same path. |
 | Home hero, phones | `hero-concept-mobile.jpg` | – | Optional, not supplied (phones show the centre crop of the hero). |
-| Remaining eight | see §1 | placeholders | Waiting for final images |
+| Home / service / business | `business-concept.jpg` | 1344 × 768 | **Preview**: reception wall with a sample logo ("NOVA", a made-up brand). Below the minimum size. |
+| `/dla-firm/` hero | `business-hero-concept.jpg` | 1344 × 768 | **Preview**: full-wall abstract mural in a bright, empty commercial space. Below the minimum size. |
+| `/dla-domu/` hero | `home-hero-concept.jpg` | 1376 × 768 | **Preview**: full-wall abstract mural (converted from the supplied PNG to JPEG, no resizing). Below the minimum size. |
+| `/dla-domu/` children's rooms | `home-kids-concept.jpg` | 896 × 1152 | **Preview**: forest-animal mural in a child's room. Below the minimum size. |
+| Home / service / residential | `home-concept.jpg` | placeholder | Waiting for an image |
+| `/druk-scienny/` hero | `service-hero-concept.jpg` | placeholder | Waiting for an image |
+| `/druk-scienny/` detail | `service-detail-concept.jpg` | placeholder | Waiting for an image |
+| `/dla-firm/` venues | `business-venue-concept.jpg` | placeholder | Waiting for an image |
+
+The previews are AI visualisations supplied in December 2026; none of them was upscaled. A second forest-animal image was supplied but is not used: it is near-identical to the children's-room image, and both would appear on `/dla-domu/`. It stays in `src/assets/images/concepts/` (not imported, so it is not built).
 
 Each slot's `status` in `src/data/concepts.ts` (`placeholder` / `preview` / `final`) is the switch: an approved production build stops with an error while any slot is still `placeholder`, so a placeholder image cannot reach the live site.
 
