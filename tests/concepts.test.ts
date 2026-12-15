@@ -10,27 +10,35 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('../src/data/concepts.ts', import.meta.url), 'utf8');
 const files = [...source.matchAll(/from '@\/assets\/images\/concepts\/([^']+)'/g)].map((m) => m[1] ?? '');
-const alts = [...source.matchAll(/alt: '([^']+)'/g)].map((m) => m[1] ?? '');
+const slotBlocks = [...source.matchAll(/^  (\w+): \{\n([\s\S]*?)^  \},$/gm)].map((m) => ({ slot: m[1] ?? '', body: m[2] ?? '' }));
+// Literal alt texts: in slots and in the shared ALT table (one text per picture).
+const alts = [...source.matchAll(/^\s+(?:alt|\w+): '(Wizualizacja: [^']+)'/gm)].map((m) => m[1] ?? '');
 
-test('concepts: every slot file exists in src/assets/images/concepts/', () => {
-  assert.equal(files.length, 9);
+test('concepts: every imported file exists in src/assets/images/concepts/', () => {
+  assert.ok(files.length > 0);
   for (const file of files) {
     assert.ok(existsSync(new URL(`../src/assets/images/concepts/${file}`, import.meta.url)), file);
     assert.match(file, /-concept\.jpg$/, `${file} keeps the concept naming`);
   }
 });
 
-test('concepts: alt texts are unique and say they are visualisations', () => {
-  assert.equal(alts.length, files.length);
+test('concepts: one alt text per picture, each marked as a visualisation', () => {
+  assert.equal(alts.length, files.length, 'every imported picture has exactly one alt text');
   assert.equal(new Set(alts).size, alts.length);
-  for (const alt of alts) assert.ok(alt.startsWith('Wizualizacja: '), alt);
+  for (const block of slotBlocks) assert.match(block.body, /alt: (?:'Wizualizacja: |ALT\.\w+,)/, block.slot);
 });
 
-test('concepts: every slot has a status; labelled placeholders are marked', () => {
-  const statuses = [...source.matchAll(/^\s+status: '(\w+)',$/gm)].map((m) => m[1]);
-  assert.equal(statuses.length, files.length);
-  for (const status of statuses) assert.ok(['placeholder', 'preview', 'final'].includes(status ?? ''), status);
-  assert.match(source, /if \(INDEXABLE && placeholders\.length > 0\)/, 'production guard present');
+test('concepts: all nine slots have a status; stand-ins say what they still need', () => {
+  assert.deepEqual(
+    slotBlocks.map((block) => block.slot).sort(),
+    ['business', 'businessHero', 'businessVenue', 'hero', 'home', 'homeHero', 'homeKids', 'serviceDetail', 'serviceHero'],
+  );
+  for (const { slot, body } of slotBlocks) {
+    const status = /^\s+status: '([\w-]+)',$/m.exec(body)?.[1];
+    assert.ok(['final', 'preview', 'stand-in'].includes(status ?? ''), `${slot}: ${status}`);
+    assert.equal(/^\s+needed: '/m.test(body), status === 'stand-in', `${slot}: \`needed\` only and always on stand-ins`);
+  }
+  assert.doesNotMatch(source, /placeholder/i, 'no labelled placeholders left');
 });
 
 test('concepts: pages use the registry, not direct concept imports', () => {

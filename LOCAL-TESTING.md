@@ -257,8 +257,8 @@ wiadomość”** z poprawnie wypełnionymi polami pojawi się komunikat:
 > bezpośrednio na kontakt@drukujswiat.pl.*
 
 To **oczekiwane** zachowanie lokalnie – nie jest to błąd strony.
-Pod formularzem widać też ramkę *„[do uzupełnienia: informacja
-o przetwarzaniu danych osobowych (RODO)]”* – to celowy znacznik brakującej treści.
+Informacja o przetwarzaniu danych (RODO) pojawi się pod formularzem dopiero
+po jej uzupełnieniu (zob. `docs/contact-form.md`).
 
 ### Opcjonalnie: test z prawdziwym PHP
 

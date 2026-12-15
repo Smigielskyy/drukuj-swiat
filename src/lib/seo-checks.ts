@@ -33,6 +33,11 @@ export interface PageInfo {
   links: string[];
   /** All id attributes, for same-page #fragment links. */
   ids: string[];
+  /**
+   * Files the page loads: src and srcset of images, sources and scripts, and
+   * href of stylesheets, icons, preloads and the manifest.
+   */
+  assets: string[];
 }
 
 /** Recommended limits, in characters (Google truncates by pixel width). */
@@ -97,7 +102,41 @@ export function parsePage(html: string, path: string): PageInfo {
       ...[...html.matchAll(/<form\s[^>]*>/gi)].flatMap(([tag]) => attr(tag, 'action') ?? []),
     ],
     ids: [...html.matchAll(/\sid="([^"]+)"/gi)].flatMap((match) => match[1] ?? []),
+    assets: [
+      ...[...html.matchAll(/<(?:img|source|script)\s[^>]*>/gi)].flatMap(([tag]) => [
+        ...[attr(tag, 'src') ?? ''].filter(Boolean),
+        ...(attr(tag, 'srcset') ?? '')
+          .split(',')
+          .map((candidate) => candidate.trim().split(/\s+/)[0] ?? '')
+          .filter(Boolean),
+      ]),
+      ...[...html.matchAll(/<link\s[^>]*>/gi)]
+        .filter(([tag]) => /\srel="(?:stylesheet|icon|apple-touch-icon|preload|modulepreload|manifest)"/i.test(tag))
+        .flatMap(([tag]) => attr(tag, 'href') ?? []),
+    ],
   };
+}
+
+/**
+ * Every file a page loads must exist in the build: a missing or renamed image,
+ * stylesheet, script or icon fails the check. External URLs are not checked;
+ * absolute URLs on the site's own domain are.
+ */
+export function checkAssets(pages: readonly PageInfo[], builtFiles: ReadonlySet<string>, siteUrl: string): Finding[] {
+  const findings: Finding[] = [];
+  const origin = new URL(siteUrl).origin;
+  for (const page of pages) {
+    for (const ref of new Set(page.assets)) {
+      if (/^data:/i.test(ref)) continue;
+      const url = new URL(ref, new URL(page.path, origin));
+      if (url.origin !== origin) continue;
+      const path = decodeURIComponent(url.pathname);
+      if (!builtFiles.has(path)) {
+        findings.push({ level: 'error', rule: 'missing-asset', message: `${page.path}: "${ref}" is not in the build` });
+      }
+    }
+  }
+  return findings;
 }
 
 /** Titles and descriptions of content pages: present, within limits, unique. */

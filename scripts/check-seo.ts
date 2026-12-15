@@ -8,6 +8,7 @@
  *     and wrong canonicals on content pages,
  *   - broken internal links and #fragment links,
  *   - a missing or broken social sharing image (og:image / twitter:image),
+ *   - missing assets: images (src/srcset), scripts, stylesheets, icons,
  *   - built pages missing from the page registry.
  * Only reports (does not fail): links to registered pages not built yet.
  *
@@ -21,6 +22,7 @@ import { INDEXING_MODE, robotsTxt } from '../src/config/indexing.ts';
 import { isRegisteredPath } from '../src/data/pages.ts';
 import { SITE } from '../src/data/site.ts';
 import {
+  checkAssets,
   checkIndexing,
   checkLinks,
   checkMetadata,
@@ -70,6 +72,7 @@ const findings: Finding[] = [
   }),
   ...checkRegistry(builtPages, isRegisteredPath, UTILITY_PAGES),
   ...checkMetadata(contentPages, SITE.url),
+  ...checkAssets(pages, builtFiles, SITE.url),
   ...checkLinks(pages, { builtPages, builtFiles, isPlanned: isRegisteredPath, siteUrl: SITE.url }),
   ...checkSocialImages(pages, {
     builtFiles,

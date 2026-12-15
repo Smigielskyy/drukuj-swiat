@@ -50,14 +50,16 @@ Related documents:
   - Visitors get a clear "not active yet, write to kontakt@drukujswiat.pl" message.
   - The typed text stays in the form so it can be copied.
 - [x] Missing privacy information:
-  - shown as a visible "do uzupełnienia" marker;
+  - nothing is shown under the form until it is supplied (the form is off);
   - a production build stops until it is filled in.
 
 **Images**
 - [x] Image slots:
   - all nine concept images have one file and one alt text each (`src/data/concepts.ts`);
   - fixed frame ratios;
-  - a production build stops while any slot is still a placeholder.
+  - no labelled placeholders: four slots temporarily show other concept images
+    (stand-ins), with no picture repeated on a page;
+  - a missing file or broken image reference fails the build.
 
 **Hosting preparation**
 - [x] `.htaccess`, containing only the custom 404 page.
@@ -124,9 +126,10 @@ Follow `docs/deployment-home-pl.md`:
 See `docs/visual-assets.md` §2 for the sizes and §6 for the steps. For each
 image:
 
-1. Put the file at the same path in `src/assets/images/concepts/`.
-2. Update `alt` in `src/data/concepts.ts`, and `position` if needed.
-3. Set `status: 'final'`.
+1. Put the file in `src/assets/images/concepts/` under the slot's file name.
+2. In `src/data/concepts.ts`, point the slot at it (stand-ins: import it, set
+   `src`, delete `needed`), update `alt`, and `position` if needed.
+3. Set `status: 'final'`, or `'preview'` if it is below the recommended size.
 4. Run `npm run check:image -- <slot> <file>` (see §6 there) and `npm run build`.
 
 | Slot | File | Status now |
@@ -134,11 +137,11 @@ image:
 | Home hero | `hero-concept.jpg` (final 3840 × 2400) | preview (1586 × 992) |
 | Home hero, phones (optional) | `hero-concept-mobile.jpg` (1600 × 2000) | not supplied |
 | Home / service / business | `business-concept.jpg` | preview (1344 × 768) |
-| Home / service / residential | `home-concept.jpg` | placeholder |
-| `/druk-scienny/` hero | `service-hero-concept.jpg` | placeholder |
-| `/druk-scienny/` detail | `service-detail-concept.jpg` | placeholder |
+| Home / service / residential | `home-concept.jpg` | stand-in (living room or bedroom, 4:5) |
+| `/druk-scienny/` hero | `service-hero-concept.jpg` | stand-in (wall being printed or just printed, 3:2) |
+| `/druk-scienny/` detail | `service-detail-concept.jpg` | stand-in (print around a door, window or switch, 4:5) |
 | `/dla-firm/` hero | `business-hero-concept.jpg` | preview (1344 × 768) |
-| `/dla-firm/` venues | `business-venue-concept.jpg` | placeholder |
+| `/dla-firm/` venues | `business-venue-concept.jpg` | stand-in (café or shop, 4:5) |
 | `/dla-domu/` hero | `home-hero-concept.jpg` | preview (1376 × 768) |
 | `/dla-domu/` children's rooms | `home-kids-concept.jpg` | preview (896 × 1152) |
 
@@ -153,9 +156,10 @@ Do them in this order, on this branch or a copy of it, after sections 2–4.
    1. Add the `/polityka-prywatnosci/` page with your text.
    2. Remove it from `UNPUBLISHED` in `src/data/pages.ts`.
    3. Set `CONTACT_FORM.privacyNotice` in `src/data/contact.ts`.
-2. **Images.** All slots in `src/data/concepts.ts` have `status: 'final'`.
-   `'preview'` is accepted by the build, but previews are below the
-   recommended size and look soft on large, high-density screens.
+2. **Images (recommended, not enforced).** Ideally every slot in
+   `src/data/concepts.ts` is `'final'`. The build accepts `'preview'` and
+   `'stand-in'` (and lists them), but previews are below the recommended size
+   and stand-ins repeat images across pages.
 3. **Local checks:**
 
    ```bash
@@ -184,8 +188,8 @@ Do them in this order, on this branch or a copy of it, after sections 2–4.
    $env:SITE_INDEXING="production"; npm run build; Remove-Item Env:SITE_INDEXING
    ```
 
-   The build stops if the privacy notice, the privacy page or any image is
-   still missing.
+   The build stops if the privacy notice or the privacy page is still
+   missing, or if any image file or image reference is broken.
 6. **Check `dist/`:**
    - pages contain `<meta name="robots" content="index, follow, …">`;
    - `robots.txt` has `Allow: /` and the sitemap line;

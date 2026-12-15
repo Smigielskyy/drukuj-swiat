@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  checkAssets,
   checkIndexing,
   checkLinks,
   checkMetadata,
@@ -30,6 +31,7 @@ function page(path: string, overrides: Partial<PageInfo> = {}): PageInfo {
     twitterImage: `${SITE}/og/obraz.png`,
     links: [],
     ids: [],
+    assets: [],
     ...overrides,
   };
 }
@@ -223,4 +225,29 @@ test('social images: must exist in the build, match Twitter and declare the real
   assert.match(messages[3] ?? '', /^\/d\/: og:image is not on https:\/\/drukujswiat\.pl/);
   assert.match(messages[4] ?? '', /^\/e\/: og:image \/og\/brak\.png is not in the build/);
   assert.match(messages[5] ?? '', /^\/f\/: og:image is 1200×630, but declared as 1000×630/);
+});
+
+test('assets: parsePage collects img, srcset, script, stylesheet and icon references', () => {
+  const html =
+    '<link rel="stylesheet" href="/_astro/a.css"><link rel="icon" href="/favicon.svg"><link rel="canonical" href="/x/">' +
+    '<script type="module" src="/_astro/m.js"></script><img src="/_astro/i.jpg" srcset="/_astro/i-480.jpg 480w, /_astro/i-960.jpg 960w">' +
+    '<source srcset="/_astro/i.avif 1x" type="image/avif"><img src="data:image/gif;base64,R0lGOD">';
+  assert.deepEqual(parsePage(html, '/').assets.sort(), [
+    '/_astro/a.css',
+    '/_astro/i-480.jpg',
+    '/_astro/i-960.jpg',
+    '/_astro/i.avif',
+    '/_astro/i.jpg',
+    '/_astro/m.js',
+    '/favicon.svg',
+    'data:image/gif;base64,R0lGOD',
+  ]);
+});
+
+test('assets: missing local files fail; external and data URLs are ignored', () => {
+  const built = new Set(['/_astro/i.jpg', '/favicon.svg']);
+  const ok = page('/a/', { assets: ['/_astro/i.jpg', `${SITE}/favicon.svg`, 'https://cdn.example.com/x.js', 'data:image/png;base64,AA'] });
+  assert.deepEqual(checkAssets([ok], built, SITE), []);
+  const broken = page('/b/', { assets: ['/_astro/missing.jpg', '../favicon.svg', 'brak.png'] });
+  assert.deepEqual(rules(checkAssets([broken], built, SITE)), ['missing-asset', 'missing-asset']);
 });

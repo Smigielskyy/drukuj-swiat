@@ -147,8 +147,8 @@ What happens with it:
   (already in the page registry; the page file itself does not exist yet).
   The links under the form and in the footer appear automatically once the
   page is removed from `UNPUBLISHED` in `src/data/pages.ts`.
-- Until both exist, the page shows a visible "[do uzupełnienia …]"
-  placeholder, and an approved production build **stops with an error**.
+- Until both exist, nothing is shown under the form (the form is switched
+  off), and an approved production build **stops with an error**.
 - Then switch the endpoint on: `'enabled' => true` in `api/kontakt-config.php`.
 - No consent checkbox is used: consent is not the legal basis here, and a
   checkbox would not replace the information obligation.

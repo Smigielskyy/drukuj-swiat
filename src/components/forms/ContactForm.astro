@@ -14,7 +14,6 @@
  * body in public/api/kontakt-lib.php, and render it below.
  */
 import { CircleAlert, ArrowRight, LoaderCircle } from '@lucide/astro';
-import Placeholder from '@/components/ui/Placeholder.astro';
 import { CONTACT_EMAIL, CONTACT_FORM, CONTACT_RESULTS } from '@/data/contact';
 import { PAGES, isPublished } from '@/data/pages';
 import { CONTACT_LIMITS } from '@/lib/contact-validation';
@@ -137,18 +136,27 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
       </button>
     </div>
 
-    <p class="mt-6 max-w-md text-xs text-ink-soft" data-privacy-notice>
-      {CONTACT_FORM.privacyNotice ? t(CONTACT_FORM.privacyNotice) : <Placeholder label="informacja o przetwarzaniu danych osobowych (RODO)" />}
-      {
-        // Linked only once the policy page is published (src/data/pages.ts).
-        isPublished(PAGES.privacy) && (
-          <>
-            {' '}
-            <a href={PAGES.privacy.href} class="link">Polityka prywatności</a>
-          </>
-        )
-      }
-    </p>
+    {
+      /*
+       * The privacy notice is still to be supplied (docs/contact-form.md §4).
+       * Until then nothing is shown here – the form is switched off on the
+       * server – and an approved production build stops (src/pages/kontakt.astro).
+       */
+      (CONTACT_FORM.privacyNotice || isPublished(PAGES.privacy)) && (
+        <p class="mt-6 max-w-md text-xs text-ink-soft" data-privacy-notice>
+          {CONTACT_FORM.privacyNotice && t(CONTACT_FORM.privacyNotice)}
+          {
+            // Linked only once the policy page is published (src/data/pages.ts).
+            isPublished(PAGES.privacy) && (
+              <>
+                {' '}
+                <a href={PAGES.privacy.href} class="link">Polityka prywatności</a>
+              </>
+            )
+          }
+        </p>
+      )
+    }
 
     <p class="sr-only" role="status" data-contact-status></p>
   </form>

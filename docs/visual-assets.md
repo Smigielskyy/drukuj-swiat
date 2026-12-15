@@ -15,14 +15,16 @@ the slot sizes and crops listed there remain valid. General rules:
 | `/dla-firm/` hero | `business-hero-concept.jpg` | 1344 × 768 | **Preview**: full-wall abstract mural in a bright, empty commercial space. Below the minimum size. |
 | `/dla-domu/` hero | `home-hero-concept.jpg` | 1376 × 768 | **Preview**: full-wall abstract mural (converted from the supplied PNG to JPEG, no resizing). Below the minimum size. |
 | `/dla-domu/` children's rooms | `home-kids-concept.jpg` | 896 × 1152 | **Preview**: forest-animal mural in a child's room. Below the minimum size. |
-| Home / service / residential | `home-concept.jpg` | placeholder | Waiting for an image |
-| `/druk-scienny/` hero | `service-hero-concept.jpg` | placeholder | Waiting for an image |
-| `/druk-scienny/` detail | `service-detail-concept.jpg` | placeholder | Waiting for an image |
-| `/dla-firm/` venues | `business-venue-concept.jpg` | placeholder | Waiting for an image |
+| Home / service / residential (`home`) | – (needs `home-concept.jpg`) | shows `business-hero-concept.jpg` | **Stand-in.** Needed: a living room or bedroom with a large residential wall print (4:5). |
+| `/druk-scienny/` hero (`serviceHero`) | – (needs `service-hero-concept.jpg`) | shows `home-hero-concept.jpg` | **Stand-in.** Needed: a wall being printed or just printed, the print clearly on the wall surface (3:2). |
+| `/druk-scienny/` detail (`serviceDetail`) | – (needs `service-detail-concept.jpg`) | shows `forest-mural-concept.jpg` | **Stand-in.** Needed: a print fitted around a door frame, window or light switch (4:5, safe for 4:3 and 3:2). |
+| `/dla-firm/` venues (`businessVenue`) | – (needs `business-venue-concept.jpg`) | shows `hero-concept.jpg` | **Stand-in.** Needed: a café, restaurant or shop with a large wall print behind a counter or seating (4:5). |
 
-The previews are AI visualisations supplied in December 2026; none of them was upscaled. A second forest-animal image was supplied but is not used: it is near-identical to the children's-room image, and both would appear on `/dla-domu/`. It stays in `src/assets/images/concepts/` (not imported, so it is not built).
+The previews are AI visualisations supplied in December 2026; none of them was upscaled. The second forest-animal image (`forest-mural-concept.jpg`) stands in for the `/druk-scienny/` detail, a page that does not show the children's-room image.
 
-Each slot's `status` in `src/data/concepts.ts` (`placeholder` / `preview` / `final`) is the switch: an approved production build stops with an error while any slot is still `placeholder`, so a placeholder image cannot reach the live site.
+**Stand-ins** show another concept image until a slot gets its own picture. They are chosen so that no page shows the same picture twice. The labelled "PLACEHOLDER" drawings used before were removed (they remain in git history).
+
+Each slot's `status` in `src/data/concepts.ts` (`final` / `preview` / `stand-in`) is internal bookkeeping and is never shown on the site. None of them blocks a production build: an approved production build only lists the slots that are not final. What does fail the build is a missing file (an unresolved import) or any broken image reference in the built pages (`missing-asset` in the SEO check).
 
 ## 1. Inventory
 
@@ -199,8 +201,7 @@ Before an image goes live, check it at full size for:
 - that the artwork reads as printed *on* the wall (no seams, frame or sheen);
 - that the focal content sits inside the safe areas.
 
-Then the images replace the placeholders **at the same paths** (the
-placeholders stay in git history). The `alt` texts in the pages are rewritten
+Then the images go into their slots (§6). The `alt` texts in the pages are rewritten
 to describe the new pictures, the "Wizualizacja koncepcyjna…" captions stay,
 and the site is rebuilt and checked for sharpness, page weight and layout at all
 widths.
@@ -216,11 +217,15 @@ frame has a fixed aspect ratio, so a new file never changes the layout.
    `businessHero`, `businessVenue`, `homeHero`, `homeKids`). It checks format, size,
    ratio and sRGB and writes centred crop previews. Then look at the image at 100 %:
    no text, logos or watermarks; no AI artefacts; no wallpaper seams.
-2. Save it as JPG (sRGB, quality 90–95, not upscaled by us) **at the existing path**
-   in `src/assets/images/concepts/`, under the same file name.
-3. In `src/data/concepts.ts`, rewrite the slot's `alt` (starting with "Wizualizacja:"),
-   set `position` if the subject is off-centre, and set `status: 'final'`
-   (an approved production build refuses to run while any slot is `'placeholder'`).
+2. Save it as JPG (sRGB, quality 90–95, not upscaled by us) in
+   `src/assets/images/concepts/` under the slot's file name (§2). For a slot that
+   already has its own file, overwrite it; for a stand-in slot, add the file.
+3. In `src/data/concepts.ts`:
+   - for a stand-in slot, import the new file and point the slot's `src` at it,
+     and delete `needed`;
+   - write the slot's `alt` (starting with "Wizualizacja:");
+   - set `position` if the subject is off-centre;
+   - set `status`: `'final'` if it meets the recommended size, otherwise `'preview'`.
 4. `npm run build` (type check, SEO check) and `npm test`.
 5. Check each page where the slot appears (§1) at 375, 768, 1440 and 2560 px:
    crop, sharpness and the caption „Wizualizacja koncepcyjna…”.
