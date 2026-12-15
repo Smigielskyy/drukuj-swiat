@@ -148,8 +148,10 @@ must be informed **when the data is collected**.
   (`src/pages/polityka-prywatnosci.astro`), built from the confirmed facts:
   controller Daniel Śmigielski, a natural person running unregistered
   activity under the DrukujŚwiat brand; contact `kontakt@drukujswiat.pl`;
-  the form fields; up to 12 months' retention of ordinary enquiries; hosting
-  at home.pl; no cookies, analytics or third-party content. The controller's
+  the form fields; up to 12 months' retention of ordinary enquiries; site
+  and mailbox hosted by home.pl, the mailbox used through home.pl webmail
+  with no forwarding to another provider; no cookies, analytics or
+  third-party content. No other email provider is named as a processor. The controller's
   name is shown on that page only.
 - It is published on staging, so the links in the footer and under the form
   are live.
@@ -172,9 +174,11 @@ and a production build stops while any is left:
    claims).
 6. Retention of home.pl's server access logs (ask home.pl or check the
    hosting contract and its data processing agreement).
-7. Mailbox provider of `kontakt@drukujswiat.pl` and any forwarding, e.g. to
-   Gmail.
-8. Whether any data leaves the EEA (depends on 7).
+7. home.pl's data processing agreement (umowa powierzenia) and its list of
+   subprocessors – to be checked.
+8. Whether home.pl or its subprocessors transfer data outside the EEA, and on
+   what basis. The policy deliberately does not say "no transfers" until 7 is
+   checked.
 9. Final list of rights, once the legal bases are fixed (portability and
    objection depend on them).
 

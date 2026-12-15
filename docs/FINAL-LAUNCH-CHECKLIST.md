@@ -103,8 +103,10 @@ Ideally have the final text checked by a person qualified in data protection.
    (c), (f)).
 5. Retention for orders, accounting and claims.
 6. Retention of home.pl's server access logs.
-7. Mailbox provider of `kontakt@drukujswiat.pl` and any forwarding.
-8. Whether any data leaves the EEA.
+7. home.pl's data processing agreement and list of subprocessors (the
+   mailbox is confirmed as hosted by home.pl, used through webmail, with no
+   forwarding).
+8. Whether home.pl or its subprocessors transfer data outside the EEA.
 9. Final list of rights (depends on 4).
 
 Also confirm the short notice under the form (`src/data/contact.ts`) and that

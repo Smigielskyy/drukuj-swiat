@@ -13,6 +13,11 @@
  * the sending time to the e-mail and keeps only a one-way hash of the IP
  * address with send times, for at most 24 hours, to limit spam.
  *
+ * Confirmed later: the mailbox is hosted by home.pl and used through home.pl
+ * webmail, with no forwarding to another provider. No other email provider
+ * is to be named as a processor. Transfers outside the EEA stay open until
+ * home.pl's terms and subprocessors are checked.
+ *
  * Everything still to be decided or confirmed is a <Placeholder>: visible on
  * staging, and an approved production build stops on it, so the draft
  * cannot go live unfinished. Legal bases are proposals only.
@@ -74,10 +79,13 @@ const mailto = `mailto:${email}`;
         adres e-mail, treść wiadomości i załączniki, na przykład zdjęcia ściany.
       </p>
       <p>
-        Aby chronić formularz przed spamem, po wysłaniu wiadomości serwer zapisuje jednokierunkowy skrót (hash) adresu IP,
-        z którego ją wysłano, utworzony z użyciem tajnego klucza, wraz z godziną wysłania. Ze skrótu nie da się
-        odczytać adresu IP. Wpis jest usuwany, gdy minie 24 godziny – automatycznie, przy najbliższym użyciu
-        formularza. Sam adres IP nie trafia do wiadomości ani do dziennika błędów formularza.
+        Aby chronić formularz przed spamem, po wysłaniu wiadomości formularz zapisuje w swoim rejestrze limitu
+        wysyłek skrót (hash) adresu IP, z którego ją wysłano, wraz z godziną wysłania. Skrót jest tworzony z użyciem
+        tajnego klucza przechowywanego na serwerze i służy wyłącznie do sprawdzenia, czy z tego samego adresu nie
+        wysłano niedawno zbyt wielu wiadomości. W tym rejestrze nie zapisujemy samego adresu IP. Skrót nadal może
+        być uznany za dane osobowe, dlatego przechowujemy go krótko: wpis jest usuwany, gdy minie 24 godziny –
+        automatycznie, przy najbliższym użyciu formularza. Adres IP nie trafia też do wiadomości e-mail ani do
+        dziennika błędów formularza.
       </p>
       <p>
         Serwer hostingowy może też zapisywać standardowe dzienniki dostępu (m.in. adres IP, datę i godzinę, adres
@@ -117,16 +125,23 @@ const mailto = `mailto:${email}`;
 
       <h2>5. Komu przekazujemy dane</h2>
       <p>
-        Nie sprzedajemy danych i nie przekazujemy ich innym firmom w celach marketingowych. Dostęp do danych mogą mieć
-        wyłącznie dostawcy usług technicznych, z których korzystamy:
+        Nie sprzedajemy danych i nie przekazujemy ich innym firmom w celach marketingowych. Dane przetwarza w naszym
+        imieniu dostawca usług technicznych:
       </p>
       <ul>
-        <li>dostawca hostingu strony – home.pl,</li>
-        <li>dostawca skrzynki e-mail: <Placeholder label="dostawca skrzynki kontakt@drukujswiat.pl i ewentualne przekierowania" /></li>
+        <li>
+          home.pl – hosting strony i skrzynki e-mail {email}. Pocztę obsługujemy przez webmail home.pl; wiadomości
+          nie są przekierowywane do innych dostawców poczty.
+        </li>
       </ul>
       <p>
-        Przekazywanie danych poza Europejski Obszar Gospodarczy:
-        <Placeholder label="potwierdzenie – czy dane trafiają poza EOG (np. przez dostawcę poczty)" />
+        <Placeholder label="weryfikacja umowy powierzenia z home.pl i listy jego podwykonawców" />
+      </p>
+      <p>
+        Przekazywanie danych poza Europejski Obszar Gospodarczy: nie przekazujemy danych innym dostawcom poczty.
+        Czy home.pl lub jego podwykonawcy przekazują dane poza EOG, sprawdzimy w warunkach umowy z home.pl i
+        uzupełnimy tę informację:
+        <Placeholder label="potwierdzenie – czy home.pl lub jego podwykonawcy przekazują dane poza EOG, i na jakiej podstawie" />
       </p>
 
       <h2>6. Twoje prawa</h2>
@@ -141,7 +156,7 @@ const mailto = `mailto:${email}`;
       </ul>
       <p>
         Aby skorzystać z tych praw, napisz na <a href={mailto} class="link">{email}</a>. Masz też prawo wnieść skargę do
-        Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).
+        Prezesa Urzędu Ochrony Danych Osobowych.
       </p>
       <p>
         <Placeholder label="potwierdzenie listy praw po ustaleniu podstaw prawnych" />
