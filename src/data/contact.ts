@@ -16,11 +16,19 @@ export const CONTACT_FORM = {
    * to reach them, the purpose and legal basis, how long messages are kept.
    * See docs/contact-form.md, "Information needed before publishing".
    *
-   * null = not supplied yet: a visible placeholder is shown, and an approved
-   * production build stops with an error (src/pages/kontakt.astro), so the
-   * form cannot go live without it.
+   * Kept short on purpose: it names the purpose and points to the full
+   * policy (linked after this text), where the controller's details are
+   * given – the owner wants them on that page only. It states nothing that
+   * is not confirmed.
+   *
+   * null = not supplied: nothing is shown, and an approved production build
+   * stops with an error (src/pages/kontakt.astro). The policy page itself
+   * still blocks a production build while it holds placeholders.
    */
-  privacyNotice: null as string | null,
+  privacyNotice:
+    'Dane z formularza wykorzystujemy, aby odpowiedzieć na Twoją wiadomość. Kto jest administratorem danych, jak długo je przechowujemy i jakie prawa Ci przysługują, opisuje' as
+      | string
+      | null,
 } as const;
 
 /** Messages after submitting; the same text is used with and without JavaScript. */

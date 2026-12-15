@@ -187,6 +187,22 @@ foreach (['192.0.2.10', '192.0.2.11', '192.0.2.12'] as $index => $ip) {
 }
 check_same([200, 200, 429], $codes, 'site-wide daily limit applies across visitors');
 
+/* Retention: hashed IPs are deleted once the 24-hour window has passed -------- */
+
+$purgeDir = $storage . '-purge';
+$keeper = ContactRateLimiter::open($purgeDir, $config['rate_limits']);
+$keeper->record('192.0.2.77', $now->getTimestamp());
+$stored = glob($purgeDir . '/rl-*.json') ?: [];
+check(count($stored) > 0, 'a successful send is recorded');
+check(!str_contains(implode('', array_map('file_get_contents', $stored)) . implode('', $stored), '192.0.2.77'), 'the IP address itself is never stored');
+$keeper->purge($now->getTimestamp() + 86399);
+check_same(count($stored), count(glob($purgeDir . '/rl-*.json') ?: []), 'records younger than 24 hours are kept');
+$keeper->purge($now->getTimestamp() + 86400);
+check_same(0, count(glob($purgeDir . '/rl-*.json') ?: []), 'records 24 hours old are deleted');
+$keeper->record('192.0.2.77', $now->getTimestamp());
+contact_handle($request($good, ['ip' => '192.0.2.78']), $config, $send, $keeper, $now->modify('+1 day'));
+check(!in_array(true, array_map(static fn (string $f): bool => str_contains($f, $keeper->key('192.0.2.77')), glob($purgeDir . '/rl-*.json') ?: []), true), 'the next submission deletes expired records');
+
 /* Unusable storage: the form still works (fails open, logged on the server) --- */
 
 check(ContactRateLimiter::open('/proc/drukujswiat-not-writable', $config['rate_limits']) === null, 'unwritable storage → no limiter');
@@ -195,7 +211,7 @@ check_same(200, $r['status'], 'works without a limiter');
 
 /* Clean-up ----------------------------------------------------------------------- */
 
-foreach ([$storage, $storage . '-global'] as $dir) {
+foreach ([$storage, $storage . '-global', $storage . '-purge'] as $dir) {
     array_map('unlink', glob($dir . '/*') ?: []);
     @rmdir($dir);
 }

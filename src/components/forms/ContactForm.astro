@@ -138,9 +138,9 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
 
     {
       /*
-       * The privacy notice is still to be supplied (docs/contact-form.md §4).
-       * Until then nothing is shown here – the form is switched off on the
-       * server – and an approved production build stops (src/pages/kontakt.astro).
+       * Short privacy notice (docs/contact-form.md §4), ending with the link
+       * to the full policy. Without a notice an approved production build
+       * stops (src/pages/kontakt.astro).
        */
       (CONTACT_FORM.privacyNotice || isPublished(PAGES.privacy)) && (
         <p class="mt-6 max-w-md text-xs text-ink-soft" data-privacy-notice>
@@ -150,7 +150,7 @@ const mailLink = `<a href="mailto:${CONTACT_EMAIL}" class="link font-medium">${C
             isPublished(PAGES.privacy) && (
               <>
                 {' '}
-                <a href={PAGES.privacy.href} class="link">Polityka prywatności</a>
+                <a href={PAGES.privacy.href} class="link">Polityka prywatności</a>.
               </>
             )
           }

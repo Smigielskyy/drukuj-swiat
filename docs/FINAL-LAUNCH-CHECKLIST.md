@@ -1,8 +1,8 @@
 # Final launch checklist
 
-Branch: `claude/quirky-fermi-8i69y9`. Status: **staging. Technically ready;
-the launch waits for the privacy facts in section 2 and the hosting tasks in
-section 3.** The site is not deployed or indexed, and the contact
+Branch: `claude/quirky-fermi-8i69y9`. Status: **staging – not ready for production.** The launch waits for the
+open points of the privacy policy draft (section 2) and the hosting tasks
+and the email delivery test (section 3). The site is not deployed or indexed, and the contact
 form is switched off.
 
 Related documents:
@@ -14,9 +14,10 @@ Related documents:
 ## 1. Completed
 
 **Pages and content**
-- [x] The ten built pages:
+- [x] The eleven built pages:
   - Home, Usługi (`/druk-scienny/`), Dla firm, Dla domu;
-  - Realizacje (list and project pages), O nas, Obszar działania, Kontakt, 404.
+  - Realizacje (list and project pages), O nas, Obszar działania, Kontakt, 404;
+  - Polityka prywatności – **draft** with its open points marked.
 - [x] Portfolio with the 18 original photographs, unchanged and checked by
   checksum in the tests.
 - [x] Copy review:
@@ -50,9 +51,15 @@ Related documents:
 - [x] The form is switched off on the server.
   - Visitors get a clear "not active yet, write to kontakt@drukujswiat.pl" message.
   - The typed text stays in the form so it can be copied.
-- [x] Missing privacy information:
-  - nothing is shown under the form until it is supplied (the form is off);
-  - a production build stops until it is filled in.
+- [x] Privacy policy draft at `/polityka-prywatnosci/` from the confirmed
+  facts (controller, email, form fields, 12-month retention of enquiries):
+  - the controller's name appears on that page only; 14px body text;
+  - linked from the footer and from a short notice under the form;
+  - every open point is a visible `[do uzupełnienia: …]` marker, and a
+    production build stops while any is left.
+- [x] Contact endpoint reviewed (validation, header injection, CSRF, spam,
+  rate limit, logs, delivery): `docs/contact-form.md` §6. Hashed IP records
+  are now deleted on the next submission once 24 hours old (tested).
 
 **Images**
 - [x] Image slots:
@@ -83,63 +90,50 @@ Related documents:
 
 ## 2. Waiting for your input
 
-**Privacy policy – blocks the launch.** An approved production build stops
-until `/polityka-prywatnosci/` and the short notice under the form exist. A
-policy is needed even with the form off: the hosting logs visitors' IP
-addresses. Nothing below has been assumed. Ideally have the final text checked
-by a person qualified in data protection. Facts needed from you:
+**Privacy policy – blocks the launch.** The draft is built; an approved
+production build stops until these markers on `/polityka-prywatnosci/` are
+replaced with final text (details in `docs/contact-form.md` §4). A policy is
+needed even with the form off: the hosting logs visitors' IP addresses.
+Ideally have the final text checked by a person qualified in data protection.
 
-1. **Controller:** your full name (the person running the unregistered
-   activity), and which contact details to publish for data matters: email
-   only (which address), or also a postal address.
-2. **Enquiries – purposes and legal basis:** confirm answering enquiries and
-   preparing quotes (usually art. 6(1)(b) GDPR) and handling general questions
-   and protecting the form from abuse (usually art. 6(1)(f)).
-3. **Orders:** if an enquiry leads to an order, whether you keep the
-   correspondence for receipts, invoices or tax records, and for how long.
-4. **Retention:** how long you keep enquiries that do **not** lead to an
-   order (e.g. a number of months), and those that do. Rate-limit records are
-   already fixed at 24 hours (hashed IP).
-5. **Recipients:** confirm that home.pl hosts both the site and the mailbox;
-   whether the mailbox forwards to, or is read through, another provider (e.g.
-   Gmail, which may mean a transfer outside the EEA); anyone else who sees
-   enquiries (e.g. an accountant).
-6. **Server logs:** how long home.pl keeps access logs (IP address, time,
-   address visited). Check this in the home.pl panel or their terms.
-7. **Cookies and analytics:** confirm there will be none at launch (none are
-   used today). Adding any later means updating the policy.
-8. **Rights and complaint:** whether the standard wording is fine (access,
-   rectification, erasure, restriction, objection, portability, complaint to
-   the President of UODO).
-9. **Effective date** of the policy.
+1. Effective date.
+2. Postal address – publish one, or decide the email is enough.
+3. Confirm no data protection officer (IOD) is appointed.
+4. Legal bases – confirm or correct the proposal in the draft (art. 6(1)(b),
+   (c), (f)).
+5. Retention for orders, accounting and claims.
+6. Retention of home.pl's server access logs.
+7. Mailbox provider of `kontakt@drukujswiat.pl` and any forwarding.
+8. Whether any data leaves the EEA.
+9. Final list of rights (depends on 4).
 
-With these facts, the policy page and the two or three sentences under the
-form can be drafted for your approval.
+Also confirm the short notice under the form (`src/data/contact.ts`) and that
+there will be no cookies or analytics at launch.
 
 **Content decisions.** The site works without these, but they would remove
 open questions from visitors:
 
-8. Whether to say on `/o-nas/` who runs the activity: a name or a photo.
+10. Whether to say on `/o-nas/` who runs the activity: a name or a photo.
    Only with your consent; nothing is invented.
-9. Jobs outside Mazowsze: the site does not mention them at all.
-10. Site visits and travel costs: currently not described.
-11. Typical turnaround and durability, if you want to state them. Only
+11. Jobs outside Mazowsze: the site does not mention them at all.
+12. Site visits and travel costs: currently not described.
+13. Typical turnaround and durability, if you want to state them. Only
     confirmed facts.
-12. Prices, if you ever want a "from X zł/m²" figure. See
+14. Prices, if you ever want a "from X zł/m²" figure. See
     `docs/seo-strategy.md` §4.3.
-13. A phone number, if you want one: `SITE.contact.phone` in
+15. A phone number, if you want one: `SITE.contact.phone` in
     `src/data/site.ts`.
-14. Confirm the production domain `https://drukujswiat.pl` (without `www`).
+16. Confirm the production domain `https://drukujswiat.pl` (without `www`).
     The canonical links, Open Graph URLs and the sitemap use it.
 
 **Image licences.** Not verified (see `docs/visual-assets.md`, "Licences"):
 
-15. For `sypialnia2.jpg`, `mural2.jpg` and `firma2.jpg`: the source and
+17. For `sypialnia2.jpg`, `mural2.jpg` and `firma2.jpg`: the source and
     licence (commercial use on a website).
-16. For the two photos: whether showing the restaurant's mural (`mural2.jpg`)
+18. For the two photos: whether showing the restaurant's mural (`mural2.jpg`)
     and another company's slogans and logos (`firma2.jpg`) is acceptable. If
     not, those two slots return to stand-ins with a one-line change each.
-17. Whether to delete `incoming-images/` from the repository once decided.
+19. Whether to delete `incoming-images/` from the repository once decided.
     It is not part of the built site.
 
 ## 3. Hosting tasks (home.pl)
@@ -195,9 +189,10 @@ New portfolio projects are added as described in `docs/image-guidelines.md`.
 Do them in this order, on this branch or a copy of it, after sections 2–4.
 
 1. **Privacy.**
-   1. Add the `/polityka-prywatnosci/` page with your text.
-   2. Remove it from `UNPUBLISHED` in `src/data/pages.ts`.
-   3. Set `CONTACT_FORM.privacyNotice` in `src/data/contact.ts`.
+   1. Replace every `<Placeholder …>` in
+      `src/pages/polityka-prywatnosci.astro` with the final text, and review
+      the proposed legal bases.
+   2. Confirm or edit `CONTACT_FORM.privacyNotice` in `src/data/contact.ts`.
 2. **Images (recommended, not enforced).** Ideally every slot in
    `src/data/concepts.ts` is `'final'`. The build accepts `'preview'` and
    `'stand-in'` (and lists them), but previews are below the recommended size
@@ -230,8 +225,8 @@ Do them in this order, on this branch or a copy of it, after sections 2–4.
    $env:SITE_INDEXING="production"; npm run build; Remove-Item Env:SITE_INDEXING
    ```
 
-   The build stops if the privacy notice or the privacy page is still
-   missing, or if any image file or image reference is broken.
+   The build stops if the privacy notice is missing, a
+   `[do uzupełnienia]` marker is left on any page, or if any image file or image reference is broken.
 6. **Check `dist/`:**
    - pages contain `<meta name="robots" content="index, follow, …">`;
    - `robots.txt` has `Allow: /` and the sitemap line;

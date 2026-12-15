@@ -41,7 +41,7 @@ export type PageKey = keyof typeof PAGES;
  * leave them out, so visitors never meet a link to a missing page. Remove a
  * page from this list in the same change that builds it.
  */
-export const UNPUBLISHED: ReadonlySet<string> = new Set([PAGES.privacy.href]);
+export const UNPUBLISHED: ReadonlySet<string> = new Set<string>([]);
 
 /** Whether a registered page is live and may be linked from navigation. */
 export function isPublished(page: PageLink): boolean {

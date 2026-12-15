@@ -1,8 +1,9 @@
 # Contact page and form – setup and open items
 
-Status: built and tested locally. **Not yet tested on home.pl: email delivery
-has not been verified.** The form must not go live before the privacy
-information in §4 is supplied; a production build enforces this.
+Status: built and tested locally; switched **off** (`'enabled' => false`).
+**Not yet tested on home.pl: email delivery has not been verified.** The
+privacy policy draft is published on staging with its open points marked;
+a production build stops until they are filled in (§4).
 
 ## 1. How it works
 
@@ -33,11 +34,13 @@ information in §4 is supplied; a production build enforces this.
   - a same-origin check, which refuses posts from other websites;
   - a rate limit: 3 messages per 10 minutes and 10 per 24 hours per
     connection, plus 100 per 24 hours for the whole site;
-  - strict validation, including rejecting line breaks in the name and
-    email, which prevents header injection.
-- Rate-limit records hold only a **salted hash** of the IP address and the
-  times of successful sends, and are deleted after 24 hours. IP addresses are
-  never written to the email, the records or the logs.
+  - strict validation: line breaks in the name become spaces and an email
+    with any whitespace is rejected, which prevents header injection.
+- Rate-limit records hold only a **keyed hash** (HMAC-SHA256 with a random
+  secret in `salt.key`) of the IP address and the times of successful sends.
+  Every submission first deletes records older than 24 hours, so a record
+  outlives 24 hours only until the next submission. IP addresses are never
+  written to the email, the records or the logs.
 - Errors are never shown to visitors. PHP warnings are switched off in the
   script itself, and the `X-Powered-By` header (PHP version) is removed. The
   server error log gets a short technical line without personal data.
@@ -90,68 +93,97 @@ test below, set it to `true` on the server, and set it back to `false` afterward
 until the privacy information (§4) is published.
 
 Local tests replace `mail()` with a recorder. They prove what would be
-handed to the mail server, **not that home.pl delivers it**. After uploading:
+handed to the mail server, **not that home.pl delivers it**.
+
+### Deployment and test checklist
+
+Before the test (home.pl panel and FTP):
+
+- [ ] Mailbox `kontakt@drukujswiat.pl` exists and receives mail (send it a
+      message from another account first).
+- [ ] PHP 8.1+ (8.2/8.3 recommended) is set for the domain's folder.
+- [ ] SPF covers home.pl's servers; DKIM is on; a DMARC record exists.
+- [ ] `storage_dir` points to a writable folder outside the web root
+      (§2.5), or is left `null` knowingly.
+- [ ] The server copy of `api/kontakt-config.php` is the one you edited –
+      a later upload of `dist/` overwrites it with `'enabled' => false`.
+- [ ] `https://drukujswiat.pl/api/kontakt.php` in a browser shows
+      `{"ok":false,"result":"method_not_allowed"}`;
+      `/api/kontakt-config.php`, `/api/kontakt-lib.php` and `/api/` show an
+      empty 404 page.
+
+Test with `'enabled' => true` (then set it back until launch):
 
 1. Send a message through `/kontakt/`. Check the inbox **and the spam folder**
    of `kontakt@drukujswiat.pl`.
 2. Check that the Polish characters, the line breaks and the sender's name
-   are correct.
+   are correct, and that the time in the message is Polish time.
 3. Press "Reply" and confirm it addresses the visitor's email.
 4. Send four messages in a row. The fourth should show the "too many
    messages" notice. Test from a second connection (e.g. a phone on mobile
    data) that it is not blocked too (see §2.7).
-5. Try once with JavaScript turned off.
-6. Check the PHP error log in the panel for `[kontakt]` lines.
-7. If `mail()` turns out unreliable, the alternative is sending through the
-   mailbox over SMTP. That needs a mail library (a new dependency) and the
-   mailbox password stored on the server, so it needs your approval first.
+5. Try once with JavaScript turned off: the page should come back with the
+   "sent" message.
+6. Fill in nothing and send: the fields are marked, nothing arrives.
+7. Check the PHP error log in the panel for `[kontakt]` lines.
+8. Look into `storage_dir`: it holds `salt.key` and `rl-*.json` files with
+   hashes and times only, no IP addresses.
+9. Send a message, then look for a bounce or "undeliverable" mail in the
+   mailbox (see §6, "Delivery").
+10. If `mail()` turns out unreliable, the alternative is sending through the
+    mailbox over SMTP. That needs a mail library (a new dependency) and the
+    mailbox password stored on the server, so it needs your approval first.
+11. Set `'enabled' => false` again, unless this is the launch.
 
-## 4. Information needed before publishing the form (GDPR / RODO)
+## 4. Privacy information (GDPR / RODO)
 
 The form collects a name, an email address and the message content; the
-server also processes the IP address briefly (hashed, 24 h) for spam
-protection. Under GDPR art. 13 visitors must be informed **when the data is
-collected**. This needs facts only you can provide. Nothing below has been
-assumed or filled in.
+email also carries the sending time; the server keeps a keyed hash of the IP
+address for 24 hours for spam protection (§1). Under GDPR art. 13 visitors
+must be informed **when the data is collected**.
 
-Needed from you, ideally checked by a person qualified in data protection:
+**Done:**
 
-1. **Data controller.** With unregistered activity the controller is you as
-   a private person. The notice needs your **name** and **contact details**.
-   Decide whether the email is enough or a postal address is also given.
-2. **Purposes and legal basis.** Answering enquiries and preparing a quote
-   (usually art. 6(1)(b), steps before a contract), and answering general
-   questions and protecting the form from abuse (usually art. 6(1)(f),
-   legitimate interest). To be confirmed by you or your advisor.
-3. **Retention.** How long enquiries and email correspondence are kept,
-   with and without an order following.
-4. **Recipients.**
-   - Hosting and email: home.pl.
-   - Anyone else who receives the messages, e.g. if the mailbox forwards to
-     another provider such as Gmail. That may also mean a transfer outside
-     the EEA.
-5. **Rights.** Access, rectification, erasure, restriction, objection,
-   portability, and the complaint to the President of UODO. This is standard
-   content, but the final wording is yours.
-6. **Voluntary.** That providing the data is voluntary, but needed to reply.
-7. **Other processing on the site.** No cookies or analytics are used today.
-   The policy should say so, and must be updated if that changes.
+- Full policy **draft** at `/polityka-prywatnosci/`
+  (`src/pages/polityka-prywatnosci.astro`), built from the confirmed facts:
+  controller Daniel Śmigielski, a natural person running unregistered
+  activity under the DrukujŚwiat brand; contact `kontakt@drukujswiat.pl`;
+  the form fields; up to 12 months' retention of ordinary enquiries; hosting
+  at home.pl; no cookies, analytics or third-party content. The controller's
+  name is shown on that page only.
+- It is published on staging, so the links in the footer and under the form
+  are live.
+- A short notice under the form (`CONTACT_FORM.privacyNotice` in
+  `src/data/contact.ts`) states only the purpose and links to the policy.
 
-What happens with it:
+**Still open** – each is a visible `[do uzupełnienia: …]` marker on the page,
+and a production build stops while any is left:
 
-- A **short notice** goes under the form:
-  - `CONTACT_FORM.privacyNotice` in `src/data/contact.ts`;
-  - typically two or three sentences naming the controller and the purpose,
-    linking to the full policy.
-- The **full privacy policy** is published at `/polityka-prywatnosci/`
-  (already in the page registry; the page file itself does not exist yet).
-  The links under the form and in the footer appear automatically once the
-  page is removed from `UNPUBLISHED` in `src/data/pages.ts`.
-- Until both exist, nothing is shown under the form (the form is switched
-  off), and an approved production build **stops with an error**.
-- Then switch the endpoint on: `'enabled' => true` in `api/kontakt-config.php`.
-- No consent checkbox is used: consent is not the legal basis here, and a
-  checkbox would not replace the information obligation.
+1. Effective date of the policy.
+2. Postal address for correspondence – give one, or decide the email is
+   enough (GDPR asks for contact details; an address is not mandatory).
+3. Confirm that no data protection officer (IOD) is appointed.
+4. Legal bases – the draft proposes art. 6(1)(b) for enquiries, quotes and
+   orders, 6(1)(c) for legal obligations such as tax, and 6(1)(f) for other
+   correspondence, spam protection and claims. **Proposal only**, to be
+   confirmed by you or an advisor.
+5. Retention for orders, accounting and claims (the periods that the
+   applicable rules set, e.g. tax records and the limitation period of
+   claims).
+6. Retention of home.pl's server access logs (ask home.pl or check the
+   hosting contract and its data processing agreement).
+7. Mailbox provider of `kontakt@drukujswiat.pl` and any forwarding, e.g. to
+   Gmail.
+8. Whether any data leaves the EEA (depends on 7).
+9. Final list of rights, once the legal bases are fixed (portability and
+   objection depend on them).
+
+Remove each marker by writing the final text in its place. A data protection
+specialist's review is recommended before launch; nothing in the draft is
+legal advice.
+
+No consent checkbox is used: consent is not the proposed legal basis, and a
+checkbox would not replace the information obligation.
 
 ## 5. Running the tests
 
@@ -160,3 +192,40 @@ npm test            # validation rules, SEO checks (Node)
 npm run build       # type check, build, SEO check
 npm run test:php    # PHP unit tests + endpoint test on dist/ (needs PHP 8 CLI)
 ```
+
+## 6. Security and reliability review
+
+Reviewed in `public/api/kontakt.php` and `kontakt-lib.php`; covered by
+`tests/php/` unless noted.
+
+| Area | Implementation | Assessment |
+|---|---|---|
+| Validation | Server-side again: required fields, max lengths (name 100, email 254, message 5000), valid UTF-8, no control characters; line breaks in the name become spaces, the email may contain none | Good. Same cases as the browser (`tests/fixtures/contact-validation-cases.json`). |
+| Output / sanitising | Plain-text email only; nothing is echoed into HTML; subject and From are RFC 2047 encoded (ASCII, no line breaks) | Good. |
+| Header injection | The visitor's email is the only raw header value (`Reply-To`); it must pass strict validation that rejects whitespace, line breaks, `,;<>"\` | Good. Tested with injection attempts. |
+| CSRF | No cookies or sessions, so there is no logged-in state to abuse. Posts whose `Origin` names another site are refused (403). Posts without `Origin` (very old browsers, scripts) are allowed | Adequate. A token would need a cookie or session and would add no protection here; scripts can post anyway, which the rate limit covers. |
+| Bots / spam | Honeypot field (bots get a fake "sent"); rate limits per IP and site-wide | Adequate for a small site. No CAPTCHA – it would add a third-party service and cookies. If spam gets through, add a CAPTCHA only with your approval. |
+| Rate limiting | 3 per 10 min and 10 per 24 h per IP, 100 per 24 h site-wide; only successful sends count | Good. Trade-off: a flood from many addresses can use up the site-wide 100 and block the form for the day – visitors then see the message with the email address. |
+| Data stored | Keyed hash of `REMOTE_ADDR` + send times; deleted once older than 24 h on the next submission | Good. Behind a proxy/CDN all visitors share one IP (§2.7). |
+| Errors and logs | `display_errors` off; `X-Powered-By` removed; `error_log` gets `[kontakt]` lines without personal data: `mail()` false, unwritable storage, unexpected exception class and line | Good. Where the log lives depends on the home.pl PHP settings. |
+| Delivery | PHP `mail()` with the envelope sender `-f kontakt@drukujswiat.pl` | See below. |
+| Direct access | `kontakt-config.php` and `kontakt-lib.php` answer an empty 404 when opened directly; `api/index.php` answers 404 so `/api/` lists nothing | Good. |
+| Compatibility | PHP 8.0+, no extensions beyond the standard build (`mbstring` used when present), no Composer, no database | Fits home.pl shared hosting. |
+
+**Delivery.** `mail()` returning `true` means the message was handed to the
+server's mail system, **not that it reached the mailbox**. The visitor then
+sees "sent". A later failure (rejected by the recipient server, spam filter)
+is not visible to the website. What helps:
+
+- the mailbox is the sender and the recipient, so a bounce comes back to
+  `kontakt@drukujswiat.pl` thanks to the envelope sender – check for one
+  during the test;
+- `mail()` returning `false` is shown to the visitor as an error with the
+  email address, and logged;
+- SPF/DKIM/DMARC (§2.4) reduce the spam-folder risk;
+- SMTP with the mailbox login would report more failures at send time, but
+  needs a library and a stored password (your approval needed).
+
+So success is reliably distinguished from a failed hand-over, but **not**
+from a later delivery failure. The server test (§3) is the only proof.
+

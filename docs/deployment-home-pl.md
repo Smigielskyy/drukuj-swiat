@@ -6,7 +6,10 @@ what to check and set in the home.pl panel. Exact menu names may differ from
 the ones used here.
 
 The site is plain static files (HTML, CSS, JS, images) plus one PHP endpoint
-for the contact form. No Node.js, database or build step runs on the server.
+for the contact form. No Node.js, database or build step runs on the server:
+Node.js is needed only on the computer that builds `dist/`. (Checked: the
+build output is only `.html`, `.css`, `.js`, images, icons, `robots.txt`,
+`.htaccess` and the four PHP files in `api/`.)
 
 ## 1. Requirements on the server
 
@@ -14,6 +17,7 @@ for the contact form. No Node.js, database or build step runs on the server.
 |---|---|---|
 | PHP version | **8.0 minimum**, 8.2 or 8.3 recommended | Only the contact endpoint uses PHP. Set the version for the folder the domain points to. |
 | PHP `mail()` | must be allowed | Used to send the enquiry. Check the plan's hourly sending limit. |
+| PHP settings | `mail` not in `disable_functions`; no sessions, cookies, `allow_url_fopen` or outbound connections needed | The endpoint is self-contained. |
 | PHP extensions | `json`, `pcre`, `hash`, `random` (all part of standard PHP 8) | `mbstring` is used if present, with a built-in fallback. No other extensions, no Composer. |
 | Writable folder | recommended, outside the web folder | For rate-limit records (see §3). |
 | Apache `.htaccess` | `ErrorDocument` allowed; `mod_headers` and `mod_expires` used if present | Custom 404 page, security headers, browser caching (see §6). The site works without it. |

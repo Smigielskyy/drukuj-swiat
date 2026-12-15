@@ -326,7 +326,7 @@ final class ContactRateLimiter
 
     public function record(string $ip, int $now): void
     {
-        $longest = max(array_map(static fn (array $limit): int => $limit['window'], $this->limits) ?: [0]);
+        $longest = $this->longestWindow();
         foreach (array_keys($this->limits) as $name) {
             $file = $this->file($name, $ip);
             $handle = @fopen($file, 'c+');
@@ -343,20 +343,31 @@ final class ContactRateLimiter
                 flock($handle, LOCK_UN);
             }
             fclose($handle);
-        }
-        if (random_int(1, 50) === 1) {
-            $this->purge($now, $longest);
+            // The file's age is the time of its latest submission (purge()).
+            @touch($file, $now);
         }
     }
 
-    /** Deletes records untouched for longer than the longest window. */
-    public function purge(int $now, int $maxAge): void
+    /**
+     * Deletes records untouched for longer than the longest window (24 hours).
+     * Runs on every submission that reaches the limiter, so no hashed IP is
+     * kept past that window for longer than until the next submission. The
+     * directory holds at most a few files per sender, so the scan is cheap.
+     */
+    public function purge(int $now): void
     {
+        $maxAge = $this->longestWindow();
         foreach (glob($this->dir . '/rl-*.json') ?: [] as $file) {
-            if (@filemtime($file) < $now - $maxAge) {
+            $modified = @filemtime($file);
+            if ($modified !== false && $modified <= $now - $maxAge) {
                 @unlink($file);
             }
         }
+    }
+
+    private function longestWindow(): int
+    {
+        return max(array_map(static fn (array $limit): int => $limit['window'], $this->limits) ?: [0]);
     }
 
     private function file(string $limitName, string $ip): string
@@ -455,6 +466,7 @@ function contact_handle(array $request, array $config, callable $send, ?ContactR
 
     $timestamp = $now->getTimestamp();
     if ($limiter !== null) {
+        $limiter->purge($timestamp);
         $wait = $limiter->retryAfter($request['ip'], $timestamp);
         if ($wait > 0) {
             return $respond(429, 'rate_limited', [], ['Retry-After' => (string) $wait]);

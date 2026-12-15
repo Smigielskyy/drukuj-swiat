@@ -34,10 +34,9 @@ test('the service area page is registered and published', () => {
   assert.equal(isPublished(PAGES.area), true);
 });
 
-test('only registered pages can be marked unpublished, and the privacy page stays hidden until it exists', () => {
+test('only registered pages can be marked unpublished; every page, the privacy policy included, is published', () => {
   for (const href of UNPUBLISHED) assert.ok(isRegisteredPath(href), href);
-  assert.equal(isPublished(PAGES.privacy), false);
-  for (const key of ['home', 'services', 'business', 'residential', 'portfolio', 'about', 'contact'] as const) {
+  for (const key of ['home', 'services', 'business', 'residential', 'portfolio', 'about', 'contact', 'privacy'] as const) {
     assert.equal(isPublished(PAGES[key]), true, key);
   }
 });
