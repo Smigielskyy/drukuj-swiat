@@ -105,6 +105,16 @@ open questions from visitors:
 14. Confirm the production domain `https://drukujswiat.pl`. The canonical
     links and `robots.txt` use it.
 
+**Image licences.** Not verified (see `docs/visual-assets.md`, "Licences"):
+
+15. For `sypialnia2.jpg`, `mural2.jpg` and `firma2.jpg`: the source and
+    licence (commercial use on a website).
+16. For the two photos: whether showing the restaurant's mural (`mural2.jpg`)
+    and another company's slogans and logos (`firma2.jpg`) is acceptable. If
+    not, those two slots return to stand-ins with a one-line change each.
+17. Whether to delete `incoming-images/` from the repository once decided.
+    It is not part of the built site.
+
 ## 3. Hosting tasks (home.pl)
 
 Follow `docs/deployment-home-pl.md`:
@@ -137,11 +147,12 @@ image:
 | Home hero | `hero-concept.jpg` (final 3840 × 2400) | preview (1586 × 992) |
 | Home hero, phones (optional) | `hero-concept-mobile.jpg` (1600 × 2000) | not supplied |
 | Home / service / business | `business-concept.jpg` | preview (1344 × 768) |
-| Home / service / residential | `home-concept.jpg` | stand-in (living room or bedroom, 4:5) |
+| `/dla-firm/` identity section | `business-identity-photo.jpg` | preview, photo (1280 × 1600); licence to confirm |
+| Home / service / residential | `home-concept.jpg` | final (2000 × 2500); licence to confirm |
 | `/druk-scienny/` hero | `service-hero-concept.jpg` | stand-in (wall being printed or just printed, 3:2) |
 | `/druk-scienny/` detail | `service-detail-concept.jpg` | stand-in (print around a door, window or switch, 4:5) |
 | `/dla-firm/` hero | `business-hero-concept.jpg` | preview (1344 × 768) |
-| `/dla-firm/` venues | `business-venue-concept.jpg` | stand-in (café or shop, 4:5) |
+| `/dla-firm/` venues | `business-venue-photo.jpg` | final, photo (2100 × 2625); licence to confirm |
 | `/dla-domu/` hero | `home-hero-concept.jpg` | preview (1376 × 768) |
 | `/dla-domu/` children's rooms | `home-kids-concept.jpg` | preview (896 × 1152) |
 

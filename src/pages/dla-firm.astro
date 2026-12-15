@@ -21,7 +21,7 @@ import ConceptFigure from '@/components/ui/ConceptFigure.astro';
 import Faq, { type FaqItem } from '@/components/sections/Faq.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import ProjectStrip from '@/components/portfolio/ProjectStrip.astro';
-import { CONCEPTS } from '@/data/concepts';
+import { CONCEPTS, conceptCaption } from '@/data/concepts';
 import { CONTACT_LINK } from '@/data/navigation';
 import { PAGES } from '@/data/pages';
 import { SITE } from '@/data/site';
@@ -203,8 +203,9 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
     <Container>
       <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <ConceptFigure
-          src={CONCEPTS.business.src}
-          alt={CONCEPTS.business.alt}
+          src={CONCEPTS.businessIdentity.src}
+          alt={CONCEPTS.businessIdentity.alt}
+          caption={conceptCaption(CONCEPTS.businessIdentity)}
           frameClass="aspect-4/5"
           sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, calc(100vw - 2.5rem)"
           widths={[480, 640, 960, 1280]}
@@ -285,6 +286,7 @@ const faq = faqItems.filter((item): item is FaqItem => item !== null);
         <ConceptFigure
           src={CONCEPTS.businessVenue.src}
           alt={CONCEPTS.businessVenue.alt}
+          caption={conceptCaption(CONCEPTS.businessVenue)}
           frameClass="aspect-4/5"
           sizes="(min-width: 1280px) 552px, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
           widths={[480, 640, 800, 1120, 1440]}

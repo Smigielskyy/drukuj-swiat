@@ -45,7 +45,8 @@ const SLOTS: Record<string, Slot> = {
     minimum: [2280, 1425],
     crops: { '4x3': 4 / 3, '16x9': 16 / 9, '21x9': 21 / 9 },
   },
-  businessVenue: { file: 'business-venue-concept.jpg', recommended: [2000, 2500], minimum: [1800, 2250], crops: { '4x5': 4 / 5 } },
+  businessIdentity: { file: 'business-identity-photo.jpg', recommended: [2000, 2500], minimum: [1800, 2250], crops: { '4x5': 4 / 5 } },
+  businessVenue: { file: 'business-venue-photo.jpg', recommended: [2000, 2500], minimum: [1800, 2250], crops: { '4x5': 4 / 5 } },
   homeHero: { file: 'home-hero-concept.jpg', recommended: [2400, 1600], minimum: [2000, 1334], crops: { '4x3': 4 / 3, '3x2': 3 / 2 } },
   homeKids: { file: 'home-kids-concept.jpg', recommended: [2000, 2500], minimum: [1800, 2250], crops: { '4x5': 4 / 5 } },
 };

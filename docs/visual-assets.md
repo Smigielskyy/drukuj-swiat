@@ -11,16 +11,25 @@ the slot sizes and crops listed there remain valid. General rules:
 |---|---|---|---|
 | Home hero | `hero-concept.jpg` | 1586 × 992 | **Temporary preview** of the approved composition. It does **not** meet the final 3840 × 2400 size (soft on large high-density screens). Replace at the same path. |
 | Home hero, phones | `hero-concept-mobile.jpg` | – | Optional, not supplied (phones show the centre crop of the hero). |
-| Home / service / business | `business-concept.jpg` | 1344 × 768 | **Preview**: reception wall with a sample logo ("NOVA", a made-up brand). Below the minimum size. |
+| Home "Dla firm", `/druk-scienny/` "Dla kogo" (`business`) | `business-concept.jpg` | 1344 × 768 | **Preview**: reception wall with a sample logo ("NOVA", a made-up brand). Below the minimum size. |
+| `/dla-firm/` identity section (`businessIdentity`) | `business-identity-photo.jpg` | 1280 × 1600 | **Preview, photo**: office lounge with a slogan wall (section of `incoming-images/firma2.jpg`). Below the minimum size, sharp at the size shown. |
 | `/dla-firm/` hero | `business-hero-concept.jpg` | 1344 × 768 | **Preview**: full-wall abstract mural in a bright, empty commercial space. Below the minimum size. |
 | `/dla-domu/` hero | `home-hero-concept.jpg` | 1376 × 768 | **Preview**: full-wall abstract mural (converted from the supplied PNG to JPEG, no resizing). Below the minimum size. |
 | `/dla-domu/` children's rooms | `home-kids-concept.jpg` | 896 × 1152 | **Preview**: forest-animal mural in a child's room. Below the minimum size. |
-| Home / service / residential (`home`) | – (needs `home-concept.jpg`) | shows `business-hero-concept.jpg` | **Stand-in.** Needed: a living room or bedroom with a large residential wall print (4:5). |
+| Home / service / residential (`home`) | `home-concept.jpg` | 2000 × 2500 | **Final**: living room with an abstract splash mural (section of `incoming-images/sypialnia2.jpg`; the source appears upscaled, slightly soft at 100 %). |
 | `/druk-scienny/` hero (`serviceHero`) | – (needs `service-hero-concept.jpg`) | shows `home-hero-concept.jpg` | **Stand-in.** Needed: a wall being printed or just printed, the print clearly on the wall surface (3:2). |
 | `/druk-scienny/` detail (`serviceDetail`) | – (needs `service-detail-concept.jpg`) | shows `forest-mural-concept.jpg` | **Stand-in.** Needed: a print fitted around a door frame, window or light switch (4:5, safe for 4:3 and 3:2). |
-| `/dla-firm/` venues (`businessVenue`) | – (needs `business-venue-concept.jpg`) | shows `hero-concept.jpg` | **Stand-in.** Needed: a café, restaurant or shop with a large wall print behind a counter or seating (4:5). |
+| `/dla-firm/` venues (`businessVenue`) | `business-venue-photo.jpg` | 2100 × 2625 | **Final, photo**: restaurant wall with a cartoon illustration (section of `incoming-images/mural2.jpg`, cropped to leave out the restaurant's name). |
 
-The previews are AI visualisations supplied in December 2026; none of them was upscaled. The second forest-animal image (`forest-mural-concept.jpg`) stands in for the `/druk-scienny/` detail, a page that does not show the children's-room image.
+The previews are AI visualisations supplied in December 2026; none of them was upscaled by us. `incoming-images/pokoj_dzieciecy_2.jpg` is byte-identical to `home-kids-concept.jpg`, so no copy was added. The second forest-animal image (`forest-mural-concept.jpg`) stands in for the `/druk-scienny/` detail, a page that does not show the children's-room image.
+
+**Two kinds of image** (`kind` in the registry):
+- *visualisation* – AI-generated, captioned „Wizualizacja koncepcyjna – nie jest to realizacja DrukujŚwiat.”;
+- *photo* – a downloaded photograph of someone else's interior (`-photo.jpg`), captioned „Zdjęcie poglądowe – nie jest to realizacja DrukujŚwiat.”, so it is never presented as a visualisation or as our work. A test checks that every use passes this caption.
+
+Neither kind is ever used in the portfolio; a test compares file contents to make sure.
+
+**Licences – not verified.** The images in `incoming-images/` were downloaded; their source and licence are not recorded. Before launch, confirm for each image in use where it came from and that its licence allows commercial use on a website. For the two photos (`mural2.jpg`, `firma2.jpg`), also consider the rights in what they show: the mural artwork in the restaurant and the other company's slogans and logos (`firma2.jpg`). A stock licence for the photo usually does not cover those.
 
 **Stand-ins** show another concept image until a slot gets its own picture. They are chosen so that no page shows the same picture twice. The labelled "PLACEHOLDER" drawings used before were removed (they remain in git history).
 
@@ -39,12 +48,13 @@ Each slot's `status` in `src/data/concepts.ts` (`final` / `preview` / `stand-in`
 | File | Shown on | Frame crops |
 |---|---|---|
 | `hero-concept.jpg` (temporary preview, 1586 × 992) | Home hero (full width, LCP) | 4:5 phone · 3:2 tablet · 21:9 desktop (max 75 % of screen height) |
-| `business-concept.jpg` | Home "Dla firm", `/druk-scienny/` "Dla kogo", `/dla-firm/` identity section | 4:5 · 4:3 (768–1023 px) |
+| `business-concept.jpg` | Home "Dla firm", `/druk-scienny/` "Dla kogo" | 4:5 · 4:3 (768–1023 px) |
+| `business-identity-photo.jpg` (photo) | `/dla-firm/` identity section | 4:5 |
 | `home-concept.jpg` | Home "Dla domu", `/druk-scienny/` "Dla kogo", `/dla-domu/` style section | 4:5 · 4:3 (768–1023 px) |
 | `service-hero-concept.jpg` | `/druk-scienny/` hero (LCP) | 4:3 · 3:2 |
 | `service-detail-concept.jpg` | `/druk-scienny/` "Projekt pod ścianę" | 4:3 · 3:2 · 4:5 (focus 40 % from top) |
 | `business-hero-concept.jpg` | `/dla-firm/` hero (LCP) | 4:3 · 16:9 · 21:9 |
-| `business-venue-concept.jpg` | `/dla-firm/` cafés and shops | 4:5 |
+| `business-venue-photo.jpg` (photo) | `/dla-firm/` cafés and shops | 4:5 |
 | `home-hero-concept.jpg` | `/dla-domu/` hero (LCP) | 4:3 · 3:2 |
 | `home-kids-concept.jpg` | `/dla-domu/` children's rooms | 4:5 |
 
@@ -69,7 +79,8 @@ smaller AVIF/WebP/JPG copies.
 | 4 | `service-hero-concept.jpg` | 2400 × 1600 | 2000 × 1334 | 3:2 | `/druk-scienny/` hero |
 | 5 | `service-detail-concept.jpg` | 2000 × 2500 | 1800 × 2250 | 4:5 | `/druk-scienny/` detail |
 | 6 | `business-hero-concept.jpg` | 2560 × 1600 | 2280 × 1425 | 16:10 | `/dla-firm/` hero |
-| 7 | `business-venue-concept.jpg` | 2000 × 2500 | 1800 × 2250 | 4:5 | `/dla-firm/` venues |
+| 7 | `business-venue-photo.jpg` | 2000 × 2500 | 1800 × 2250 | 4:5 | `/dla-firm/` venues |
+| 7b | `business-identity-photo.jpg` | 2000 × 2500 | 1800 × 2250 | 4:5 | `/dla-firm/` identity section |
 | 8 | `home-hero-concept.jpg` | 2400 × 1600 | 2000 × 1334 | 3:2 | `/dla-domu/` hero |
 | 9 | `home-kids-concept.jpg` | 2000 × 2500 | 1800 × 2250 | 4:5 | `/dla-domu/` children |
 

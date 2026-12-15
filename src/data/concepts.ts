@@ -1,10 +1,14 @@
 /**
- * Concept images (AI visualisations) and their alt texts – one place per slot.
+ * Illustrative images and their alt texts – one place per slot.
  *
- * Every page takes its concept images from here, never by direct import.
- * Concept images are captioned as visualisations (ConceptFigure) and are
- * never used in the portfolio, which holds only real project photos
- * (src/content/projects/), or as social images.
+ * Every page takes these images from here, never by direct import. Two kinds:
+ *   visualisation – an AI visualisation, captioned
+ *                   "Wizualizacja koncepcyjna – nie jest to realizacja DrukujŚwiat.";
+ *   photo         – a downloaded photograph of someone else's interior, captioned
+ *                   "Zdjęcie poglądowe – nie jest to realizacja DrukujŚwiat."
+ *                   (pages pass `caption={conceptCaption(...)}`).
+ * Neither is ever used in the portfolio, which holds only real DrukujŚwiat
+ * project photos (src/content/projects/), or as a social image.
  *
  * Status (internal, not shown on the site):
  *   final    – the production file for this slot;
@@ -27,15 +31,29 @@ import businessHero from '@/assets/images/concepts/business-hero-concept.jpg';
 import homeHero from '@/assets/images/concepts/home-hero-concept.jpg';
 import homeKids from '@/assets/images/concepts/home-kids-concept.jpg';
 import forestMural from '@/assets/images/concepts/forest-mural-concept.jpg';
+import home from '@/assets/images/concepts/home-concept.jpg';
+import businessVenue from '@/assets/images/concepts/business-venue-photo.jpg';
+import businessIdentity from '@/assets/images/concepts/business-identity-photo.jpg';
 
 export interface ConceptImage {
   src: ImageMetadata;
   alt: string;
   /** Focal point for cropped frames (CSS object-position); default centre. */
   position?: string;
+  kind: 'visualisation' | 'photo';
   status: 'final' | 'preview' | 'stand-in';
   /** Stand-ins only: the dedicated picture this slot still needs. */
   needed?: string;
+}
+
+const CAPTIONS = {
+  visualisation: 'Wizualizacja koncepcyjna – nie jest to realizacja\u00A0DrukujŚwiat.',
+  photo: 'Zdjęcie poglądowe – nie jest to realizacja\u00A0DrukujŚwiat.',
+} as const;
+
+/** The visible caption for an image: says what it is and that it is not our project. */
+export function conceptCaption(image: Pick<ConceptImage, 'kind'>): string {
+  return CAPTIONS[image.kind];
 }
 
 /** Alt texts of images shown in more than one slot – one text per picture. */
@@ -53,25 +71,30 @@ export const CONCEPTS = {
     alt: ALT.hero,
     // The furniture sits low in this composition: keep it in the wide crops.
     position: '50% 60%',
+    kind: 'visualisation',
     status: 'preview',
   },
-  /** Home "Dla firm", /druk-scienny/ "Dla kogo", /dla-firm/ identity section. 1344 × 768 px. */
+  /** Home "Dla firm", /druk-scienny/ "Dla kogo". 1344 × 768 px. */
   business: {
     src: business,
     alt: 'Wizualizacja: jasna recepcja biura z kamiennym kontuarem, na białej ścianie za nim duże logo przykładowej marki NOVA – granatowy znak z turkusowym kołem i pomarańczowym półkolem nad napisem.',
+    kind: 'visualisation',
     status: 'preview',
   },
   /** Home "Dla domu", /druk-scienny/ "Dla kogo", /dla-domu/ style section. */
   home: {
-    src: businessHero,
-    alt: ALT.businessHero,
-    status: 'stand-in',
-    needed: 'Living room or bedroom: a large residential wall print, furniture secondary (4:5).',
+    src: home,
+    alt: 'Wizualizacja: jasny salon z białą sofą, na ścianie za nią duży abstrakcyjny mural z dynamicznych pociągnięć – czarnych linii oraz plam w kolorach turkusu, magenty, żółci i pomarańczu.',
+    kind: 'visualisation',
+    // 2000 × 2500 px section of a supplied 4096 × 4096 image; sharp at the sizes
+    // shown, slightly soft at 100 % (the source appears upscaled by its maker).
+    status: 'final',
   },
   /** /druk-scienny/ hero. */
   serviceHero: {
     src: homeHero,
     alt: ALT.homeHero,
+    kind: 'visualisation',
     status: 'stand-in',
     needed: 'A wall being printed or just printed, the print clearly on the wall surface (3:2).',
   },
@@ -79,6 +102,7 @@ export const CONCEPTS = {
   serviceDetail: {
     src: forestMural,
     alt: ALT.forestMural,
+    kind: 'visualisation',
     status: 'stand-in',
     needed: 'A wall print fitted around a door frame, window or light switch (4:5, safe for 4:3 and 3:2).',
   },
@@ -86,25 +110,35 @@ export const CONCEPTS = {
   businessHero: {
     src: businessHero,
     alt: ALT.businessHero,
+    kind: 'visualisation',
     status: 'preview',
   },
-  /** /dla-firm/ cafés, restaurants and shops. */
+  /** /dla-firm/ cafés, restaurants and shops. 2100 × 2625 px section of a 4080 × 3060 photo. */
   businessVenue: {
-    src: hero,
-    alt: ALT.hero,
-    status: 'stand-in',
-    needed: 'Café, restaurant or shop: a large wall print behind a counter or seating (4:5).',
+    src: businessVenue,
+    alt: 'Zdjęcie poglądowe: ściana restauracji nad bordowymi kanapami pokryta rysunkową ilustracją – goście przy stolikach, para pijąca napój przez słomki, uśmiechnięty kelner z muszką, kufle piwa i psy.',
+    kind: 'photo',
+    status: 'final',
+  },
+  /** /dla-firm/ identity section ("Identyfikacja wizualna"). 1280 × 1600 px section of a 3000 × 1997 photo. */
+  businessIdentity: {
+    src: businessIdentity,
+    alt: 'Zdjęcie poglądowe: strefa wypoczynku w biurze z brązowymi skórzanymi sofami, na ścianie za nimi pastelowa grafika z hasłem „Brighter Futures Together”, motywami pól, traktorów i tęczy oraz krótkimi hasłami firmy.',
+    kind: 'photo',
+    status: 'preview',
   },
   /** /dla-domu/ hero. 1376 × 768 px. */
   homeHero: {
     src: homeHero,
     alt: ALT.homeHero,
+    kind: 'visualisation',
     status: 'preview',
   },
   /** /dla-domu/ children's rooms. 896 × 1152 px. */
   homeKids: {
     src: homeKids,
     alt: 'Wizualizacja: pokój dziecięcy z fotelikiem i pufą, na całej ścianie ilustracja leśnej polany – lis, sarny i zajączek wśród muchomorów, paproci i drzew, z gwiazdkami i ptakami między gałęziami.',
+    kind: 'visualisation',
     status: 'preview',
   },
 } as const satisfies Record<string, ConceptImage>;

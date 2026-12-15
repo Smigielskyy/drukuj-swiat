@@ -71,8 +71,15 @@ test('the photos in the repository are byte-identical to the supplied originals'
   }
 });
 
-test('no concept image is used as a project photo', () => {
-  for (const { photo } of photos) assert.doesNotMatch(photo.src, /concept/i);
+test('no illustrative image (visualisation or downloaded photo) is used as a project photo', () => {
+  for (const { photo } of photos) assert.doesNotMatch(photo.src, /concept|incoming/i);
+  // Compare content too: an illustrative file copied in under another name is caught.
+  const illustrative = new Set(
+    readdirSync('src/assets/images/concepts')
+      .filter((file) => IMAGE.test(file))
+      .map((file) => createHash('sha256').update(readFileSync(join('src/assets/images/concepts', file))).digest('hex')),
+  );
+  for (const { project, photo } of photos) assert.ok(!illustrative.has(photo.sha256), `${project.slug}/${photo.src}`);
 });
 
 test('project slugs are clean URL segments and the mosaic order is 1…n without gaps', () => {
