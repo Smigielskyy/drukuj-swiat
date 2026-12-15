@@ -16,8 +16,9 @@ for the contact form. No Node.js, database or build step runs on the server.
 | PHP `mail()` | must be allowed | Used to send the enquiry. Check the plan's hourly sending limit. |
 | PHP extensions | `json`, `pcre`, `hash`, `random` (all part of standard PHP 8) | `mbstring` is used if present, with a built-in fallback. No other extensions, no Composer. |
 | Writable folder | recommended, outside the web folder | For rate-limit records (see §3). |
-| Apache `.htaccess` | `ErrorDocument` allowed | Only for the custom 404 page (see §6). The site works without it. |
-| HTTPS | certificate for the domain | home.pl offers free certificates in the panel. |
+| Apache `.htaccess` | `ErrorDocument` allowed; `mod_headers` and `mod_expires` used if present | Custom 404 page, security headers, browser caching (see §6). The site works without it. |
+| HTTPS | certificate for `drukujswiat.pl` **and** `www.drukujswiat.pl` | home.pl offers free certificates in the panel. |
+| Main address | `https://drukujswiat.pl/` (without `www`) | All canonical links, Open Graph URLs and the sitemap use this address. `www.drukujswiat.pl` should redirect to it (see §6). |
 
 ## 2. Building and uploading
 
@@ -39,16 +40,25 @@ for the contact form. No Node.js, database or build step runs on the server.
 3. Turn on **"show hidden files"** in the FTP client (FileZilla: *Server →
    Force showing hidden files*), otherwise `.htaccess` is not uploaded.
 4. Upload everything, including:
-   - `api/kontakt.php`, `api/kontakt-lib.php`, `api/kontakt-config.php`;
+   - `api/kontakt.php`, `api/kontakt-lib.php`, `api/kontakt-config.php`,
+     `api/index.php` (stops the server listing the files in `/api/`);
    - `.htaccess`, `404.html`, `robots.txt`;
    - `favicon.ico`, `favicon.svg`, `favicon-32x32.png`,
      `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`,
      `site.webmanifest`;
    - the `_astro/` folder (styles, scripts and optimised images).
 5. Use SFTP or FTPS if the panel offers it, rather than plain FTP.
-6. **On later updates**, do not overwrite the server's `api/kontakt-config.php`
-   once it has been edited there (see §3), or edit it locally first. Old files
-   in `_astro/` can be deleted, because the file names change with every build.
+6. Upload **only** the contents of `dist/`. Never upload the project folder
+   itself, `node_modules/`, `src/` or `incoming-images/`.
+7. Permissions: the FTP client's defaults are normally right (files `644`,
+   folders `755`). No file needs to be writable except the rate-limit folder
+   from §3.
+8. **On later updates**, do not overwrite the server's `api/kontakt-config.php`
+   once it has been edited there (see §3): the copy in `dist/` always has
+   `'enabled' => false` and `storage_dir => null`, so uploading it would switch
+   the form off. Skip that file, or make the same edits in
+   `public/api/kontakt-config.php` before building. Old files in `_astro/` can
+   be deleted, because the file names change with every build.
 
 ## 3. Contact form configuration on the server
 
@@ -60,7 +70,7 @@ The only file to edit on the server is `api/kontakt-config.php`:
 | `recipient` | `kontakt@drukujswiat.pl` | Keep. |
 | `from_email` | `kontakt@drukujswiat.pl` | Must be a mailbox on the same home.pl account. |
 | `envelope_sender` | `true` | Set to `false` only if the server rejects mail with it. |
-| `storage_dir` | `null` | Create a folder outside the web folder, e.g. `drukujswiat-data/kontakt`, and enter its **absolute** path (the panel or the FTP client shows the full path). |
+| `storage_dir` | `null` | Create a folder outside the web folder, e.g. `drukujswiat-data/kontakt`, writable by PHP (permissions `755`, or `775`/`777` only if PHP cannot write to it), and enter its **absolute** path (the panel or the FTP client shows the full path). |
 
 While `enabled` is `false`, the form is visible but does not send anything.
 Visitors see a message telling them to write to `kontakt@drukujswiat.pl`
@@ -92,8 +102,10 @@ Do these yourself, in this order:
 2. **PHP runs.** Open `https://<domain>/api/kontakt.php` in a browser. It
    should show `{"ok":false,"result":"method_not_allowed"}`. If the browser
    downloads the file or shows PHP code, PHP is not enabled for the folder.
-3. **Config is hidden.** Open `https://<domain>/api/kontakt-config.php`. It
-   must show an empty "not found" page, never the settings.
+3. **Config is hidden.** Open `https://<domain>/api/kontakt-config.php` and
+   `https://<domain>/api/kontakt-lib.php`: both must show an empty "not found"
+   page, never the settings or code. `https://<domain>/api/` must answer
+   "Not found", not a list of files.
 4. **Form switched off.** Send the form. The "not active yet" message with
    the email address should appear.
 5. **Email test.** Temporarily set `'enabled' => true` and:
@@ -114,26 +126,47 @@ Do these yourself, in this order:
 10. **Indexing.** View the page source of any page. Before the launch it must
     contain `<meta name="robots" content="noindex, nofollow">`, and
     `/robots.txt` must contain `Disallow: /`.
+11. **HTTPS and address.** `http://drukujswiat.pl/` must redirect to
+    `https://drukujswiat.pl/`, and `https://www.drukujswiat.pl/` (and
+    `http://www…`) to `https://drukujswiat.pl/`. The browser shows a padlock
+    with no warning on every page.
+12. **Headers (optional).** In the browser's developer tools (Network → a page
+    → Response headers) you should see `X-Content-Type-Options: nosniff` and
+    `Referrer-Policy`. If they are missing, the server lacks `mod_headers`; the
+    site still works.
 
 ## 6. The 404 page and `.htaccess`
 
 - The build produces `404.html`. Apache does not use it on its own.
-- `.htaccess` contains one active line, `ErrorDocument 404 /404.html`, which
-  makes the server show that page for missing addresses with the correct
-  `404` status.
+- `.htaccess` (tested on Apache 2.4 with the modules switched on and off):
+  - `ErrorDocument 404 /404.html` shows that page for missing addresses with
+    the correct `404` status;
+  - security headers (`nosniff`, `Referrer-Policy`, `X-Frame-Options`,
+    `Permissions-Policy`), only if the server has `mod_headers`;
+  - browser caching, only if the server has `mod_expires`: CSS and JavaScript
+    for a year (their file names change with every build), images for a month
+    or a week, HTML always revalidated so updates show at once.
+- **HSTS** (`Strict-Transport-Security`) is prepared but commented out. Turn
+  it on only after HTTPS works for both `drukujswiat.pl` and
+  `www.drukujswiat.pl`: browsers then refuse plain HTTP for a year.
 - **Is `.htaccess` required?** No. Without it the site works and the server
   shows its default error page instead. If the site answers *500 Internal
   Server Error* right after the upload, delete `.htaccess` on the server and
   report it.
 - **HTTPS redirect.** Prefer the panel's "force HTTPS / SSL" switch. Only if
-  there is none, uncomment the three `Rewrite` lines in `.htaccess`, after
+  there is none, uncomment the `Rewrite` lines for HTTPS in `.htaccess`, after
   checking that `https://` works.
+- **www redirect.** Prefer the panel: point `www.drukujswiat.pl` at the same
+  site with a redirect to `drukujswiat.pl`. Only if the panel cannot do it,
+  uncomment the `www` lines in `.htaccess`.
 - Addresses end with a slash (`/kontakt/`). Apache serves `kontakt/index.html`
   for them by default, so no rewrite rules are needed.
 
 ## 7. Not included (on purpose)
 
-- No caching or compression rules: home.pl's defaults apply. They can be added
-  later after checking which modules the server has.
+- No compression rules: home.pl normally compresses text files itself. Check
+  for `content-encoding: gzip` or `br` in the response headers.
+- No Content-Security-Policy: the pages use small inline scripts and styles,
+  so a policy needs testing on the live server first.
 - No redirects from an old site: none were provided. If an old site existed on
   this domain, list its addresses so redirects can be prepared.

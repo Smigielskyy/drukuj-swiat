@@ -93,6 +93,8 @@ foreach (['/api/kontakt-lib.php', '/api/kontakt-config.php'] as $private) {
     $responses[] = $r = request('GET', $private);
     check_same([404, ''], [$r['status'], $r['body']], "{$private} cannot be opened directly");
 }
+$responses[] = $r = request('GET', '/api/index.php');
+check_same(404, $r['status'], '/api/ index answers 404 (no file listing)');
 
 /* A valid message ------------------------------------------------------------ */
 

@@ -1,7 +1,8 @@
 # Final launch checklist
 
-Branch: `claude/quirky-fermi-8i69y9`. Status: **staging, ready except for the
-items in sections 2–4.** The site is not deployed or indexed, and the contact
+Branch: `claude/quirky-fermi-8i69y9`. Status: **staging. Technically ready;
+the launch waits for the privacy facts in section 2 and the hosting tasks in
+section 3.** The site is not deployed or indexed, and the contact
 form is switched off.
 
 Related documents:
@@ -55,14 +56,18 @@ Related documents:
 
 **Images**
 - [x] Image slots:
-  - all nine concept images have one file and one alt text each (`src/data/concepts.ts`);
+  - all ten illustrative slots have one file and one alt text each (`src/data/concepts.ts`);
   - fixed frame ratios;
-  - no labelled placeholders: four slots temporarily show other concept images
+  - no labelled placeholders: two slots temporarily show other concept images
     (stand-ins), with no picture repeated on a page;
+  - AI visualisations and downloaded photos have separate, accurate captions;
   - a missing file or broken image reference fails the build.
 
 **Hosting preparation**
-- [x] `.htaccess`, containing only the custom 404 page.
+- [x] `.htaccess`: custom 404 page, security headers and browser caching
+  (both only if the server has the module), optional HTTPS and www redirects;
+  tested on Apache 2.4 with the modules on and off.
+- [x] `api/index.php`: `/api/` answers 404 instead of listing the PHP files.
 - [x] home.pl deployment guide.
 
 **Checks**
@@ -70,24 +75,46 @@ Related documents:
   - no horizontal overflow, no layout shift, no axe accessibility violations,
     no console errors;
   - keyboard: skip link, menu (Escape returns focus), FAQ, form errors.
-- [x] Every link and asset reference in the build resolves (1,382 references
-  checked).
+- [x] Every link and asset reference in the build resolves (1,370 references
+  checked), and the build fails on a missing asset.
+- [x] Performance: 0.1–0.9 MB per page, about 5 KB of JavaScript in total; the
+  largest image on every page loads first (eager, high priority).
+- [x] No third-party requests, cookies or browser storage.
 
 ## 2. Waiting for your input
 
-**Privacy and the contact form.** This blocks the form; the site itself can
-launch without the form. See `docs/contact-form.md` §4. Each item needs your
-decision, ideally checked by a person qualified in data protection:
+**Privacy policy – blocks the launch.** An approved production build stops
+until `/polityka-prywatnosci/` and the short notice under the form exist. A
+policy is needed even with the form off: the hosting logs visitors' IP
+addresses. Nothing below has been assumed. Ideally have the final text checked
+by a person qualified in data protection. Facts needed from you:
 
-1. Data controller: your name and the contact details to publish (email
-   only, or also a postal address).
-2. Purposes and legal basis of processing enquiries.
-3. How long enquiries and correspondence are kept.
-4. Recipients: home.pl, and any forwarding of the mailbox to another provider.
-5. The wording of the rights section and the UODO complaint.
-6. The short notice under the form: two or three sentences.
-7. The full privacy policy text for `/polityka-prywatnosci/`. This page does
-   not exist yet; it will be built from your text.
+1. **Controller:** your full name (the person running the unregistered
+   activity), and which contact details to publish for data matters: email
+   only (which address), or also a postal address.
+2. **Enquiries – purposes and legal basis:** confirm answering enquiries and
+   preparing quotes (usually art. 6(1)(b) GDPR) and handling general questions
+   and protecting the form from abuse (usually art. 6(1)(f)).
+3. **Orders:** if an enquiry leads to an order, whether you keep the
+   correspondence for receipts, invoices or tax records, and for how long.
+4. **Retention:** how long you keep enquiries that do **not** lead to an
+   order (e.g. a number of months), and those that do. Rate-limit records are
+   already fixed at 24 hours (hashed IP).
+5. **Recipients:** confirm that home.pl hosts both the site and the mailbox;
+   whether the mailbox forwards to, or is read through, another provider (e.g.
+   Gmail, which may mean a transfer outside the EEA); anyone else who sees
+   enquiries (e.g. an accountant).
+6. **Server logs:** how long home.pl keeps access logs (IP address, time,
+   address visited). Check this in the home.pl panel or their terms.
+7. **Cookies and analytics:** confirm there will be none at launch (none are
+   used today). Adding any later means updating the policy.
+8. **Rights and complaint:** whether the standard wording is fine (access,
+   rectification, erasure, restriction, objection, portability, complaint to
+   the President of UODO).
+9. **Effective date** of the policy.
+
+With these facts, the policy page and the two or three sentences under the
+form can be drafted for your approval.
 
 **Content decisions.** The site works without these, but they would remove
 open questions from visitors:
@@ -102,8 +129,8 @@ open questions from visitors:
     `docs/seo-strategy.md` §4.3.
 13. A phone number, if you want one: `SITE.contact.phone` in
     `src/data/site.ts`.
-14. Confirm the production domain `https://drukujswiat.pl`. The canonical
-    links and `robots.txt` use it.
+14. Confirm the production domain `https://drukujswiat.pl` (without `www`).
+    The canonical links, Open Graph URLs and the sitemap use it.
 
 **Image licences.** Not verified (see `docs/visual-assets.md`, "Licences"):
 
@@ -124,10 +151,13 @@ Follow `docs/deployment-home-pl.md`:
 - [ ] SPF checked, DKIM turned on, DMARC `p=none` added.
 - [ ] Folder for rate-limit records created outside the web folder, and its
   path entered as `storage_dir`.
-- [ ] HTTPS certificate active; "force HTTPS" turned on in the panel.
+- [ ] HTTPS certificate active for `drukujswiat.pl` and `www.drukujswiat.pl`;
+  "force HTTPS" turned on in the panel.
+- [ ] `www.drukujswiat.pl` redirects to `https://drukujswiat.pl/`.
+- [ ] After HTTPS works for both: optionally enable HSTS in `.htaccess`.
 - [ ] Staging upload done, including the hidden `.htaccess`, and checked
   (§5 of the guide):
-  - pages; PHP answers; config hidden; 404;
+  - pages; PHP answers; config, lib and `/api/` hidden; 404; redirects;
   - email test; rate limit from two connections.
 - [ ] `'enabled'` set back to `false` after the email test.
 
@@ -156,7 +186,8 @@ image:
 | `/dla-domu/` hero | `home-hero-concept.jpg` | preview (1376 × 768) |
 | `/dla-domu/` children's rooms | `home-kids-concept.jpg` | preview (896 × 1152) |
 
-These are concept visualisations only; they are never used in the portfolio.
+These are illustrative images only (AI visualisations and two downloaded
+photos); they are never used in the portfolio.
 New portfolio projects are added as described in `docs/image-guidelines.md`.
 
 ## 5. Exact steps before launch
@@ -205,11 +236,15 @@ Do them in this order, on this branch or a copy of it, after sections 2–4.
    - pages contain `<meta name="robots" content="index, follow, …">`;
    - `robots.txt` has `Allow: /` and the sitemap line;
    - `sitemap-index.xml` exists.
-7. **Upload.** Upload `dist/` to home.pl (guide §2). Keep the server's edited
+7. **Upload.** Upload the contents of `dist/` to home.pl (guide §2), hidden
+   `.htaccess` included. Do not overwrite the server's edited
    `api/kontakt-config.php`.
-8. **Switch the form on.** Set `'enabled' => true` in `api/kontakt-config.php`
+8. **Check live** (guide §5): every page, HTTPS and www redirects, 404,
+   `view-source:` shows `index, follow`, `https://drukujswiat.pl/robots.txt`
+   shows `Allow: /` and the sitemap.
+9. **Switch the form on.** Set `'enabled' => true` in `api/kontakt-config.php`
    on the server. Send one real test message.
-9. **After launch.**
+10. **After launch.**
    - Add the domain to Google Search Console and submit
      `https://drukujswiat.pl/sitemap-index.xml`.
    - Check the pages in a share preview, for example by pasting a link in a

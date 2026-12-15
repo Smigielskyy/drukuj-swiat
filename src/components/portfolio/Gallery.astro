@@ -35,6 +35,8 @@ interface Props {
   fill?: boolean;
   /** `sizes` for the thumbnails; the default suits multi-row galleries. */
   sizes?: string;
+  /** Load the first photo eagerly with high priority: set when the gallery starts near the top of the page (its first photo is then the LCP). */
+  priority?: boolean;
   class?: string;
 }
 
@@ -43,6 +45,7 @@ const {
   label,
   fill = false,
   sizes = '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw',
+  priority = false,
   class: className,
 } = Astro.props;
 // When any photo has a label, every tile gets a label line, so rows keep equal heights.
@@ -80,6 +83,7 @@ const tiles = await Promise.all(
               alt={tile.alt}
               sizes={sizes}
               widths={[400, 640, 960, 1280]}
+              priority={priority && tile.index === 0}
               class="transition-opacity duration-300 ease-out-soft group-hover:opacity-90"
             />
           </a>

@@ -95,7 +95,7 @@ const og = cover
 
   <Section aria-label={`Zdjęcia: ${title}`} class="pt-12! lg:pt-16!">
     <Container>
-      <Gallery items={items} label={`Zdjęcia: ${title}`} {...(oneRow ? { fill: true, sizes: oneRowSizes } : {})} />
+      <Gallery items={items} label={`Zdjęcia: ${title}`} priority {...(oneRow ? { fill: true, sizes: oneRowSizes } : {})} />
       <p class="mt-12 lg:mt-16">
         <a href={PAGES.portfolio.href} class="link inline-flex items-center gap-2 py-2 text-sm font-medium">
           <ArrowLeft aria-hidden="true" class="size-4" />

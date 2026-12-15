@@ -1,18 +1,56 @@
 # DrukujŚwiat – Apache settings for home.pl.
 #
 # The site is static HTML plus one PHP endpoint (api/kontakt.php); it needs
-# almost no server configuration. This file only sets the custom 404 page.
+# almost no server configuration. This file sets the custom 404 page, basic
+# security headers and browser caching; the last two are skipped
+# automatically if the server lacks the module.
 # See docs/deployment-home-pl.md.
 #
 # If the site answers "500 Internal Server Error" right after uploading this
-# file, the hosting does not allow this directive: delete .htaccess on the
-# server (the site works without it; only the custom 404 page is lost).
+# file, the hosting does not allow one of the directives below: delete
+# .htaccess on the server (the site works without it; only the custom 404
+# page, the security headers and the caching rules are lost).
 
 ErrorDocument 404 /404.html
 
-# Optional, after checking in the home.pl panel that HTTPS works:
-# home.pl offers "Wymuś SSL/HTTPS" in the panel – prefer that switch. Only if
-# it is not available, uncomment the three lines below.
+# Security headers (applied only if the server has mod_headers).
+# No Content-Security-Policy: the pages use small inline scripts and styles,
+# so a strict policy would need testing on the server first.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    # Enable only after HTTPS works for the domain AND for www (if used):
+    # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Browser caching (applied only if the server has mod_expires).
+# CSS, JavaScript, fonts and photos in /_astro/ have a content hash in the
+# file name, so they can be cached for a long time; a new build gets new names.
+# HTML is always revalidated, so changes show up immediately.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 0 seconds"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 week"
+    ExpiresByType image/svg+xml "access plus 1 week"
+    ExpiresByType image/x-icon "access plus 1 week"
+</IfModule>
+
+# Optional redirects – prefer the switches in the home.pl panel ("Wymuś
+# SSL/HTTPS", www alias with redirect). Only if the panel cannot do it, and
+# only after checking that https:// works, uncomment the lines below.
+# The main address is https://drukujswiat.pl/ (without www).
 # RewriteEngine On
+# RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+# RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 # RewriteCond %{HTTPS} !=on
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
