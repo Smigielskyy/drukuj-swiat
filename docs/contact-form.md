@@ -5,6 +5,26 @@ Status: built and tested locally; switched **off** (`'enabled' => false`).
 privacy policy draft is published on staging with its open points marked;
 a production build stops until they are filled in (§4).
 
+## Hosting details (confirmed by the owner)
+
+| Item | Value |
+|---|---|
+| Hosting | home.pl, Business plan, Apache |
+| PHP | 8.4 |
+| Mailbox | `kontakt@drukujswiat.pl`, hosted at home.pl (recipient and sender of the notifications) |
+| Mail server | `serwer2509515.home.pl` |
+| SMTP ports | 587 (STARTTLS), 465 (SSL/TLS) |
+| DNS | SPF `v=spf1 a mx ~all`; DKIM `dkim._domainkey.drukujswiat.pl`; DMARC `_dmarc.drukujswiat.pl` `v=DMARC1; p=none; rua=mailto:kontakt@drukujswiat.pl` |
+
+**Transport:** PHP `mail()` with the envelope sender `-f kontakt@drukujswiat.pl`
+is the intended way of sending (home.pl documents this setup for its
+servers). SMTP through `serwer2509515.home.pl` is only a **fallback** if the
+live test (§3) fails; it is not configured, and would need a mail library and
+the mailbox password on the server, so it needs approval first.
+
+Still to be confirmed by the live test: that `mail()` delivers on this
+server, and that SPF, DKIM and DMARC show `pass` in the received headers.
+
 ## 1. How it works
 
 | Part | File |
@@ -34,7 +54,8 @@ a production build stops until they are filled in (§4).
   - a same-origin check, which refuses posts from other websites;
   - a rate limit: 3 messages per 10 minutes and 10 per 24 hours per
     connection, plus 100 per 24 hours for the whole site;
-  - strict validation: line breaks in the name become spaces and an email
+  - strict validation: a line feed in the name becomes a space, any other
+    control character (including a carriage return) is rejected, and an email
     with any whitespace is rejected, which prevents header injection.
 - Rate-limit records hold only a **keyed hash** (HMAC-SHA256 with a random
   secret in `salt.key`) of the IP address and the times of successful sends.
@@ -56,22 +77,28 @@ Do these in the home.pl panel before the form is used for real:
 1. **Mailbox.** Make sure `kontakt@drukujswiat.pl` exists. It is both the
    recipient and the sender of the notifications. home.pl may refuse or
    downgrade mail sent from an address that is not a mailbox on the account.
-2. **PHP version.** Set PHP 8.1 or newer (8.2 or 8.3 recommended) for the
-   folder the domain points to. The code needs PHP 8.0 at minimum.
-3. **Sending mail from PHP.** Check that the hosting plan allows `mail()`, and
-   whether it has an hourly sending limit.
-4. **Email authentication (DNS).** Check that SPF includes home.pl's mail
-   servers and turn on DKIM for `drukujswiat.pl` if the panel offers it. A
-   DMARC record is recommended. Without these, notifications are more likely
-   to land in spam.
-5. **Rate-limit storage (recommended).** Create a folder **outside** the
-   public web folder, for example `drukujswiat-data/kontakt` next to it.
-   Enter its absolute path as `storage_dir` in `api/kontakt-config.php` on the
-   server.
-   - If left as `null`, the system temporary folder is used. That works, but
-     on shared hosting it may be cleared at any time.
-   - If no folder is writable, the form still works without the rate limit
-     and logs a warning.
+2. **PHP version.** PHP 8.4 is set (see "Hosting details"). The code needs
+   PHP 8.0 at minimum.
+3. **Sending mail from PHP.** Check that `mail()` is not disabled on the
+   server and whether the plan has an hourly sending limit; the live test
+   (§3) confirms it.
+4. **Email authentication (DNS).** SPF, DKIM and DMARC are configured (see
+   "Hosting details"). The live test checks that they pass.
+5. **Rate-limit storage – REQUIRED before enabling the form (manual hosting
+   configuration).**
+   - Create a folder **outside** the public web root (the folder the domain
+     points to), writable by PHP.
+   - Enter its **absolute** path as `storage_dir` in the **server copy** of
+     `api/kontakt-config.php`. The panel or the FTP client shows the full
+     path; no path is set in the repository, because it depends on the
+     account.
+   - Never use a folder inside the web root: it holds `salt.key` (the secret
+     used to hash IP addresses) and the hashed records, which must not be
+     downloadable.
+   - The shipped value `null` (system temporary folder) is only a fallback:
+     on shared hosting it may be cleared or shared, and if no folder is
+     writable the form runs without any rate limit (with a warning in the
+     log).
 6. **Upload.** Upload the whole contents of `dist/`, including the `api/`
    folder. The `.php` files must be executed by the server, not downloaded:
    opening `https://<domain>/api/kontakt.php` in a browser should show
@@ -103,8 +130,9 @@ Before the test (home.pl panel and FTP):
       message from another account first).
 - [ ] PHP 8.1+ (8.2/8.3 recommended) is set for the domain's folder.
 - [ ] SPF covers home.pl's servers; DKIM is on; a DMARC record exists.
-- [ ] `storage_dir` points to a writable folder outside the web root
-      (§2.5), or is left `null` knowingly.
+- [ ] **Required:** `storage_dir` in the server copy of
+      `api/kontakt-config.php` is the absolute path of a writable folder
+      outside the web root (§2.5). Do not enable the form without it.
 - [ ] The server copy of `api/kontakt-config.php` is the one you edited –
       a later upload of `dist/` overwrites it with `'enabled' => false`.
 - [ ] `https://drukujswiat.pl/api/kontakt.php` in a browser shows
@@ -191,6 +219,13 @@ checkbox would not replace the information obligation.
 
 ## 5. Running the tests
 
+The endpoint test starts PHP's built-in server with
+`DRUKUJSWIAT_CONTACT_ENABLED=1`. That environment variable switches the form
+on **only** under the built-in development server (`php -S`); on Apache and
+every other SAPI it is ignored, so only `'enabled' => true` in
+`kontakt-config.php` can switch the form on (tested in
+`tests/php/kontakt-lib.test.php`).
+
 ```bash
 npm test            # validation rules, SEO checks (Node)
 npm run build       # type check, build, SEO check
@@ -214,7 +249,8 @@ Reviewed in `public/api/kontakt.php` and `kontakt-lib.php`; covered by
 | Errors and logs | `display_errors` off; `X-Powered-By` removed; `error_log` gets `[kontakt]` lines without personal data: `mail()` false, unwritable storage, unexpected exception class and line | Good. Where the log lives depends on the home.pl PHP settings. |
 | Delivery | PHP `mail()` with the envelope sender `-f kontakt@drukujswiat.pl` | See below. |
 | Direct access | `kontakt-config.php` and `kontakt-lib.php` answer an empty 404 when opened directly; `api/index.php` answers 404 so `/api/` lists nothing | Good. |
-| Compatibility | PHP 8.0+, no extensions beyond the standard build (`mbstring` used when present), no Composer, no database | Fits home.pl shared hosting. |
+| Compatibility | PHP 8.0+, no extensions beyond the standard build (`mbstring` used when present), no Composer, no database | Fits home.pl shared hosting. Syntax-checked on PHP 8.3; no PHP 8.4 deprecations found; PHP 8.4 itself is confirmed by the live test. |
+| Enable switch | Only `'enabled' => true` in `kontakt-config.php` turns the form on. The test-only `DRUKUJSWIAT_CONTACT_ENABLED=1` variable works only under `php -S`, never on Apache | Good – e.g. a `SetEnv` line in `.htaccess` cannot bypass `'enabled' => false`. |
 
 **Delivery.** `mail()` returning `true` means the message was handed to the
 server's mail system, **not that it reached the mailbox**. The visitor then

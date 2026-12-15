@@ -13,13 +13,19 @@ build output is only `.html`, `.css`, `.js`, images, icons, `robots.txt`,
 
 ## 1. Requirements on the server
 
+Confirmed hosting: **home.pl Business (Apache), PHP 8.4**; mailbox
+`kontakt@drukujswiat.pl` at home.pl, mail server `serwer2509515.home.pl`
+(SMTP ports 587 STARTTLS and 465 SSL/TLS); SPF, DKIM and DMARC are configured
+(details in `docs/contact-form.md`, "Hosting details"). The contact form sends
+with PHP `mail()`; SMTP is only a fallback if the live test fails.
+
 | Item | Requirement | Notes |
 |---|---|---|
-| PHP version | **8.0 minimum**, 8.2 or 8.3 recommended | Only the contact endpoint uses PHP. Set the version for the folder the domain points to. |
+| PHP version | **8.0 minimum**; **8.4 is set** on this hosting | Only the contact endpoint uses PHP. Set the version for the folder the domain points to. |
 | PHP `mail()` | must be allowed | Used to send the enquiry. Check the plan's hourly sending limit. |
 | PHP settings | `mail` not in `disable_functions`; no sessions, cookies, `allow_url_fopen` or outbound connections needed | The endpoint is self-contained. |
 | PHP extensions | `json`, `pcre`, `hash`, `random` (all part of standard PHP 8) | `mbstring` is used if present, with a built-in fallback. No other extensions, no Composer. |
-| Writable folder | recommended, outside the web folder | For rate-limit records (see §3). |
+| Writable folder | **required before enabling the form**, outside the web root | For rate-limit records (see §3). |
 | Apache `.htaccess` | `ErrorDocument` allowed; `mod_headers` and `mod_expires` used if present | Custom 404 page, security headers, browser caching (see §6). The site works without it. |
 | HTTPS | certificate for `drukujswiat.pl` **and** `www.drukujswiat.pl` | home.pl offers free certificates in the panel. |
 | Main address | `https://drukujswiat.pl/` (without `www`) | All canonical links, Open Graph URLs and the sitemap use this address. `www.drukujswiat.pl` should redirect to it (see §6). |
@@ -74,7 +80,7 @@ The only file to edit on the server is `api/kontakt-config.php`:
 | `recipient` | `kontakt@drukujswiat.pl` | Keep. |
 | `from_email` | `kontakt@drukujswiat.pl` | Must be a mailbox on the same home.pl account. |
 | `envelope_sender` | `true` | Set to `false` only if the server rejects mail with it. |
-| `storage_dir` | `null` | Create a folder outside the web folder, e.g. `drukujswiat-data/kontakt`, writable by PHP (permissions `755`, or `775`/`777` only if PHP cannot write to it), and enter its **absolute** path (the panel or the FTP client shows the full path). |
+| `storage_dir` | `null` | **Required manual configuration before `enabled` is set to `true`.** Create a folder **outside the public web root**, writable by PHP (permissions `755`, or `775`/`777` only if PHP cannot write to it), and enter its **absolute** path (the panel or the FTP client shows the full path). No path is stored in the repository: it depends on the account. Never use a folder inside the web root – it holds the secret `salt.key`. |
 
 While `enabled` is `false`, the form is visible but does not send anything.
 Visitors see a message telling them to write to `kontakt@drukujswiat.pl`
@@ -84,14 +90,13 @@ directly. More details are in `docs/contact-form.md`.
 
 1. **Mailbox.** Create `kontakt@drukujswiat.pl` in the panel if it does not
    exist yet. Check that you can receive mail in it.
-2. **SPF.** In the domain's DNS there should be one TXT record starting with
-   `v=spf1` that includes home.pl's servers. When the domain uses home.pl's
-   DNS, the panel usually sets this automatically; check it, don't assume it.
-   There must be only one SPF record.
-3. **DKIM.** Turn on DKIM signing for `drukujswiat.pl` if the panel offers it.
-4. **DMARC (recommended).** Start with a monitoring record, for example
-   `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:kontakt@drukujswiat.pl`. Tighten
-   it later.
+2. **SPF – configured:** `v=spf1 a mx ~all`. There must be only one SPF
+   record. The live test shows whether it passes for mail sent by `mail()`
+   and for replies from webmail.
+3. **DKIM – configured:** `dkim._domainkey.drukujswiat.pl`.
+4. **DMARC – configured:** `_dmarc.drukujswiat.pl`
+   `v=DMARC1; p=none; rua=mailto:kontakt@drukujswiat.pl`. Tighten it later,
+   once the reports show SPF and DKIM passing.
 5. You can check the records with any public DNS lookup tool, or by sending a
    test email to an external mailbox and reading its headers
    (`spf=pass`, `dkim=pass`).

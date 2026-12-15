@@ -396,13 +396,22 @@ final class ContactRateLimiter
 }
 
 /**
- * The form accepts messages only when switched on in the config. The
- * DRUKUJSWIAT_CONTACT_ENABLED=1 environment variable exists for the local
- * end-to-end test; it is not set on the hosting.
+ * The form accepts messages only when switched on in the config.
+ *
+ * The DRUKUJSWIAT_CONTACT_ENABLED=1 environment variable exists for the local
+ * end-to-end test only. It is honoured solely under PHP's built-in development
+ * server (SAPI "cli-server"); on Apache (or any other SAPI) it is ignored, so
+ * nothing outside kontakt-config.php – e.g. a SetEnv line in .htaccess – can
+ * override 'enabled' => false.
+ *
+ * @param string $sapi The PHP SAPI; a parameter only so that tests can check both cases.
  */
-function contact_enabled(array $config): bool
+function contact_enabled(array $config, string $sapi = PHP_SAPI): bool
 {
-    return ($config['enabled'] ?? false) === true || getenv('DRUKUJSWIAT_CONTACT_ENABLED') === '1';
+    if (($config['enabled'] ?? false) === true) {
+        return true;
+    }
+    return $sapi === 'cli-server' && getenv('DRUKUJSWIAT_CONTACT_ENABLED') === '1';
 }
 
 function contact_storage_dir(array $config): string

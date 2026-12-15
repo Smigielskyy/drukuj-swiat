@@ -187,6 +187,26 @@ foreach (['192.0.2.10', '192.0.2.11', '192.0.2.12'] as $index => $ip) {
 }
 check_same([200, 200, 429], $codes, 'site-wide daily limit applies across visitors');
 
+/* Enable switch: the environment variable works only under php -S ---------- */
+
+$previousEnv = getenv('DRUKUJSWIAT_CONTACT_ENABLED');
+putenv('DRUKUJSWIAT_CONTACT_ENABLED=1');
+check_same(true, contact_enabled($shipped, 'cli-server'), 'env variable enables the form under the PHP built-in server');
+foreach (['apache2handler', 'fpm-fcgi', 'cgi-fcgi', 'litespeed', 'cli'] as $sapi) {
+    check_same(false, contact_enabled($shipped, $sapi), "env variable is ignored under {$sapi}: 'enabled' => false wins");
+}
+$r = contact_handle($request($good), $shipped, $send, null, $now);
+check_same([503, 'disabled'], [$r['status'], $json($r)['result'] ?? null], 'env variable set, CLI SAPI → still 503 disabled');
+putenv('DRUKUJSWIAT_CONTACT_ENABLED=0');
+check_same(false, contact_enabled($shipped, 'cli-server'), 'any value other than "1" does not enable the form');
+putenv('DRUKUJSWIAT_CONTACT_ENABLED');
+check_same(false, contact_enabled($shipped, 'cli-server'), 'without the env variable the shipped config stays off');
+check_same(true, contact_enabled(['enabled' => true] + $shipped, 'apache2handler'), "'enabled' => true in the config switches it on under Apache");
+check_same(false, contact_enabled(['enabled' => 'true'] + $shipped, 'apache2handler'), "only boolean true enables it (not the string 'true')");
+if ($previousEnv !== false) {
+    putenv('DRUKUJSWIAT_CONTACT_ENABLED=' . $previousEnv);
+}
+
 /* Retention: hashed IPs are deleted once the 24-hour window has passed -------- */
 
 $purgeDir = $storage . '-purge';

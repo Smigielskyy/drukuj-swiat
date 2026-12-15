@@ -142,11 +142,12 @@ open questions from visitors:
 
 Follow `docs/deployment-home-pl.md`:
 
-- [ ] PHP 8.2 or 8.3 set for the domain folder; `mail()` allowed.
-- [ ] Mailbox `kontakt@drukujswiat.pl` exists.
-- [ ] SPF checked, DKIM turned on, DMARC `p=none` added.
-- [ ] Folder for rate-limit records created outside the web folder, and its
-  path entered as `storage_dir`.
+- [x] PHP 8.4 set (home.pl Business, Apache). `mail()` delivery: confirmed only by the live email test below.
+- [x] Mailbox `kontakt@drukujswiat.pl` exists at home.pl (server `serwer2509515.home.pl`).
+- [x] SPF, DKIM and DMARC `p=none` configured (passing results: checked in the email test).
+- [ ] **Required before enabling the form:** folder for rate-limit records
+  created outside the public web root, and its absolute path entered as
+  `storage_dir` in the server copy of `api/kontakt-config.php`.
 - [ ] HTTPS certificate active for `drukujswiat.pl` and `www.drukujswiat.pl`;
   "force HTTPS" turned on in the panel.
 - [ ] `www.drukujswiat.pl` redirects to `https://drukujswiat.pl/`.
